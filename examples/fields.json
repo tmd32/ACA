@@ -1,0 +1,18 @@
+{
+  "ext.bgra8": [
+    {
+      "level": 12,
+      "ops": [
+        {
+          "op": "fields",
+          "fields": [
+            {"width": 1, "mode": "delta"},
+            {"width": 1, "mode": "delta"},
+            {"width": 1, "mode": "delta", "base": 1},
+            {"width": 1, "mode": "raw"}
+          ]
+        }
+      ]
+    }
+  ]
+}

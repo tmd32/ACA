@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ACA 0.33 · 부분 복원 실험</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#132e36;--muted:#526870;--accent:#066657;--gold:#e7b448;--paper:#f4f5f0;--rule:#d9e0dc;--pale:#e9f2ed}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1160px;margin:auto;padding:0 32px}
+header{border-bottom:1px solid var(--rule);background:white}
+header>div,.flex,.line,.controls,.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header>div{height:66px}
+.brand{font-weight:800;letter-spacing:.09em;display:flex;gap:12px;align-items:center}
+.mark{width:28px;height:28px;background:linear-gradient(135deg,#106659 0 38%,white 38% 43%,var(--ink) 43% 73%,white 73% 78%,var(--gold) 78%)}
+.small,.unit,.dim,footer{font-size:13px;color:var(--muted)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.5vw,43px);font-weight:750;letter-spacing:-.04em;line-height:1.23}
+h2{font-size:19px;letter-spacing:-.025em}
+.title{margin:29px 0 22px}
+.title p{color:var(--muted);margin-top:7px}
+.eyebrow{font-size:12px;font-weight:750;text-transform:uppercase;color:var(--accent);letter-spacing:.08em}
+button,input,select{font:inherit;color:inherit}
+select,button{height:42px;border-radius:8px;border:1px solid #b1c2be;background:white;cursor:pointer;font-weight:600;max-width:100%;padding:0 12px}
+button:hover{background:var(--pale)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1c83c4;outline-offset:2px}
+#lang{height:35px;font-size:14px}
+.controls{align-items:flex-end;gap:14px;min-width:0}
+.controls label,.controls>div{min-width:0;display:block;flex:1;font-size:13px;font-weight:600;color:var(--muted)}
+.controls label:first-child{flex:1.2}
+.controls label:last-child{flex:2.35}
+.controls select,.seg{display:flex;width:100%;margin-top:5px;font-size:15px;color:var(--ink);text-overflow:ellipsis}
+.seg button{border-radius:0;width:50%}
+.seg button:first-child{border-radius:8px 0 0 8px}
+.seg button:last-child{border-radius:0 8px 8px 0}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:22px 0 16px}
+.panel{padding:23px 26px;border:1px solid var(--rule);border-radius:18px;background:white;min-width:0}
+.big{font-size:36px;font-weight:730;line-height:1.2;letter-spacing:-.03em}
+.legend{margin:14px 0 0;line-height:1.6}
+.measure{padding:13px 0}
+.measure+.measure{padding-top:4px}
+.measure strong,.amount{font-size:18px}
+.track{height:12px;margin-top:5px;background:#edf0ef;border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:#94a6ac;border-radius:6px}
+.track #bar1{background:#365d68}
+.track #bar2,.track #payload{background:#178970}
+.em{color:var(--accent)}
+.calc{background:var(--ink);color:#fff;border-color:var(--ink);display:flex;flex-direction:column}
+.calc .dim,.calc .small{color:#c2d6d6}
+.calc .big,.calc .eyebrow{color:#ffd579}
+.calc .big{margin:10px 0 5px}
+.calc input{accent-color:#ffd579;width:100%;margin:14px 0 8px;cursor:pointer;height:20px}
+.rule{border-top:1px solid #456167;margin:12px 0}
+.calc .line{margin:4px 0}
+.line strong{flex:none}
+.output{font-size:15px;font-weight:700;color:#ffdf99}
+.group{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#qty{font-weight:700;font-size:17px}
+#meter{height:14px;margin:12px 0 8px}
+.badge{background:var(--pale);color:var(--accent);padding:4px 10px;border-radius:999px;font-size:13px;font-weight:650}
+.description{margin-top:14px;font-size:14px}
+details{margin:16px 0}
+summary{cursor:pointer;font-weight:650}
+#meta{margin:15px 0 8px}
+code{font:13px/1.5 Consolas,monospace;word-break:break-all}
+footer{padding:6px 0 32px}
+@media(max-width:795px){main,header>div{padding:0 18px}.cards{grid-template-columns:1fr}.controls{flex-wrap:wrap}.controls label:last-child{flex-basis:100%}.panel{padding:20px}.group{grid-template-columns:1fr;gap:18px}.title{margin:20px 0 17px}.big{font-size:32px}.title p{font-size:14px}.cards{margin-top:16px}.controls .seg button{padding:0 6px}.top{align-items:flex-start;flex-wrap:wrap;gap:4px}#edition{display:none}}
+@media(max-width:420px){.measure strong,.amount{font-size:16px}.panel{padding:17px 15px}.controls{gap:11px}body{font-size:14px}select{padding:0 7px}.line{gap:7px}.badge{padding:3px 8px}.small,.dim{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><span class="mark"></span>ACA <span class="dim">0.33</span><span class="small" id="edition"> / PUBLIC STUDY</span></div><button id="lang" type="button">English</button></div></header>
+<main>
+<section class="title"><h1 id="heading">파일 하나를 꺼내는 비용</h1><p id="intro"></p></section>
+<noscript>이 페이지는 자바스크립트를 사용합니다. Markdown 보고서에서도 모든 결과를 볼 수 있습니다. The Markdown report also lists every target.</noscript>
+<div class="controls">
+<label><span id="caseLabel"></span><select id="case"></select></label>
+<div><span id="profileLabel"></span><div class="seg" role="group" aria-labelledby="profileLabel"><button id="deep" type="button">Deep</button><button id="fast" type="button">Fast</button></div></div>
+<label><span id="memberLabel"></span><select id="member"></select></label>
+</div>
+<div class="cards">
+<section class="panel">
+<div class="top"><h2 id="ttl"></h2><span class="badge" id="selected"></span></div>
+<p class="small" id="stat"></p>
+<div class="measure"><div class="line"><span id="method0"></span><strong id="time0"></strong></div><div class="track"><i id="bar0"></i></div></div>
+<div class="measure"><div class="line"><span id="method1"></span><strong id="time1"></strong></div><div class="track"><i id="bar1"></i></div></div>
+<div class="measure em"><div class="line"><b id="method2"></b><strong id="time2"></strong></div><div class="track"><i id="bar2"></i></div></div>
+<div class="legend"><strong class="big em" id="gain"></strong><p id="gainLabel"></p></div>
+<p class="small" id="detail"></p>
+</section>
+<section class="panel calc">
+<h2 id="repeat"></h2>
+<div class="big" id="break"></div>
+<p class="small" id="note"></p>
+<div class="rule"></div>
+<label class="line" for="reads"><span id="readsLabel"></span><output class="output" id="count" for="reads"></output></label>
+<input id="reads" min="1" max="50" type="range" value="5" step="1">
+<div class="line"><span id="standard"></span><strong id="allTime"></strong></div>
+<div class="line"><span id="quick"></span><strong id="selectTime"></strong></div>
+<div class="rule"></div>
+<p id="cost" class="output" aria-live="polite"></p>
+<p class="dim" id="explain"></p>
+</section>
+</div>
+<section class="panel group">
+<div><div class="top"><h2 id="coverage"></h2><span id="qty"></span></div>
+<div class="track" id="meter"><i id="payload"></i></div>
+<p id="charged"></p><p class="dim" id="caveat"></p></div>
+<div><h2 id="integrity"></h2><p id="scope"></p></div>
+</section>
+<details class="panel" id="metaBox"><summary id="summary"></summary><p id="meta"></p><p id="formula" class="small"></p><p class="description">SHA-256</p><code id="sha"></code><p class="description" id="regLabel"></p><code id="reg"></code></details>
+<footer id="footer"></footer>
+</main>
+<script id="measurements" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const study=JSON.parse(by("measurements").textContent);
+const records=study.records, cases=[...new Set(records.map(r=>r.case))];
+const labels={library:["텍스트 후반부","Later text slices"],collection:["텍스트 앞부분","Earlier text slices"],silesia:["Silesia","Silesia"],sqlite:["SQLite","SQLite"],cpython:["CPython","CPython"],cldr:["CLDR","CLDR"],combined:["3D 모델","GLB models"],sessions:["MIDI","MIDI"]};
+let ko=true, profile="deep31", current=cases[0], target=records[0].target;
+const tr=(a,b)=>ko?a:b;
+const put=(id,val)=>{by(id).textContent=String(val)};
+const num=(n,d=2)=>n.toLocaleString(ko?"ko-KR":"en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+const bytes=n=>n<1024?num(n,0)+" B":n<1048576?num(n/1024,1)+" KiB":num(n/1048576)+" MiB";
+const time=n=>n<1e9?num(n/1e6,n<10000000?3:2)+" ms":num(n/1e9,3)+" s";
+function options(id,arr,active,label){
+ const select=by(id);
+ select.replaceChildren();
+ for(const s of arr){const el=document.createElement("option");el.value=s;el.textContent=label(s);select.appendChild(el)}
+ select.value=active;
+}
+const list=()=>records.filter(r=>r.case===current&&r.profile===profile);
+function draw(){
+ const group=list(), r=group.find(v=>v.target===target)||group[0];
+ target=r.target;
+ const issue=r.verify33_ns, m=r.member33_ns, f=r.full33_ns;
+ const a=[r.full32_ns,f,m], high=Math.max(...a);
+ const subset=r.groups<r.total_groups;
+ by("deep").setAttribute("aria-pressed",profile==="deep31");
+ by("fast").setAttribute("aria-pressed",profile==="fast31");
+ put("selected",num(r.files,0)+tr("개 파일"," "+(r.files===1?"file":"files"))+" · "+bytes(r.bytes));
+ for(let i=0;i<3;i++){
+   put("time"+i,time(a[i]));
+   by("bar"+i).style.width=(a[i]*100/high)+"%";
+ }
+ put("gain",num(f/m)+"×");
+ put("gainLabel",tr("0.33 기본 복원 시간 ÷ 부분 복원 시간","0.33 default time divided by selective time"));
+ put("detail",tr("횟수별 계산에는 첫 검증 시간도 더합니다.","The repeated read estimate also includes initial verification."));
+ put("break",r.crossover===null?tr("이득 없음","No crossover"):tr(num(r.crossover,0)+"회부터","From "+num(r.crossover,0)+(r.crossover===1?" read":" reads")));
+ put("note",tr("처음 한 번 전체 검증에 "+time(issue)+"가 듭니다.","Initial verification costs "+time(issue)+"."));
+ const q=Number(by("reads").value), cost=q*f, quick=issue+q*m, diff=cost-quick;
+ put("count",q+tr("회",q===1?" read":" reads"));
+ put("allTime",time(cost));put("selectTime",time(quick));
+ put("cost",diff>0?tr(time(diff)+" 절약","Save "+time(diff)):diff<0?tr(time(-diff)+" 더 걸림","Costs "+time(-diff)+" more"):tr("시간이 같습니다.","Equal cost"));
+ put("qty",r.groups+" / "+r.total_groups+tr("개 그룹"," groups"));
+ by("payload").style.width=(100*r.payload/r.total_payload)+"%";
+ put("charged",bytes(r.payload)+" / "+bytes(r.total_payload)+" · "+num(100*r.payload/r.total_payload,1)+"%");
+ put("caveat",subset?tr("그룹의 압축 데이터만 셉니다. 파일 목록과 메타데이터는 항상 확인합니다.","Compressed group data only. The full index and metadata are still checked."):tr("모든 그룹을 풀어야 합니다. 이 경우 시간 차이를 그룹 생략 효과로 해석하지 마세요.","All groups are required. Any timing difference here cannot come from skipping groups."));
+ put("meta",tr("원본 "+bytes(r.input_bytes)+" · 아카이브 "+bytes(r.archive_bytes)+" · 실제로 푼 그룹의 원본 크기 "+bytes(r.decoded),"Source "+bytes(r.input_bytes)+" · archive "+bytes(r.archive_bytes)+" · decoded group bytes "+bytes(r.decoded)));
+ put("sha",r.archive_sha256);put("reg",study.registration);
+}
+function choose(){
+ const values=list().map(v=>v.target);
+ if(!values.includes(target))target=values[0];
+ options("member",values,target,v=>v);
+ draw();
+}
+function language(){
+ const words={
+   heading:["파일 하나를 꺼내는 비용","The cost of extracting one member"],
+   lang:["English","한국어"],
+   intro:["같은 파일이나 폴더를 반복해서 꺼낼 때, 첫 전체 검증에 쓴 시간을 언제 회수할 수 있을까요?","How many times would you need to extract the same file or directory to cover the initial verification cost?"],
+   caseLabel:["공개 자료","Dataset"],profileLabel:["저장 방식","Archive profile"],memberLabel:["꺼낼 파일 또는 폴더","Member or subtree"],
+   ttl:["한 번 꺼내는 시간","One extraction"],
+   stat:[study.rounds+"회 중앙값 · 짧을수록 빠름","Median of "+study.rounds+" trials · shorter is faster"],
+   method0:["0.32 전체 검증","0.32 full verification"],method1:["0.33 전체 검증","0.33 full verification"],method2:["0.33 부분 검증","0.33 selective check"],
+   repeat:["첫 검증을 포함한 손익분기점","Break-even with initial verification"],
+   readsLabel:["같은 대상 복원 횟수","Extractions of this member"],
+   standard:["매번 전체 검증","Full check each time"],quick:["첫 검증 + 부분 복원","Verify once + selective reads"],
+   explain:["실측 중앙값으로 계산한 예상 시간입니다.","Estimates use the measured medians."],
+   coverage:["실제로 읽은 그룹 데이터","Group payload read"],
+   integrity:["검증한 범위","Verification scope"],
+   scope:["부분 복원에는 따로 보관한 신뢰할 수 있는 검증값이 필요합니다. 선택한 파일과 필요한 그룹을 확인합니다. 건너뛴 그룹의 손상은 전체 검증으로 확인하세요.","Selective extraction needs a trusted receipt saved separately. It verifies the selection and required groups. Run a full verification to check for damage elsewhere."],
+   summary:["계산 방법과 아카이브 식별값","Method and archive identity"],
+   formula:["같은 0.31 아카이브를 사용했습니다. 새 폴더에 파일을 쓰는 시간까지 포함합니다. 손익분기점은 첫 검증 시간과 부분 복원 시간의 합계가 같은 횟수의 0.33 기본 복원보다 작아지는 첫 횟수입니다.","Each reader used the same 0.31 archive. Times include writing to a new folder. The crossover is the first count where initial verification plus all selective reads costs less than the same number of default 0.33 extractions."],
+   regLabel:["측정 계획 SHA-256","Preregistered plan SHA-256"],
+   footer:["ACA 0.33 · 공개 자료 "+cases.length+"종 · 대상과 프로필 조합 "+records.length+"개 · 측정 "+num(study.trials,0)+"회 · 오프라인 보고서","ACA 0.33 · "+cases.length+" datasets · "+records.length+" member and profile combinations · "+num(study.trials,0)+" trials · offline report"]
+ };
+ for(const [id,t] of Object.entries(words))put(id,tr(...t));
+ document.title="ACA 0.33 · "+by("heading").textContent;
+ document.documentElement.lang=ko?"ko":"en";
+ options("case",cases,current,c=>tr(...labels[c]));
+ choose();
+}
+by("case").onchange=e=>{current=e.target.value;choose()};
+by("member").onchange=e=>{target=e.target.value;draw()};
+by("deep").onclick=()=>{profile="deep31";choose()};
+by("fast").onclick=()=>{profile="fast31";choose()};
+by("lang").onclick=()=>{ko=!ko;language()};
+by("reads").oninput=draw;
+language();
+</script>
+</body>
+</html>

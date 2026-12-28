@@ -1,0 +1,6903 @@
+{
+  "version": "0.9.0",
+  "machine": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD Ryzen 7 7800X3D",
+    "ram_gib": 64,
+    "python": "3.15.0",
+    "zstd": "1.5.7",
+    "tar": "bsdtar 3.8.9 - libarchive 3.8.9 zlib/1.2.13.1-motley liblzma/5.8.3 bz2lib/1.0.8 libzstd/1.5.7 cng/2.0 libb2/bundled",
+    "direct_zstd": "1.5.7",
+    "lzma_sdk": "25.01"
+  },
+  "sources": {
+    "enwik9.zip": {
+      "sha256": "99cdb5ac84392252d3f0912ccedd195bc95bd80cbef3b0cdf2eee4ad9a3b7a51",
+      "url": "https://mattmahoney.net/dc/enwik9.zip",
+      "input_bytes": 322592222
+    },
+    "silesia.zip": {
+      "sha256": "0626e25f45c0ffb5dc801f13b7c82a3b75743ba07e3a71835a41e3d9f63c77af",
+      "url": "https://sun.aei.polsl.pl/~sdeor/corpus/silesia.zip",
+      "input_bytes": 68182744
+    },
+    "Chinook.sqlite": {
+      "sha256": "7651ba378ac2fcd0dfc3c66fb101f7a7eed3ba39a612ec642b96e20702061f15",
+      "url": "https://raw.githubusercontent.com/lerocha/chinook-database/master/ChinookDatabase/DataSources/Chinook_Sqlite.sqlite",
+      "input_bytes": 1007616
+    },
+    "northwind.sqlite": {
+      "sha256": "2f4f5c68dfcd33ba27373eae48c7a4869800c68095ee0f9f0da494f83382a877",
+      "url": "https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/main/dist/northwind.db",
+      "input_bytes": 24702976
+    },
+    "cpython.tar.xz": {
+      "sha256": "d984bcc57cd67caab26f7def42e523b1c015bbc5dc07836cf4f0b63fa159eb56",
+      "url": "https://www.python.org/ftp/python/3.13.2/Python-3.13.2.tar.xz",
+      "input_bytes": 22621108
+    },
+    "cldr.tgz": {
+      "sha256": "aa4ec9fe41f43452bc2eaeb28e81535a6a6e3f803f5774f5d41398c644c66873",
+      "url": "https://registry.npmjs.org/cldr-numbers-full/-/cldr-numbers-full-46.1.0.tgz",
+      "input_bytes": 2976547
+    }
+  },
+  "inputs": {
+    "enwik9": {
+      "case": "enwik9",
+      "files": 1,
+      "total": 1000000000,
+      "sources": {
+        "enwik9.zip": "99cdb5ac84392252d3f0912ccedd195bc95bd80cbef3b0cdf2eee4ad9a3b7a51"
+      },
+      "tar_bytes": 1000007680,
+      "manifest_hash": "52dc0ae84a0785592d1a0ca87e90708ab73349795d54b60224123d0d7a0581ec"
+    },
+    "silesia": {
+      "case": "silesia",
+      "files": 12,
+      "total": 211938580,
+      "sources": {
+        "silesia.zip": "0626e25f45c0ffb5dc801f13b7c82a3b75743ba07e3a71835a41e3d9f63c77af"
+      },
+      "tar_bytes": 211957760,
+      "manifest_hash": "98e77be0091085e17ce118386388fcba12efb88ee7b68931f7986df7fc143074"
+    },
+    "sqlite": {
+      "case": "sqlite",
+      "files": 2,
+      "total": 25710592,
+      "sources": {
+        "Chinook.sqlite": "7651ba378ac2fcd0dfc3c66fb101f7a7eed3ba39a612ec642b96e20702061f15",
+        "northwind.sqlite": "2f4f5c68dfcd33ba27373eae48c7a4869800c68095ee0f9f0da494f83382a877"
+      },
+      "tar_bytes": 25712640,
+      "manifest_hash": "2ed5fa86e6a73d72759690858e88a317bda74e6b93a575e465d2a292e62b11fd"
+    },
+    "cpython": {
+      "case": "cpython",
+      "files": 959,
+      "total": 26921242,
+      "sources": {
+        "cpython.tar.xz": "d984bcc57cd67caab26f7def42e523b1c015bbc5dc07836cf4f0b63fa159eb56"
+      },
+      "tar_bytes": 27658240,
+      "manifest_hash": "95ed35427b98d876cc304ca6d2daee08c335562fc7b1b044c426635553006ce7"
+    },
+    "cldr": {
+      "case": "cldr",
+      "files": 1450,
+      "total": 32692659,
+      "sources": {
+        "cldr.tgz": "aa4ec9fe41f43452bc2eaeb28e81535a6a6e3f803f5774f5d41398c644c66873"
+      },
+      "tar_bytes": 33761280,
+      "manifest_hash": "4baa4294f7cd0808f0c20c6d6499b950a763a8dfda40c8abef451f1adf3a23d0"
+    }
+  },
+  "packing": {
+    "enwik9": {
+      "zstd22": {
+        "case": "enwik9",
+        "key": "zstd22",
+        "archive_bytes": 213674948
+      },
+      "long19": {
+        "case": "enwik9",
+        "key": "long19",
+        "archive_bytes": 229572820
+      },
+      "zstd19": {
+        "case": "enwik9",
+        "key": "zstd19",
+        "archive_bytes": 235273643
+      },
+      "zstd6": {
+        "case": "enwik9",
+        "key": "zstd6",
+        "archive_bytes": 285805577
+      },
+      "xz9e": {
+        "case": "enwik9",
+        "key": "xz9e",
+        "archive_bytes": 211773576
+      },
+      "xz6": {
+        "case": "enwik9",
+        "key": "xz6",
+        "archive_bytes": 230153820
+      },
+      "zip": {
+        "case": "enwik9",
+        "key": "zip",
+        "archive_bytes": 326334658
+      },
+      "zipzstd": {
+        "case": "enwik9",
+        "key": "zipzstd",
+        "archive_bytes": 285899977
+      },
+      "aca8": {
+        "files": 1,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 1000000000,
+        "archive_bytes": 226235124,
+        "solid_groups": 15,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 15
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 0,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 1000000000,
+        "extents": 954,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "enwik9",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 1,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 1000000000,
+        "archive_bytes": 219999963,
+        "solid_groups": 15,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 15
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 0,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 1000000000,
+        "extents": 954,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "enwik9",
+        "key": "deep8"
+      },
+      "aca9": {
+        "files": 1,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 1000000000,
+        "archive_bytes": 220249747,
+        "solid_groups": 8,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 8
+        },
+        "group_mib": 128,
+        "routes": {
+          "binary": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "zstd-19",
+              "zstd-22"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "chosen_codecs": {
+          "zstd-22": 8
+        },
+        "dictionaries_tried": 0,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 1000000000,
+        "extents": 954,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "enwik9",
+        "key": "aca9"
+      },
+      "deep9": {
+        "files": 1,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 1000000000,
+        "archive_bytes": 215293642,
+        "solid_groups": 8,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 8
+        },
+        "group_mib": 128,
+        "routes": {
+          "binary": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "chosen_codecs": {
+          "lzma2-text": 8
+        },
+        "dictionaries_tried": 0,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 1000000000,
+        "extents": 954,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "enwik9",
+        "key": "deep9"
+      }
+    },
+    "silesia": {
+      "zstd22": {
+        "case": "silesia",
+        "key": "zstd22",
+        "archive_bytes": 52283216
+      },
+      "long19": {
+        "case": "silesia",
+        "key": "long19",
+        "archive_bytes": 52594643
+      },
+      "zstd19": {
+        "case": "silesia",
+        "key": "zstd19",
+        "archive_bytes": 52841761
+      },
+      "zstd6": {
+        "case": "silesia",
+        "key": "zstd6",
+        "archive_bytes": 61231477
+      },
+      "xz9e": {
+        "case": "silesia",
+        "key": "xz9e",
+        "archive_bytes": 48408536
+      },
+      "xz6": {
+        "case": "silesia",
+        "key": "xz6",
+        "archive_bytes": 49213116
+      },
+      "zip": {
+        "case": "silesia",
+        "key": "zip",
+        "archive_bytes": 68851948
+      },
+      "zipzstd": {
+        "case": "silesia",
+        "key": "zipzstd",
+        "archive_bytes": 61405942
+      },
+      "aca8": {
+        "files": 12,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 211938580,
+        "archive_bytes": 52335793,
+        "solid_groups": 4,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 4
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 211938580,
+        "extents": 207,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "silesia",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 12,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 211938580,
+        "archive_bytes": 48471383,
+        "solid_groups": 4,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 4
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 211938580,
+        "extents": 207,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "silesia",
+        "key": "deep8"
+      },
+      "aca9": {
+        "files": 12,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 211938580,
+        "archive_bytes": 52311586,
+        "solid_groups": 4,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 4
+        },
+        "group_mib": 64,
+        "routes": {
+          "binary": {
+            "kind": "binary",
+            "group_mib": 64,
+            "codecs": [
+              "zstd-19",
+              "zstd-22"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "chosen_codecs": {
+          "zstd-19": 2,
+          "zstd-22": 2
+        },
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 211938580,
+        "extents": 207,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "silesia",
+        "key": "aca9"
+      },
+      "deep9": {
+        "files": 12,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 211938580,
+        "archive_bytes": 48471383,
+        "solid_groups": 4,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 4
+        },
+        "group_mib": 64,
+        "routes": {
+          "binary": {
+            "kind": "binary",
+            "group_mib": 64,
+            "codecs": [
+              "lzma2",
+              "zstd-22"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "chosen_codecs": {
+          "lzma2": 4
+        },
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 211938580,
+        "extents": 207,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "silesia",
+        "key": "deep9"
+      }
+    },
+    "sqlite": {
+      "zstd22": {
+        "case": "sqlite",
+        "key": "zstd22",
+        "archive_bytes": 8068196
+      },
+      "long19": {
+        "case": "sqlite",
+        "key": "long19",
+        "archive_bytes": 8076876
+      },
+      "zstd19": {
+        "case": "sqlite",
+        "key": "zstd19",
+        "archive_bytes": 8089649
+      },
+      "zstd6": {
+        "case": "sqlite",
+        "key": "zstd6",
+        "archive_bytes": 9652692
+      },
+      "xz9e": {
+        "case": "sqlite",
+        "key": "xz9e",
+        "archive_bytes": 5758284
+      },
+      "xz6": {
+        "case": "sqlite",
+        "key": "xz6",
+        "archive_bytes": 5764728
+      },
+      "zip": {
+        "case": "sqlite",
+        "key": "zip",
+        "archive_bytes": 11714684
+      },
+      "zipzstd": {
+        "case": "sqlite",
+        "key": "zipzstd",
+        "archive_bytes": 9830021
+      },
+      "aca8": {
+        "files": 2,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 25710592,
+        "archive_bytes": 7435535,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_zstd": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 25710592,
+        "extents": 25,
+        "program_blocks": 25,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "sqlite",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 2,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 25710592,
+        "archive_bytes": 5307985,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_lzma2": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 25710592,
+        "extents": 25,
+        "program_blocks": 25,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "sqlite",
+        "key": "deep8"
+      },
+      "aca9": {
+        "files": 2,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 25710592,
+        "archive_bytes": 7434392,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_zstd": 1
+        },
+        "group_mib": 32,
+        "routes": {
+          "ext.sqlite": {
+            "kind": "sqlite",
+            "group_mib": 32,
+            "codecs": [
+              "zstd-19",
+              "zstd-22"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "chosen_codecs": {
+          "zstd-22": 1
+        },
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 25710592,
+        "extents": 25,
+        "program_blocks": 25,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "sqlite",
+        "key": "aca9"
+      },
+      "deep9": {
+        "files": 2,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 25710592,
+        "archive_bytes": 5275935,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_lzma2": 1
+        },
+        "group_mib": 32,
+        "routes": {
+          "ext.sqlite": {
+            "kind": "sqlite",
+            "group_mib": 32,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "chosen_codecs": {
+          "lzma2-text": 1
+        },
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 25710592,
+        "extents": 25,
+        "program_blocks": 25,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "sqlite",
+        "key": "deep9"
+      }
+    },
+    "cpython": {
+      "zstd22": {
+        "case": "cpython",
+        "key": "zstd22",
+        "archive_bytes": 3557316
+      },
+      "long19": {
+        "case": "cpython",
+        "key": "long19",
+        "archive_bytes": 3590016
+      },
+      "zstd19": {
+        "case": "cpython",
+        "key": "zstd19",
+        "archive_bytes": 3625394
+      },
+      "zstd6": {
+        "case": "cpython",
+        "key": "zstd6",
+        "archive_bytes": 4542724
+      },
+      "xz9e": {
+        "case": "cpython",
+        "key": "xz9e",
+        "archive_bytes": 3429892
+      },
+      "xz6": {
+        "case": "cpython",
+        "key": "xz6",
+        "archive_bytes": 3531432
+      },
+      "zip": {
+        "case": "cpython",
+        "key": "zip",
+        "archive_bytes": 5674894
+      },
+      "zipzstd": {
+        "case": "cpython",
+        "key": "zipzstd",
+        "archive_bytes": 5600666
+      },
+      "aca8": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 3667869,
+        "solid_groups": 2,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 2
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 2,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 3534076,
+        "solid_groups": 2,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 2
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 2,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "deep8"
+      },
+      "aca9": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 3667869,
+        "solid_groups": 2,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 2
+        },
+        "group_mib": 128,
+        "routes": {
+          "binary": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "zstd-22",
+              "zstd-19"
+            ],
+            "goal": "balanced"
+          },
+          "ext.h": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "zstd-22",
+              "zstd-19"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "chosen_codecs": {
+          "zstd-19": 2
+        },
+        "dictionaries_tried": 2,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "aca9"
+      },
+      "deep9": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 3510459,
+        "solid_groups": 2,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 2
+        },
+        "group_mib": 128,
+        "routes": {
+          "binary": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          },
+          "ext.h": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "chosen_codecs": {
+          "lzma2-text": 2
+        },
+        "dictionaries_tried": 2,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "deep9"
+      }
+    },
+    "cldr": {
+      "zstd22": {
+        "case": "cldr",
+        "key": "zstd22",
+        "archive_bytes": 573075
+      },
+      "long19": {
+        "case": "cldr",
+        "key": "long19",
+        "archive_bytes": 582958
+      },
+      "zstd19": {
+        "case": "cldr",
+        "key": "zstd19",
+        "archive_bytes": 618671
+      },
+      "zstd6": {
+        "case": "cldr",
+        "key": "zstd6",
+        "archive_bytes": 802835
+      },
+      "xz9e": {
+        "case": "cldr",
+        "key": "xz9e",
+        "archive_bytes": 539856
+      },
+      "xz6": {
+        "case": "cldr",
+        "key": "xz6",
+        "archive_bytes": 623208
+      },
+      "zip": {
+        "case": "cldr",
+        "key": "zip",
+        "archive_bytes": 4228667
+      },
+      "zipzstd": {
+        "case": "cldr",
+        "key": "zipzstd",
+        "archive_bytes": 4175404
+      },
+      "aca8": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 518252,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_zstd": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 29,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 480089,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_lzma2": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 29,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "deep8"
+      },
+      "aca9": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 513738,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_zstd": 1
+        },
+        "group_mib": 32,
+        "routes": {
+          "ext.json": {
+            "kind": "json",
+            "group_mib": 32,
+            "codecs": [
+              "zstd-19",
+              "zstd-22"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "chosen_codecs": {
+          "zstd-22": 1
+        },
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 29,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "aca9"
+      },
+      "deep9": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 473372,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_lzma2": 1
+        },
+        "group_mib": 32,
+        "routes": {
+          "ext.json": {
+            "kind": "json",
+            "group_mib": 32,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "chosen_codecs": {
+          "lzma2-text": 1
+        },
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 29,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "deep9"
+      }
+    }
+  },
+  "plans": {
+    "enwik9": {
+      "aca9": {
+        "programs": {},
+        "routes": {
+          "binary": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "zstd-19",
+              "zstd-22"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "sample_bytes": 3145728,
+        "trials": {
+          "binary": {
+            "probe_bytes": 393216,
+            "winner": {
+              "codec": "zstd-19",
+              "mapped": false,
+              "bytes": 127873,
+              "ns": 730500
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 136901,
+                "ns": 823200
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 127873,
+                "ns": 730500
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 127873,
+                "ns": 745900
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 123946,
+                "ns": 4845400
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 123629,
+                "ns": 5133000
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      },
+      "deep9": {
+        "programs": {},
+        "routes": {
+          "binary": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "sample_bytes": 3145728,
+        "trials": {
+          "binary": {
+            "probe_bytes": 393216,
+            "winner": {
+              "codec": "lzma2-text",
+              "mapped": false,
+              "bytes": 123629,
+              "ns": 5356500
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 136901,
+                "ns": 1097800
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 127873,
+                "ns": 966700
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 127873,
+                "ns": 848700
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 123946,
+                "ns": 4921700
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 123629,
+                "ns": 5356500
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      }
+    },
+    "silesia": {
+      "aca9": {
+        "programs": {},
+        "routes": {
+          "binary": {
+            "kind": "binary",
+            "group_mib": 64,
+            "codecs": [
+              "zstd-19",
+              "zstd-22"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "sample_bytes": 3145728,
+        "trials": {
+          "binary": {
+            "probe_bytes": 393216,
+            "winner": {
+              "codec": "zstd-19",
+              "mapped": false,
+              "bytes": 110448,
+              "ns": 594300
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 120150,
+                "ns": 741300
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 110448,
+                "ns": 594300
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 110529,
+                "ns": 702300
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 104676,
+                "ns": 4118800
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      },
+      "deep9": {
+        "programs": {},
+        "routes": {
+          "binary": {
+            "kind": "binary",
+            "group_mib": 64,
+            "codecs": [
+              "lzma2",
+              "zstd-22"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "sample_bytes": 3145728,
+        "trials": {
+          "binary": {
+            "probe_bytes": 393216,
+            "winner": {
+              "codec": "lzma2",
+              "mapped": false,
+              "bytes": 104676,
+              "ns": 4547600
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 120150,
+                "ns": 692700
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 110448,
+                "ns": 492200
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 110529,
+                "ns": 714600
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 104676,
+                "ns": 4547600
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      }
+    },
+    "sqlite": {
+      "aca9": {
+        "programs": {
+          "ext.sqlite": {
+            "level": 12,
+            "ops": [
+              {
+                "op": "sqlite",
+                "page_size": 4096,
+                "json": {
+                  "op": "json",
+                  "values": "varying",
+                  "columns": 64
+                }
+              }
+            ]
+          }
+        },
+        "routes": {
+          "ext.sqlite": {
+            "kind": "sqlite",
+            "group_mib": 32,
+            "codecs": [
+              "zstd-19",
+              "zstd-22"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "sample_bytes": 3145728,
+        "trials": {
+          "ext.sqlite": {
+            "probe_bytes": 335872,
+            "winner": {
+              "codec": "zstd-19",
+              "mapped": false,
+              "bytes": 121939,
+              "ns": 303800
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 125310,
+                "ns": 420500
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 121939,
+                "ns": 303800
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 121915,
+                "ns": 417800
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 116195,
+                "ns": 4741100
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 115218,
+                "ns": 4850500
+              },
+              {
+                "codec": "zstd-6",
+                "mapped": true,
+                "bytes": 125593,
+                "ns": 583300
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": true,
+                "bytes": 121389,
+                "ns": 347600
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": true,
+                "bytes": 121368,
+                "ns": 415500
+              },
+              {
+                "codec": "lzma2",
+                "mapped": true,
+                "bytes": 115817,
+                "ns": 4560400
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": true,
+                "bytes": 115279,
+                "ns": 4624900
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      },
+      "deep9": {
+        "programs": {
+          "ext.sqlite": {
+            "level": 12,
+            "ops": [
+              {
+                "op": "sqlite",
+                "page_size": 4096,
+                "json": {
+                  "op": "json",
+                  "values": "varying",
+                  "columns": 64
+                }
+              }
+            ]
+          }
+        },
+        "routes": {
+          "ext.sqlite": {
+            "kind": "sqlite",
+            "group_mib": 32,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "sample_bytes": 3145728,
+        "trials": {
+          "ext.sqlite": {
+            "probe_bytes": 335872,
+            "winner": {
+              "codec": "lzma2-text",
+              "mapped": false,
+              "bytes": 115218,
+              "ns": 4735700
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 125310,
+                "ns": 369400
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 121939,
+                "ns": 296800
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 121915,
+                "ns": 377500
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 116195,
+                "ns": 5051800
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 115218,
+                "ns": 4735700
+              },
+              {
+                "codec": "zstd-6",
+                "mapped": true,
+                "bytes": 125593,
+                "ns": 298100
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": true,
+                "bytes": 121389,
+                "ns": 480000
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": true,
+                "bytes": 121368,
+                "ns": 327100
+              },
+              {
+                "codec": "lzma2",
+                "mapped": true,
+                "bytes": 115817,
+                "ns": 4825200
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": true,
+                "bytes": 115279,
+                "ns": 4206800
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      }
+    },
+    "cpython": {
+      "aca9": {
+        "programs": {},
+        "routes": {
+          "binary": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "zstd-22",
+              "zstd-19"
+            ],
+            "goal": "balanced"
+          },
+          "ext.h": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "zstd-22",
+              "zstd-19"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "sample_bytes": 3145727,
+        "trials": {
+          "binary": {
+            "probe_bytes": 359259,
+            "winner": {
+              "codec": "zstd-22",
+              "mapped": false,
+              "bytes": 55527,
+              "ns": 339600
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 61594,
+                "ns": 437800
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 55521,
+                "ns": 440500
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 55527,
+                "ns": 339600
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 54080,
+                "ns": 2228800
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 53836,
+                "ns": 2264500
+              }
+            ],
+            "round_trip": true
+          },
+          "ext.h": {
+            "probe_bytes": 277517,
+            "winner": {
+              "codec": "zstd-22",
+              "mapped": false,
+              "bytes": 41772,
+              "ns": 315700
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 46691,
+                "ns": 379100
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 41827,
+                "ns": 328500
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 41772,
+                "ns": 315700
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 37949,
+                "ns": 1799100
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 37466,
+                "ns": 1806300
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      },
+      "deep9": {
+        "programs": {},
+        "routes": {
+          "binary": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          },
+          "ext.h": {
+            "kind": "text",
+            "group_mib": 128,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "sample_bytes": 3145727,
+        "trials": {
+          "binary": {
+            "probe_bytes": 359259,
+            "winner": {
+              "codec": "lzma2-text",
+              "mapped": false,
+              "bytes": 53836,
+              "ns": 2450600
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 61594,
+                "ns": 492100
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 55521,
+                "ns": 369200
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 55527,
+                "ns": 487800
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 54080,
+                "ns": 1982800
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 53836,
+                "ns": 2450600
+              }
+            ],
+            "round_trip": true
+          },
+          "ext.h": {
+            "probe_bytes": 277517,
+            "winner": {
+              "codec": "lzma2-text",
+              "mapped": false,
+              "bytes": 37466,
+              "ns": 1895200
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 46691,
+                "ns": 392100
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 41827,
+                "ns": 448800
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 41772,
+                "ns": 454300
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 37949,
+                "ns": 1875400
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 37466,
+                "ns": 1895200
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      }
+    },
+    "cldr": {
+      "aca9": {
+        "programs": {
+          "ext.json": {
+            "level": 12,
+            "ops": [
+              {
+                "op": "json",
+                "values": "varying",
+                "min_count": 2,
+                "columns": 128
+              }
+            ]
+          }
+        },
+        "routes": {
+          "ext.json": {
+            "kind": "json",
+            "group_mib": 32,
+            "codecs": [
+              "zstd-19",
+              "zstd-22"
+            ],
+            "goal": "balanced"
+          }
+        },
+        "sample_bytes": 3145728,
+        "trials": {
+          "ext.json": {
+            "probe_bytes": 220125,
+            "winner": {
+              "codec": "zstd-19",
+              "mapped": true,
+              "bytes": 13528,
+              "ns": 320100
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 17513,
+                "ns": 222200
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 15167,
+                "ns": 203500
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 15167,
+                "ns": 191400
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 14273,
+                "ns": 779700
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 14106,
+                "ns": 727400
+              },
+              {
+                "codec": "zstd-6",
+                "mapped": true,
+                "bytes": 15476,
+                "ns": 323400
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": true,
+                "bytes": 13528,
+                "ns": 320100
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": true,
+                "bytes": 13523,
+                "ns": 338000
+              },
+              {
+                "codec": "lzma2",
+                "mapped": true,
+                "bytes": 12424,
+                "ns": 820300
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": true,
+                "bytes": 12390,
+                "ns": 882300
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      },
+      "deep9": {
+        "programs": {
+          "ext.json": {
+            "level": 12,
+            "ops": [
+              {
+                "op": "json",
+                "values": "varying",
+                "min_count": 2,
+                "columns": 128
+              }
+            ]
+          }
+        },
+        "routes": {
+          "ext.json": {
+            "kind": "json",
+            "group_mib": 32,
+            "codecs": [
+              "lzma2-text",
+              "zstd-22",
+              "lzma2"
+            ],
+            "goal": "smallest"
+          }
+        },
+        "sample_bytes": 3145728,
+        "trials": {
+          "ext.json": {
+            "probe_bytes": 220125,
+            "winner": {
+              "codec": "lzma2-text",
+              "mapped": true,
+              "bytes": 12390,
+              "ns": 855300
+            },
+            "trials": [
+              {
+                "codec": "zstd-6",
+                "mapped": false,
+                "bytes": 17513,
+                "ns": 221900
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": false,
+                "bytes": 15167,
+                "ns": 211100
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": false,
+                "bytes": 15167,
+                "ns": 198800
+              },
+              {
+                "codec": "lzma2",
+                "mapped": false,
+                "bytes": 14273,
+                "ns": 776500
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": false,
+                "bytes": 14106,
+                "ns": 797500
+              },
+              {
+                "codec": "zstd-6",
+                "mapped": true,
+                "bytes": 15476,
+                "ns": 268800
+              },
+              {
+                "codec": "zstd-19",
+                "mapped": true,
+                "bytes": 13528,
+                "ns": 350200
+              },
+              {
+                "codec": "zstd-22",
+                "mapped": true,
+                "bytes": 13523,
+                "ns": 347100
+              },
+              {
+                "codec": "lzma2",
+                "mapped": true,
+                "bytes": 12424,
+                "ns": 685700
+              },
+              {
+                "codec": "lzma2-text",
+                "mapped": true,
+                "bytes": 12390,
+                "ns": 855300
+              }
+            ],
+            "round_trip": true
+          }
+        }
+      }
+    }
+  },
+  "primary_methods": [
+    "aca9",
+    "aca8",
+    "deep9",
+    "deep8",
+    "zstd6",
+    "zstd19",
+    "long19",
+    "zstd22",
+    "xz6",
+    "xz9e",
+    "zip",
+    "zipzstd"
+  ],
+  "totals": {
+    "zstd22": {
+      "case": "ALL",
+      "key": "zstd22",
+      "label": "Zstd 22",
+      "bytes_in": 1297263073,
+      "archive_bytes": 278156751,
+      "stored_pct": 21.44181521769101,
+      "restore_s": 2.941614800001844,
+      "mib_s": 420.57392230334534
+    },
+    "long19": {
+      "case": "ALL",
+      "key": "long19",
+      "label": "Zstd 19 LDM",
+      "bytes_in": 1297263073,
+      "archive_bytes": 294417313,
+      "stored_pct": 22.695266606112668,
+      "restore_s": 2.851496999996016,
+      "mib_s": 433.86560615146175
+    },
+    "zstd19": {
+      "case": "ALL",
+      "key": "zstd19",
+      "label": "Zstd 19",
+      "bytes_in": 1297263073,
+      "archive_bytes": 300449118,
+      "stored_pct": 23.16023050784858,
+      "restore_s": 2.87194670001918,
+      "mib_s": 430.776265567214
+    },
+    "zstd6": {
+      "case": "ALL",
+      "key": "zstd6",
+      "label": "Zstd 6",
+      "bytes_in": 1297263073,
+      "archive_bytes": 362035305,
+      "stored_pct": 27.90762433118298,
+      "restore_s": 2.8959462999773677,
+      "mib_s": 427.2062898238185
+    },
+    "xz9e": {
+      "case": "ALL",
+      "key": "xz9e",
+      "label": "XZ 9e",
+      "bytes_in": 1297263073,
+      "archive_bytes": 269910144,
+      "stored_pct": 20.806122491085507,
+      "restore_s": 10.818866399975377,
+      "mib_s": 114.35268988488127
+    },
+    "xz6": {
+      "case": "ALL",
+      "key": "xz6",
+      "label": "XZ 6",
+      "bytes_in": 1297263073,
+      "archive_bytes": 289286304,
+      "stored_pct": 22.299740894574896,
+      "restore_s": 11.030835599987768,
+      "mib_s": 112.15528172169641
+    },
+    "zip": {
+      "case": "ALL",
+      "key": "zip",
+      "label": "ZIP Deflate 6",
+      "bytes_in": 1297263073,
+      "archive_bytes": 416804851,
+      "stored_pct": 32.12955488173369,
+      "restore_s": 3.1762478000164265,
+      "mib_s": 389.50565328559946
+    },
+    "zipzstd": {
+      "case": "ALL",
+      "key": "zipzstd",
+      "label": "ZIP Zstd 6",
+      "bytes_in": 1297263073,
+      "archive_bytes": 366912010,
+      "stored_pct": 28.283546925566423,
+      "restore_s": 3.6603338999848347,
+      "mib_s": 337.9927919547099
+    },
+    "aca8": {
+      "case": "ALL",
+      "key": "aca8",
+      "label": "ACA 0.8",
+      "bytes_in": 1297263073,
+      "archive_bytes": 290192573,
+      "stored_pct": 22.3696009729863,
+      "restore_s": 2.8625691000343068,
+      "mib_s": 432.1874620694813
+    },
+    "deep8": {
+      "case": "ALL",
+      "key": "deep8",
+      "label": "ACA 0.8 Deep",
+      "bytes_in": 1297263073,
+      "archive_bytes": 277793496,
+      "stored_pct": 21.413813572723193,
+      "restore_s": 6.533526599974721,
+      "mib_s": 189.35661398350058
+    },
+    "aca9": {
+      "case": "ALL",
+      "key": "aca9",
+      "label": "ACA 0.9",
+      "bytes_in": 1297263073,
+      "archive_bytes": 284177332,
+      "stored_pct": 21.905913913268385,
+      "restore_s": 2.7542469000036363,
+      "mib_s": 449.18502925090445
+    },
+    "deep9": {
+      "case": "ALL",
+      "key": "deep9",
+      "label": "ACA 0.9 Deep",
+      "bytes_in": 1297263073,
+      "archive_bytes": 273024791,
+      "stored_pct": 21.046216197969276,
+      "restore_s": 5.455891699995846,
+      "mib_s": 226.7578871375486
+    },
+    "aca8_new": {
+      "case": "ALL",
+      "key": "aca8_new",
+      "label": "0.8 → 0.9",
+      "bytes_in": 1297263073,
+      "archive_bytes": 290192573,
+      "stored_pct": 22.3696009729863,
+      "restore_s": 4.188980200007791,
+      "mib_s": 295.33834376683023
+    },
+    "deep8_new": {
+      "case": "ALL",
+      "key": "deep8_new",
+      "label": "0.8 Deep → 0.9",
+      "bytes_in": 1297263073,
+      "archive_bytes": 277793496,
+      "stored_pct": 21.413813572723193,
+      "restore_s": 5.127206400007708,
+      "mib_s": 241.2944550741094
+    },
+    "aca9_stream": {
+      "case": "ALL",
+      "key": "aca9_stream",
+      "label": "0.9 stream",
+      "bytes_in": 1297263073,
+      "archive_bytes": 284177332,
+      "stored_pct": 21.905913913268385,
+      "restore_s": 3.867492499979562,
+      "mib_s": 319.888525795172
+    },
+    "deep9_stream": {
+      "case": "ALL",
+      "key": "deep9_stream",
+      "label": "0.9 Deep stream",
+      "bytes_in": 1297263073,
+      "archive_bytes": 273024791,
+      "stored_pct": 21.046216197969276,
+      "restore_s": 7.537454200035427,
+      "mib_s": 164.1358529696315
+    }
+  },
+  "summary": {
+    "enwik9": {
+      "zstd22": {
+        "case": "enwik9",
+        "key": "zstd22",
+        "label": "Zstd 22",
+        "bytes_in": 1000000000,
+        "archive_bytes": 213674948,
+        "stored_pct": 21.3674948,
+        "restore_s": 1.4046318999899086,
+        "mib_s": 678.9496354262648,
+        "min_s": 1.3957093000062741,
+        "max_s": 1.4117389000020921
+      },
+      "long19": {
+        "case": "enwik9",
+        "key": "long19",
+        "label": "Zstd 19 LDM",
+        "bytes_in": 1000000000,
+        "archive_bytes": 229572820,
+        "stored_pct": 22.957282,
+        "restore_s": 1.2546193000016501,
+        "mib_s": 760.1304367029869,
+        "min_s": 1.2452911000000313,
+        "max_s": 1.314483599999221
+      },
+      "zstd19": {
+        "case": "enwik9",
+        "key": "zstd19",
+        "label": "Zstd 19",
+        "bytes_in": 1000000000,
+        "archive_bytes": 235273643,
+        "stored_pct": 23.5273643,
+        "restore_s": 1.3078200000018114,
+        "mib_s": 729.2091544745676,
+        "min_s": 1.2681385000032606,
+        "max_s": 1.4056389999896055
+      },
+      "zstd6": {
+        "case": "enwik9",
+        "key": "zstd6",
+        "label": "Zstd 6",
+        "bytes_in": 1000000000,
+        "archive_bytes": 285805577,
+        "stored_pct": 28.5805577,
+        "restore_s": 1.3229999999894062,
+        "mib_s": 720.8422648631039,
+        "min_s": 1.2889729000016814,
+        "max_s": 1.3866191000124672
+      },
+      "xz9e": {
+        "case": "enwik9",
+        "key": "xz9e",
+        "label": "XZ 9e",
+        "bytes_in": 1000000000,
+        "archive_bytes": 211773576,
+        "stored_pct": 21.1773576,
+        "restore_s": 7.577676299988525,
+        "mib_s": 125.85313474101476,
+        "min_s": 7.454286999985925,
+        "max_s": 7.8819158999976935
+      },
+      "xz6": {
+        "case": "enwik9",
+        "key": "xz6",
+        "label": "XZ 6",
+        "bytes_in": 1000000000,
+        "archive_bytes": 230153820,
+        "stored_pct": 23.015382,
+        "restore_s": 7.688350799988257,
+        "mib_s": 124.04146756775285,
+        "min_s": 7.43519250000827,
+        "max_s": 7.724915700004203
+      },
+      "zip": {
+        "case": "enwik9",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 1000000000,
+        "archive_bytes": 326334658,
+        "stored_pct": 32.6334658,
+        "restore_s": 1.5556747999944491,
+        "mib_s": 613.0293531846455,
+        "min_s": 1.5192649000091478,
+        "max_s": 1.5685033999907319
+      },
+      "zipzstd": {
+        "case": "enwik9",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 1000000000,
+        "archive_bytes": 285899977,
+        "stored_pct": 28.5899977,
+        "restore_s": 1.9013211999990745,
+        "mib_s": 501.58506432617185,
+        "min_s": 1.844445499998983,
+        "max_s": 2.0873076999996556
+      },
+      "aca8": {
+        "case": "enwik9",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 1000000000,
+        "archive_bytes": 226235124,
+        "stored_pct": 22.6235124,
+        "restore_s": 1.5242332000052556,
+        "mib_s": 625.6748090797141,
+        "min_s": 1.5156084999907762,
+        "max_s": 1.5638437000015983,
+        "peak_mib": 510.59375
+      },
+      "deep8": {
+        "case": "enwik9",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 1000000000,
+        "archive_bytes": 219999963,
+        "stored_pct": 21.9999963,
+        "restore_s": 4.270229899993865,
+        "mib_s": 223.33090693960534,
+        "min_s": 3.860718200012343,
+        "max_s": 4.371147700003348,
+        "peak_mib": 507.0546875
+      },
+      "aca9": {
+        "case": "enwik9",
+        "key": "aca9",
+        "label": "ACA 0.9",
+        "bytes_in": 1000000000,
+        "archive_bytes": 220249747,
+        "stored_pct": 22.0249747,
+        "restore_s": 1.737618900006055,
+        "mib_s": 548.8397463925645,
+        "min_s": 1.714571899996372,
+        "max_s": 1.8889634999941336,
+        "decoder_counts": {
+          "native_zstd": 8
+        },
+        "in_flight": 3,
+        "peak_mib": 505.640625
+      },
+      "deep9": {
+        "case": "enwik9",
+        "key": "deep9",
+        "label": "ACA 0.9 Deep",
+        "bytes_in": 1000000000,
+        "archive_bytes": 215293642,
+        "stored_pct": 21.5293642,
+        "restore_s": 3.6460275999997975,
+        "mib_s": 261.5653036763361,
+        "min_s": 3.399869100001524,
+        "max_s": 3.7120722999970894,
+        "decoder_counts": {
+          "native_lzma2": 8
+        },
+        "in_flight": 3,
+        "peak_mib": 503.72265625
+      },
+      "aca8_new": {
+        "case": "enwik9",
+        "key": "aca8_new",
+        "label": "0.8 → 0.9",
+        "bytes_in": 1000000000,
+        "archive_bytes": 226235124,
+        "stored_pct": 22.6235124,
+        "restore_s": 3.2268678000109503,
+        "mib_s": 295.54179951314205,
+        "min_s": 2.5857720999920275,
+        "max_s": 3.2975369000050705,
+        "decoder_counts": {
+          "native_zstd": 15
+        },
+        "in_flight": 4,
+        "peak_mib": 348.84765625
+      },
+      "deep8_new": {
+        "case": "enwik9",
+        "key": "deep8_new",
+        "label": "0.8 Deep → 0.9",
+        "bytes_in": 1000000000,
+        "archive_bytes": 219999963,
+        "stored_pct": 21.9999963,
+        "restore_s": 3.3777158000011696,
+        "mib_s": 282.34297166325234,
+        "min_s": 2.967905299999984,
+        "max_s": 3.50571260000288,
+        "decoder_counts": {
+          "native_lzma2": 15
+        },
+        "in_flight": 4,
+        "peak_mib": 347.50390625
+      },
+      "aca9_stream": {
+        "case": "enwik9",
+        "key": "aca9_stream",
+        "label": "0.9 stream",
+        "bytes_in": 1000000000,
+        "archive_bytes": 220249747,
+        "stored_pct": 22.0249747,
+        "restore_s": 2.9053548999945633,
+        "mib_s": 328.24709862744635,
+        "min_s": 2.7479292000061832,
+        "max_s": 3.0473533000040334,
+        "decoder_counts": {
+          "stream_zstd": 8
+        },
+        "in_flight": 2,
+        "peak_mib": 413.0390625
+      },
+      "deep9_stream": {
+        "case": "enwik9",
+        "key": "deep9_stream",
+        "label": "0.9 Deep stream",
+        "bytes_in": 1000000000,
+        "archive_bytes": 215293642,
+        "stored_pct": 21.5293642,
+        "restore_s": 5.643997100007255,
+        "mib_s": 168.9714398338412,
+        "min_s": 5.375603899999987,
+        "max_s": 5.909641200007172,
+        "decoder_counts": {
+          "stream_lzma2": 8
+        },
+        "in_flight": 2,
+        "peak_mib": 533.6484375
+      }
+    },
+    "silesia": {
+      "zstd22": {
+        "case": "silesia",
+        "key": "zstd22",
+        "label": "Zstd 22",
+        "bytes_in": 211938580,
+        "archive_bytes": 52283216,
+        "stored_pct": 24.669041379818626,
+        "restore_s": 0.2922390000021551,
+        "mib_s": 691.6269916065987,
+        "min_s": 0.29110179998679087,
+        "max_s": 0.29798449999361765
+      },
+      "long19": {
+        "case": "silesia",
+        "key": "long19",
+        "label": "Zstd 19 LDM",
+        "bytes_in": 211938580,
+        "archive_bytes": 52594643,
+        "stored_pct": 24.8159834797421,
+        "restore_s": 0.279002399998717,
+        "mib_s": 724.4395761561219,
+        "min_s": 0.27316790001350455,
+        "max_s": 0.288051000010455
+      },
+      "zstd19": {
+        "case": "silesia",
+        "key": "zstd19",
+        "label": "Zstd 19",
+        "bytes_in": 211938580,
+        "archive_bytes": 52841761,
+        "stored_pct": 24.932582354755798,
+        "restore_s": 0.26749179999751505,
+        "mib_s": 755.6133698434456,
+        "min_s": 0.2627083999977913,
+        "max_s": 0.27187189999676775
+      },
+      "zstd6": {
+        "case": "silesia",
+        "key": "zstd6",
+        "label": "Zstd 6",
+        "bytes_in": 211938580,
+        "archive_bytes": 61231477,
+        "stored_pct": 28.891142424375968,
+        "restore_s": 0.2622181999904569,
+        "mib_s": 770.8098843214057,
+        "min_s": 0.2562796999991406,
+        "max_s": 0.27390220000233967
+      },
+      "xz9e": {
+        "case": "silesia",
+        "key": "xz9e",
+        "label": "XZ 9e",
+        "bytes_in": 211938580,
+        "archive_bytes": 48408536,
+        "stored_pct": 22.840832471369772,
+        "restore_s": 1.665116299991496,
+        "mib_s": 121.38514312942802,
+        "min_s": 1.662983100002748,
+        "max_s": 1.6816576000128407
+      },
+      "xz6": {
+        "case": "silesia",
+        "key": "xz6",
+        "label": "XZ 6",
+        "bytes_in": 211938580,
+        "archive_bytes": 49213116,
+        "stored_pct": 23.2204613242195,
+        "restore_s": 1.7219996000058018,
+        "mib_s": 117.37539335138658,
+        "min_s": 1.6595002000103705,
+        "max_s": 1.7418507999973372
+      },
+      "zip": {
+        "case": "silesia",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 211938580,
+        "archive_bytes": 68851948,
+        "stored_pct": 32.48674592422012,
+        "restore_s": 0.32277759999851696,
+        "mib_s": 626.1908521611784,
+        "min_s": 0.3065387999959057,
+        "max_s": 0.3619334999966668
+      },
+      "zipzstd": {
+        "case": "silesia",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 211938580,
+        "archive_bytes": 61405942,
+        "stored_pct": 28.973461084810513,
+        "restore_s": 0.3884166999923764,
+        "mib_s": 520.3699542413558,
+        "min_s": 0.3155752000020584,
+        "max_s": 0.4025376000063261
+      },
+      "aca8": {
+        "case": "silesia",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 211938580,
+        "archive_bytes": 52335793,
+        "stored_pct": 24.693849038716785,
+        "restore_s": 0.23406380000233185,
+        "mib_s": 863.5268691681401,
+        "min_s": 0.23201730000437237,
+        "max_s": 0.24058969999896362,
+        "peak_mib": 493.9375
+      },
+      "deep8": {
+        "case": "silesia",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 211938580,
+        "archive_bytes": 48471383,
+        "stored_pct": 22.870485873784755,
+        "restore_s": 0.8774971999955596,
+        "mib_s": 230.33735082303863,
+        "min_s": 0.8053712999972049,
+        "max_s": 0.881084099994041,
+        "peak_mib": 433.0703125
+      },
+      "aca9": {
+        "case": "silesia",
+        "key": "aca9",
+        "label": "ACA 0.9",
+        "bytes_in": 211938580,
+        "archive_bytes": 52311586,
+        "stored_pct": 24.682427333428393,
+        "restore_s": 0.20292880000488367,
+        "mib_s": 996.0162401627916,
+        "min_s": 0.20247889999882318,
+        "max_s": 0.2074365000007674,
+        "decoder_counts": {
+          "native_zstd": 4
+        },
+        "in_flight": 4,
+        "peak_mib": 260.1796875
+      },
+      "deep9": {
+        "case": "silesia",
+        "key": "deep9",
+        "label": "ACA 0.9 Deep",
+        "bytes_in": 211938580,
+        "archive_bytes": 48471383,
+        "stored_pct": 22.870485873784755,
+        "restore_s": 0.7557841999951052,
+        "mib_s": 267.4313387378571,
+        "min_s": 0.725089300001855,
+        "max_s": 0.7825121999921976,
+        "decoder_counts": {
+          "native_lzma2": 4
+        },
+        "in_flight": 4,
+        "peak_mib": 239.86328125
+      },
+      "aca8_new": {
+        "case": "silesia",
+        "key": "aca8_new",
+        "label": "0.8 → 0.9",
+        "bytes_in": 211938580,
+        "archive_bytes": 52335793,
+        "stored_pct": 24.693849038716785,
+        "restore_s": 0.20471320000069682,
+        "mib_s": 987.3343800054092,
+        "min_s": 0.19305840000743046,
+        "max_s": 0.20627119998971466,
+        "decoder_counts": {
+          "native_zstd": 4
+        },
+        "in_flight": 4,
+        "peak_mib": 260.27734375
+      },
+      "deep8_new": {
+        "case": "silesia",
+        "key": "deep8_new",
+        "label": "0.8 Deep → 0.9",
+        "bytes_in": 211938580,
+        "archive_bytes": 48471383,
+        "stored_pct": 22.870485873784755,
+        "restore_s": 0.6941427999990992,
+        "mib_s": 291.1798269777827,
+        "min_s": 0.6914811999886297,
+        "max_s": 0.7393889999948442,
+        "decoder_counts": {
+          "native_lzma2": 4
+        },
+        "in_flight": 4,
+        "peak_mib": 239.5390625
+      },
+      "aca9_stream": {
+        "case": "silesia",
+        "key": "aca9_stream",
+        "label": "0.9 stream",
+        "bytes_in": 211938580,
+        "archive_bytes": 52311586,
+        "stored_pct": 24.682427333428393,
+        "restore_s": 0.23519859999942128,
+        "mib_s": 859.3604740934201,
+        "min_s": 0.19304689999262337,
+        "max_s": 0.24071539999567904,
+        "decoder_counts": {
+          "stream_zstd": 4
+        },
+        "in_flight": 3,
+        "peak_mib": 494.23046875
+      },
+      "deep9_stream": {
+        "case": "silesia",
+        "key": "deep9_stream",
+        "label": "0.9 Deep stream",
+        "bytes_in": 211938580,
+        "archive_bytes": 48471383,
+        "stored_pct": 22.870485873784755,
+        "restore_s": 0.8705103000102099,
+        "mib_s": 232.18608717121523,
+        "min_s": 0.8656619000103092,
+        "max_s": 0.8865925999998581,
+        "decoder_counts": {
+          "stream_lzma2": 4
+        },
+        "in_flight": 3,
+        "peak_mib": 446.32421875
+      }
+    },
+    "sqlite": {
+      "zstd22": {
+        "case": "sqlite",
+        "key": "zstd22",
+        "label": "Zstd 22",
+        "bytes_in": 25710592,
+        "archive_bytes": 8068196,
+        "stored_pct": 31.380825459017046,
+        "restore_s": 0.06259490000957157,
+        "mib_s": 391.7177157603997,
+        "min_s": 0.05925189999106806,
+        "max_s": 0.06514539998897817
+      },
+      "long19": {
+        "case": "sqlite",
+        "key": "long19",
+        "label": "Zstd 19 LDM",
+        "bytes_in": 25710592,
+        "archive_bytes": 8076876,
+        "stored_pct": 31.41458586406723,
+        "restore_s": 0.060677799992845394,
+        "mib_s": 404.0939396763088,
+        "min_s": 0.058146099996520206,
+        "max_s": 0.06909280001127627
+      },
+      "zstd19": {
+        "case": "sqlite",
+        "key": "zstd19",
+        "label": "Zstd 19",
+        "bytes_in": 25710592,
+        "archive_bytes": 8089649,
+        "stored_pct": 31.464265778088656,
+        "restore_s": 0.05793840000114869,
+        "mib_s": 423.2000063777024,
+        "min_s": 0.056094200001098216,
+        "max_s": 0.06076849999953993
+      },
+      "zstd6": {
+        "case": "sqlite",
+        "key": "zstd6",
+        "label": "Zstd 6",
+        "bytes_in": 25710592,
+        "archive_bytes": 9652692,
+        "stored_pct": 37.54363960191971,
+        "restore_s": 0.051323499996215105,
+        "mib_s": 477.74472223851086,
+        "min_s": 0.049441199997090735,
+        "max_s": 0.0544099999970058
+      },
+      "xz9e": {
+        "case": "sqlite",
+        "key": "xz9e",
+        "label": "XZ 9e",
+        "bytes_in": 25710592,
+        "archive_bytes": 5758284,
+        "stored_pct": 22.39654380575912,
+        "restore_s": 0.2542017000087071,
+        "mib_s": 96.4569916297182,
+        "min_s": 0.2447505000018282,
+        "max_s": 0.2605985999980476
+      },
+      "xz6": {
+        "case": "sqlite",
+        "key": "xz6",
+        "label": "XZ 6",
+        "bytes_in": 25710592,
+        "archive_bytes": 5764728,
+        "stored_pct": 22.421607406006054,
+        "restore_s": 0.24970489999395795,
+        "mib_s": 98.19403323920874,
+        "min_s": 0.24609179999970365,
+        "max_s": 0.2512659999920288
+      },
+      "zip": {
+        "case": "sqlite",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 25710592,
+        "archive_bytes": 11714684,
+        "stored_pct": 45.56364940955074,
+        "restore_s": 0.05809150000277441,
+        "mib_s": 422.0846638291138,
+        "min_s": 0.05785069998819381,
+        "max_s": 0.058332200002041645
+      },
+      "zipzstd": {
+        "case": "sqlite",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 25710592,
+        "archive_bytes": 9830021,
+        "stored_pct": 38.23335145297315,
+        "restore_s": 0.04932229999394622,
+        "mib_s": 497.1287075624922,
+        "min_s": 0.03979300000355579,
+        "max_s": 0.04940830000850838
+      },
+      "aca8": {
+        "case": "sqlite",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 25710592,
+        "archive_bytes": 7435535,
+        "stored_pct": 28.920123659540785,
+        "restore_s": 0.09450590000778902,
+        "mib_s": 259.4497406826361,
+        "min_s": 0.08497450000140816,
+        "max_s": 0.0955132999952184
+      },
+      "deep8": {
+        "case": "sqlite",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 25710592,
+        "archive_bytes": 5307985,
+        "stored_pct": 20.64512944703879,
+        "restore_s": 0.31937919999472797,
+        "mib_s": 76.77247375660264,
+        "min_s": 0.299388799990993,
+        "max_s": 0.32939060000353493
+      },
+      "aca9": {
+        "case": "sqlite",
+        "key": "aca9",
+        "label": "ACA 0.9",
+        "bytes_in": 25710592,
+        "archive_bytes": 7434392,
+        "stored_pct": 28.9156780209495,
+        "restore_s": 0.08883949999290053,
+        "mib_s": 275.9980780166417,
+        "min_s": 0.07818349999433849,
+        "max_s": 0.09940229999483563,
+        "decoder_counts": {
+          "native_zstd": 1
+        },
+        "in_flight": 1
+      },
+      "deep9": {
+        "case": "sqlite",
+        "key": "deep9",
+        "label": "ACA 0.9 Deep",
+        "bytes_in": 25710592,
+        "archive_bytes": 5275935,
+        "stored_pct": 20.52047265189382,
+        "restore_s": 0.28386710000631865,
+        "mib_s": 86.37679833081825,
+        "min_s": 0.27646949999325443,
+        "max_s": 0.30313860000751447,
+        "decoder_counts": {
+          "native_lzma2": 1
+        },
+        "in_flight": 1
+      },
+      "aca8_new": {
+        "case": "sqlite",
+        "key": "aca8_new",
+        "label": "0.8 → 0.9",
+        "bytes_in": 25710592,
+        "archive_bytes": 7435535,
+        "stored_pct": 28.920123659540785,
+        "restore_s": 0.09526550000009593,
+        "mib_s": 257.38101673717466,
+        "min_s": 0.07389529999636579,
+        "max_s": 0.09916030000022147,
+        "decoder_counts": {
+          "native_zstd": 1
+        },
+        "in_flight": 1
+      },
+      "deep8_new": {
+        "case": "sqlite",
+        "key": "deep8_new",
+        "label": "0.8 Deep → 0.9",
+        "bytes_in": 25710592,
+        "archive_bytes": 5307985,
+        "stored_pct": 20.64512944703879,
+        "restore_s": 0.2970713000104297,
+        "mib_s": 82.5375297079831,
+        "min_s": 0.2770055000000866,
+        "max_s": 0.3128132999991067,
+        "decoder_counts": {
+          "native_lzma2": 1
+        },
+        "in_flight": 1
+      },
+      "aca9_stream": {
+        "case": "sqlite",
+        "key": "aca9_stream",
+        "label": "0.9 stream",
+        "bytes_in": 25710592,
+        "archive_bytes": 7434392,
+        "stored_pct": 28.9156780209495,
+        "restore_s": 0.08611029999156017,
+        "mib_s": 284.7456256963825,
+        "min_s": 0.08042150000983384,
+        "max_s": 0.09338839999691118,
+        "decoder_counts": {
+          "stream_zstd": 1
+        },
+        "in_flight": 1
+      },
+      "deep9_stream": {
+        "case": "sqlite",
+        "key": "deep9_stream",
+        "label": "0.9 Deep stream",
+        "bytes_in": 25710592,
+        "archive_bytes": 5275935,
+        "stored_pct": 20.52047265189382,
+        "restore_s": 0.3034930000139866,
+        "mib_s": 80.79109320106232,
+        "min_s": 0.29521709999244194,
+        "max_s": 0.3552674999955343,
+        "decoder_counts": {
+          "stream_lzma2": 1
+        },
+        "in_flight": 1
+      }
+    },
+    "cpython": {
+      "zstd22": {
+        "case": "cpython",
+        "key": "zstd22",
+        "label": "Zstd 22",
+        "bytes_in": 26921242,
+        "archive_bytes": 3557316,
+        "stored_pct": 13.213788576321999,
+        "restore_s": 0.3910156000056304,
+        "mib_s": 65.66003264521297,
+        "min_s": 0.3892884000088088,
+        "max_s": 0.41507540000020526
+      },
+      "long19": {
+        "case": "cpython",
+        "key": "long19",
+        "label": "Zstd 19 LDM",
+        "bytes_in": 26921242,
+        "archive_bytes": 3590016,
+        "stored_pct": 13.335253997568167,
+        "restore_s": 0.4073867999977665,
+        "mib_s": 63.02142597967824,
+        "min_s": 0.38238389999605715,
+        "max_s": 0.4076047999988077
+      },
+      "zstd19": {
+        "case": "cpython",
+        "key": "zstd19",
+        "label": "Zstd 19",
+        "bytes_in": 26921242,
+        "archive_bytes": 3625394,
+        "stored_pct": 13.46666695392434,
+        "restore_s": 0.4035965000075521,
+        "mib_s": 63.6132797501386,
+        "min_s": 0.39634680000017397,
+        "max_s": 0.4078556999884313
+      },
+      "zstd6": {
+        "case": "cpython",
+        "key": "zstd6",
+        "label": "Zstd 6",
+        "bytes_in": 26921242,
+        "archive_bytes": 4542724,
+        "stored_pct": 16.874124901072545,
+        "restore_s": 0.4284278999984963,
+        "mib_s": 59.926295792704764,
+        "min_s": 0.398547899996629,
+        "max_s": 0.46920370000589173
+      },
+      "xz9e": {
+        "case": "cpython",
+        "key": "xz9e",
+        "label": "XZ 9e",
+        "bytes_in": 26921242,
+        "archive_bytes": 3429892,
+        "stored_pct": 12.740467174582808,
+        "restore_s": 0.49360849999357015,
+        "mib_s": 52.013077289981155,
+        "min_s": 0.4832431999966502,
+        "max_s": 0.5229849000024842
+      },
+      "xz6": {
+        "case": "cpython",
+        "key": "xz6",
+        "label": "XZ 6",
+        "bytes_in": 26921242,
+        "archive_bytes": 3531432,
+        "stored_pct": 13.11764145205485,
+        "restore_s": 0.49045250000199303,
+        "mib_s": 52.34777488350635,
+        "min_s": 0.48504549999779556,
+        "max_s": 0.5309960000013234
+      },
+      "zip": {
+        "case": "cpython",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 26921242,
+        "archive_bytes": 5674894,
+        "stored_pct": 21.07961438034694,
+        "restore_s": 0.3994710000115447,
+        "mib_s": 64.27024004349565,
+        "min_s": 0.396648499998264,
+        "max_s": 0.41747340001165867
+      },
+      "zipzstd": {
+        "case": "cpython",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 26921242,
+        "archive_bytes": 5600666,
+        "stored_pct": 20.803891588657017,
+        "restore_s": 0.48291649999737274,
+        "mib_s": 53.16467145209763,
+        "min_s": 0.4741593999933684,
+        "max_s": 0.48701479998999275
+      },
+      "aca8": {
+        "case": "cpython",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 26921242,
+        "archive_bytes": 3667869,
+        "stored_pct": 13.624441992683696,
+        "restore_s": 0.26923820000956766,
+        "mib_s": 95.35830004897103,
+        "min_s": 0.26318379999429453,
+        "max_s": 0.28370519999589305
+      },
+      "deep8": {
+        "case": "cpython",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 26921242,
+        "archive_bytes": 3534076,
+        "stored_pct": 13.127462692843071,
+        "restore_s": 0.31347949999326374,
+        "mib_s": 81.90040197751027,
+        "min_s": 0.2944733000040287,
+        "max_s": 0.7300350000004983
+      },
+      "aca9": {
+        "case": "cpython",
+        "key": "aca9",
+        "label": "ACA 0.9",
+        "bytes_in": 26921242,
+        "archive_bytes": 3667869,
+        "stored_pct": 13.624441992683696,
+        "restore_s": 0.2094580999983009,
+        "mib_s": 122.5739040952128,
+        "min_s": 0.19725159999507014,
+        "max_s": 0.235417600008077,
+        "decoder_counts": {
+          "native_zstd": 2
+        },
+        "in_flight": 2
+      },
+      "deep9": {
+        "case": "cpython",
+        "key": "deep9",
+        "label": "ACA 0.9 Deep",
+        "bytes_in": 26921242,
+        "archive_bytes": 3510459,
+        "stored_pct": 13.039736428207881,
+        "restore_s": 0.24233700000331737,
+        "mib_s": 105.94377689253301,
+        "min_s": 0.2308515000040643,
+        "max_s": 0.2470828000077745,
+        "decoder_counts": {
+          "native_lzma2": 2
+        },
+        "in_flight": 2
+      },
+      "aca8_new": {
+        "case": "cpython",
+        "key": "aca8_new",
+        "label": "0.8 → 0.9",
+        "bytes_in": 26921242,
+        "archive_bytes": 3667869,
+        "stored_pct": 13.624441992683696,
+        "restore_s": 0.20901819999562576,
+        "mib_s": 122.83187330909233,
+        "min_s": 0.19376949999423232,
+        "max_s": 0.21709559998998884,
+        "decoder_counts": {
+          "native_zstd": 2
+        },
+        "in_flight": 2
+      },
+      "deep8_new": {
+        "case": "cpython",
+        "key": "deep8_new",
+        "label": "0.8 Deep → 0.9",
+        "bytes_in": 26921242,
+        "archive_bytes": 3534076,
+        "stored_pct": 13.127462692843071,
+        "restore_s": 0.27729919999546837,
+        "mib_s": 92.58626444496339,
+        "min_s": 0.27070360000652727,
+        "max_s": 0.3113182999950368,
+        "decoder_counts": {
+          "native_lzma2": 2
+        },
+        "in_flight": 2
+      },
+      "aca9_stream": {
+        "case": "cpython",
+        "key": "aca9_stream",
+        "label": "0.9 stream",
+        "bytes_in": 26921242,
+        "archive_bytes": 3667869,
+        "stored_pct": 13.624441992683696,
+        "restore_s": 0.2027410000009695,
+        "mib_s": 126.63495327059871,
+        "min_s": 0.19644429998879787,
+        "max_s": 0.20444050000514835,
+        "decoder_counts": {
+          "stream_zstd": 2
+        },
+        "in_flight": 2
+      },
+      "deep9_stream": {
+        "case": "cpython",
+        "key": "deep9_stream",
+        "label": "0.9 Deep stream",
+        "bytes_in": 26921242,
+        "archive_bytes": 3510459,
+        "stored_pct": 13.039736428207881,
+        "restore_s": 0.2398520999995526,
+        "mib_s": 107.04136866512788,
+        "min_s": 0.2365838999976404,
+        "max_s": 0.2404023999988567,
+        "decoder_counts": {
+          "stream_lzma2": 2
+        },
+        "in_flight": 2
+      }
+    },
+    "cldr": {
+      "zstd22": {
+        "case": "cldr",
+        "key": "zstd22",
+        "label": "Zstd 22",
+        "bytes_in": 32692659,
+        "archive_bytes": 573075,
+        "stored_pct": 1.7529164574836205,
+        "restore_s": 0.7911333999945782,
+        "mib_s": 39.40947155503902,
+        "min_s": 0.7827738000050886,
+        "max_s": 0.8162760999985039
+      },
+      "long19": {
+        "case": "cldr",
+        "key": "long19",
+        "label": "Zstd 19 LDM",
+        "bytes_in": 32692659,
+        "archive_bytes": 582958,
+        "stored_pct": 1.7831464855764714,
+        "restore_s": 0.8498107000050368,
+        "mib_s": 36.68834626716614,
+        "min_s": 0.8420839000027627,
+        "max_s": 0.9706375999958254
+      },
+      "zstd19": {
+        "case": "cldr",
+        "key": "zstd19",
+        "label": "Zstd 19",
+        "bytes_in": 32692659,
+        "archive_bytes": 618671,
+        "stored_pct": 1.8923850764173082,
+        "restore_s": 0.8351000000111526,
+        "mib_s": 37.334629652629935,
+        "min_s": 0.7858351000031689,
+        "max_s": 0.8552099000080489
+      },
+      "zstd6": {
+        "case": "cldr",
+        "key": "zstd6",
+        "label": "Zstd 6",
+        "bytes_in": 32692659,
+        "archive_bytes": 802835,
+        "stored_pct": 2.4557041995268722,
+        "restore_s": 0.8309767000027932,
+        "mib_s": 37.51988379845408,
+        "min_s": 0.777132300005178,
+        "max_s": 0.8629799999907846
+      },
+      "xz9e": {
+        "case": "cldr",
+        "key": "xz9e",
+        "label": "XZ 9e",
+        "bytes_in": 32692659,
+        "archive_bytes": 539856,
+        "stored_pct": 1.6513064905488415,
+        "restore_s": 0.828263599993079,
+        "mib_s": 37.64278573100178,
+        "min_s": 0.8214130999986082,
+        "max_s": 0.9017211000027601
+      },
+      "xz6": {
+        "case": "cldr",
+        "key": "xz6",
+        "label": "XZ 6",
+        "bytes_in": 32692659,
+        "archive_bytes": 623208,
+        "stored_pct": 1.9062628096417609,
+        "restore_s": 0.8803277999977581,
+        "mib_s": 35.41652237201533,
+        "min_s": 0.8699701000005007,
+        "max_s": 0.9012211999943247
+      },
+      "zip": {
+        "case": "cldr",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 32692659,
+        "archive_bytes": 4228667,
+        "stored_pct": 12.934607123880625,
+        "restore_s": 0.8402329000091413,
+        "mib_s": 37.10655607866394,
+        "min_s": 0.8307424999948125,
+        "max_s": 0.8682912000076612
+      },
+      "zipzstd": {
+        "case": "cldr",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 32692659,
+        "archive_bytes": 4175404,
+        "stored_pct": 12.771686756956662,
+        "restore_s": 0.8383572000020649,
+        "mib_s": 37.189576499433464,
+        "min_s": 0.8214196000044467,
+        "max_s": 0.8519603000022471
+      },
+      "aca8": {
+        "case": "cldr",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 32692659,
+        "archive_bytes": 518252,
+        "stored_pct": 1.5852243771300463,
+        "restore_s": 0.7405280000093626,
+        "mib_s": 42.102593315760444,
+        "min_s": 0.6971812999981921,
+        "max_s": 0.7906446999986656
+      },
+      "deep8": {
+        "case": "cldr",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 32692659,
+        "archive_bytes": 480089,
+        "stored_pct": 1.4684917491721918,
+        "restore_s": 0.7529407999973046,
+        "mib_s": 41.40850014163033,
+        "min_s": 0.7139142000087304,
+        "max_s": 0.7773126999964006
+      },
+      "aca9": {
+        "case": "cldr",
+        "key": "aca9",
+        "label": "ACA 0.9",
+        "bytes_in": 32692659,
+        "archive_bytes": 513738,
+        "stored_pct": 1.5714169960907738,
+        "restore_s": 0.5154016000014963,
+        "mib_s": 60.492922845480344,
+        "min_s": 0.4465453000011621,
+        "max_s": 0.7032735000102548,
+        "decoder_counts": {
+          "native_zstd": 1
+        },
+        "in_flight": 1
+      },
+      "deep9": {
+        "case": "cldr",
+        "key": "deep9",
+        "label": "ACA 0.9 Deep",
+        "bytes_in": 32692659,
+        "archive_bytes": 473372,
+        "stored_pct": 1.4479458523089235,
+        "restore_s": 0.5278757999913068,
+        "mib_s": 59.06341837197516,
+        "min_s": 0.4892316000041319,
+        "max_s": 0.5582933999976376,
+        "decoder_counts": {
+          "native_lzma2": 1
+        },
+        "in_flight": 1
+      },
+      "aca8_new": {
+        "case": "cldr",
+        "key": "aca8_new",
+        "label": "0.8 → 0.9",
+        "bytes_in": 32692659,
+        "archive_bytes": 518252,
+        "stored_pct": 1.5852243771300463,
+        "restore_s": 0.4531155000004219,
+        "mib_s": 68.80839261358,
+        "min_s": 0.4360490999970352,
+        "max_s": 0.4607205000065733,
+        "decoder_counts": {
+          "native_zstd": 1
+        },
+        "in_flight": 1
+      },
+      "deep8_new": {
+        "case": "cldr",
+        "key": "deep8_new",
+        "label": "0.8 Deep → 0.9",
+        "bytes_in": 32692659,
+        "archive_bytes": 480089,
+        "stored_pct": 1.4684917491721918,
+        "restore_s": 0.48097730000154115,
+        "mib_s": 64.82249624509875,
+        "min_s": 0.44270279999182094,
+        "max_s": 0.5016230000037467,
+        "decoder_counts": {
+          "native_lzma2": 1
+        },
+        "in_flight": 1
+      },
+      "aca9_stream": {
+        "case": "cldr",
+        "key": "aca9_stream",
+        "label": "0.9 stream",
+        "bytes_in": 32692659,
+        "archive_bytes": 513738,
+        "stored_pct": 1.5714169960907738,
+        "restore_s": 0.43808769999304786,
+        "mib_s": 71.16873909909457,
+        "min_s": 0.4283432000083849,
+        "max_s": 0.4799302000028547,
+        "decoder_counts": {
+          "stream_zstd": 1
+        },
+        "in_flight": 1
+      },
+      "deep9_stream": {
+        "case": "cldr",
+        "key": "deep9_stream",
+        "label": "0.9 Deep stream",
+        "bytes_in": 32692659,
+        "archive_bytes": 473372,
+        "stored_pct": 1.4479458523089235,
+        "restore_s": 0.47960170000442304,
+        "mib_s": 65.0084209940042,
+        "min_s": 0.42443650000495836,
+        "max_s": 0.4961162000108743,
+        "decoder_counts": {
+          "stream_lzma2": 1
+        },
+        "in_flight": 1
+      }
+    }
+  },
+  "restore_runs": [
+    {
+      "case": "sqlite",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 8089649,
+      "restore_s": 0.05793840000114869,
+      "mib_s": 423.2000063777024,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 61231477,
+      "restore_s": 0.2562796999991406,
+      "mib_s": 788.6710512080713,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 4228667,
+      "restore_s": 0.8402329000091413,
+      "mib_s": 37.10655607866394,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 623208,
+      "restore_s": 0.8699701000005007,
+      "mib_s": 35.83818481038566,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_stream",
+      "iteration": 1,
+      "archive_bytes": 215293642,
+      "restore_s": 5.909641200007172,
+      "mib_s": 161.37600983374296,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534730714,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 235273643,
+      "restore_s": 1.2681385000032606,
+      "mib_s": 752.0269405934746,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new",
+      "iteration": 1,
+      "archive_bytes": 226235124,
+      "restore_s": 2.5857720999920275,
+      "mib_s": 368.8160748618142,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 340877447,
+      "decoder_counts": {
+        "native_zstd": 15
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 61405942,
+      "restore_s": 0.4025376000063261,
+      "mib_s": 502.1155300733022,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 3534076,
+      "restore_s": 0.31347949999326374,
+      "mib_s": 81.90040197751027,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172365964
+    },
+    {
+      "case": "cldr",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 480089,
+      "restore_s": 0.7529407999973046,
+      "mib_s": 41.40850014163033,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106086136
+    },
+    {
+      "case": "sqlite",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 5764728,
+      "restore_s": 0.24970489999395795,
+      "mib_s": 98.19403323920874,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca8_new",
+      "iteration": 1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.21709559998998884,
+      "mib_s": 118.26171079626286,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32667874,
+      "decoder_counts": {
+        "native_zstd": 2
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 3590016,
+      "restore_s": 0.4076047999988077,
+      "mib_s": 62.987720118193714,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca9",
+      "iteration": 1,
+      "archive_bytes": 513738,
+      "restore_s": 0.5154016000014963,
+      "mib_s": 60.492922845480344,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128829242,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 229572820,
+      "restore_s": 1.2452911000000313,
+      "mib_s": 765.8244055596527,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep9_stream",
+      "iteration": 1,
+      "archive_bytes": 473372,
+      "restore_s": 0.4961162000108743,
+      "mib_s": 62.84444898724179,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106072702,
+      "decoder_counts": {
+        "stream_lzma2": 1
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 48408536,
+      "restore_s": 1.662983100002748,
+      "mib_s": 121.54085053617041,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 7435535,
+      "restore_s": 0.09450590000778902,
+      "mib_s": 259.4497406826361,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127150168
+    },
+    {
+      "case": "cpython",
+      "key": "aca9",
+      "iteration": 1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.235417600008077,
+      "mib_s": 109.05767903621636,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32667874,
+      "decoder_counts": {
+        "native_zstd": 2
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 213674948,
+      "restore_s": 1.3957093000062741,
+      "mib_s": 683.2900779567514,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 52335793,
+      "restore_s": 0.24058969999896362,
+      "mib_s": 840.1040460272488,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496926058
+    },
+    {
+      "case": "silesia",
+      "key": "deep9",
+      "iteration": 1,
+      "archive_bytes": 48471383,
+      "restore_s": 0.7825121999921976,
+      "mib_s": 258.2967785085353,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 264603355,
+      "decoder_counts": {
+        "native_lzma2": 4
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 9652692,
+      "restore_s": 0.049441199997090735,
+      "mib_s": 495.93317418353115,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep9",
+      "iteration": 1,
+      "archive_bytes": 3510459,
+      "restore_s": 0.2470828000077745,
+      "mib_s": 103.90888018247077,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32510464,
+      "decoder_counts": {
+        "native_lzma2": 2
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 539856,
+      "restore_s": 0.828263599993079,
+      "mib_s": 37.64278573100178,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 5674894,
+      "restore_s": 0.3994710000115447,
+      "mib_s": 64.27024004349565,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "deep9_stream",
+      "iteration": 1,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8865925999998581,
+      "mib_s": 227.97435981491802,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102,
+      "decoder_counts": {
+        "stream_lzma2": 4
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8_new",
+      "iteration": 1,
+      "archive_bytes": 5307985,
+      "restore_s": 0.3128132999991067,
+      "mib_s": 78.38391542197861,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 117794810,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 5307985,
+      "restore_s": 0.32939060000353493,
+      "mib_s": 74.43907400434883,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111823580
+    },
+    {
+      "case": "silesia",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 52594643,
+      "restore_s": 0.279002399998717,
+      "mib_s": 724.4395761561219,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep9",
+      "iteration": 1,
+      "archive_bytes": 473372,
+      "restore_s": 0.4892316000041319,
+      "mib_s": 63.72881314915945,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128788876,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 3429892,
+      "restore_s": 0.5229849000024842,
+      "mib_s": 49.09146910558082,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 618671,
+      "restore_s": 0.8552099000080489,
+      "mib_s": 36.456721587336865,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 3531432,
+      "restore_s": 0.49045250000199303,
+      "mib_s": 52.34777488350635,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep8_new",
+      "iteration": 1,
+      "archive_bytes": 480089,
+      "restore_s": 0.48097730000154115,
+      "mib_s": 64.82249624509875,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128795593,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep9_stream",
+      "iteration": 1,
+      "archive_bytes": 5275935,
+      "restore_s": 0.3552674999955343,
+      "mib_s": 69.01709627339459,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111759480,
+      "decoder_counts": {
+        "stream_lzma2": 1
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 326334658,
+      "restore_s": 1.5685033999907319,
+      "mib_s": 608.0154600951997,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 518252,
+      "restore_s": 0.7906446999986656,
+      "mib_s": 39.433830674360124,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129093640
+    },
+    {
+      "case": "sqlite",
+      "key": "deep9",
+      "iteration": 1,
+      "archive_bytes": 5275935,
+      "restore_s": 0.30313860000751447,
+      "mib_s": 80.88554624647665,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 117762760,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 52283216,
+      "restore_s": 0.2922390000021551,
+      "mib_s": 691.6269916065987,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 68851948,
+      "restore_s": 0.32277759999851696,
+      "mib_s": 626.1908521611784,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 285899977,
+      "restore_s": 1.844445499998983,
+      "mib_s": 517.0520443172627,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8_new",
+      "iteration": 1,
+      "archive_bytes": 7435535,
+      "restore_s": 0.09916030000022147,
+      "mib_s": 247.27165256604948,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 119922360,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "aca9_stream",
+      "iteration": 1,
+      "archive_bytes": 52311586,
+      "restore_s": 0.24071539999567904,
+      "mib_s": 839.665349226678,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496877644,
+      "decoder_counts": {
+        "stream_zstd": 4
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "aca9",
+      "iteration": 1,
+      "archive_bytes": 52311586,
+      "restore_s": 0.2074365000007674,
+      "mib_s": 974.3723038176192,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 268443558,
+      "decoder_counts": {
+        "native_zstd": 4
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 211773576,
+      "restore_s": 7.8819158999976935,
+      "mib_s": 120.99524132280187,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep9_stream",
+      "iteration": 1,
+      "archive_bytes": 3510459,
+      "restore_s": 0.2404023999988567,
+      "mib_s": 106.79634255431446,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172318730,
+      "decoder_counts": {
+        "stream_lzma2": 2
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 4175404,
+      "restore_s": 0.8383572000020649,
+      "mib_s": 37.189576499433464,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_stream",
+      "iteration": 1,
+      "archive_bytes": 220249747,
+      "restore_s": 2.9053548999945633,
+      "mib_s": 328.24709862744635,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483183002,
+      "decoder_counts": {
+        "stream_zstd": 8
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 3557316,
+      "restore_s": 0.3910156000056304,
+      "mib_s": 65.66003264521297,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "deep8_new",
+      "iteration": 1,
+      "archive_bytes": 48471383,
+      "restore_s": 0.6914811999886297,
+      "mib_s": 292.3006155553251,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 264603355,
+      "decoder_counts": {
+        "native_lzma2": 4
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 219999963,
+      "restore_s": 3.860718200012343,
+      "mib_s": 247.01992401393116,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 510073168
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_new",
+      "iteration": 1,
+      "archive_bytes": 52335793,
+      "restore_s": 0.19305840000743046,
+      "mib_s": 1046.9390629666054,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 268467765,
+      "decoder_counts": {
+        "native_zstd": 4
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 3625394,
+      "restore_s": 0.4078556999884313,
+      "mib_s": 62.94897205527706,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9",
+      "iteration": 1,
+      "archive_bytes": 220249747,
+      "restore_s": 1.8889634999941336,
+      "mib_s": 504.8664605796839,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 504431994,
+      "decoder_counts": {
+        "native_zstd": 8
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 5758284,
+      "restore_s": 0.2605985999980476,
+      "mib_s": 94.08926698065032,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 8068196,
+      "restore_s": 0.06514539998897817,
+      "mib_s": 376.38162102233485,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8_new",
+      "iteration": 1,
+      "archive_bytes": 219999963,
+      "restore_s": 3.50571260000288,
+      "mib_s": 272.03436939053887,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 339246988,
+      "decoder_counts": {
+        "native_lzma2": 15
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "aca9_stream",
+      "iteration": 1,
+      "archive_bytes": 7434392,
+      "restore_s": 0.08042150000983384,
+      "mib_s": 304.8877631852401,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127147882,
+      "decoder_counts": {
+        "stream_zstd": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 4542724,
+      "restore_s": 0.4284278999984963,
+      "mib_s": 59.926295792704764,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 582958,
+      "restore_s": 0.9706375999958254,
+      "mib_s": 32.121307914984676,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 285805577,
+      "restore_s": 1.3866191000124672,
+      "mib_s": 687.7694937259089,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5242332000052556,
+      "mib_s": 625.6748090797141,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    },
+    {
+      "case": "enwik9",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 230153820,
+      "restore_s": 7.724915700004203,
+      "mib_s": 123.45433315288231,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca9",
+      "iteration": 1,
+      "archive_bytes": 7434392,
+      "restore_s": 0.09940229999483563,
+      "mib_s": 246.6696570529444,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 119921217,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 802835,
+      "restore_s": 0.8629799999907846,
+      "mib_s": 36.128472529676905,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 49213116,
+      "restore_s": 1.7418507999973372,
+      "mib_s": 116.03771138258243,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca8_new",
+      "iteration": 1,
+      "archive_bytes": 518252,
+      "restore_s": 0.4607205000065733,
+      "mib_s": 67.67258939613671,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128833756,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9",
+      "iteration": 1,
+      "archive_bytes": 215293642,
+      "restore_s": 3.7120722999970894,
+      "mib_s": 256.9115683460685,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 502671288,
+      "decoder_counts": {
+        "native_lzma2": 8
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 9830021,
+      "restore_s": 0.04932229999394622,
+      "mib_s": 497.1287075624922,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca9_stream",
+      "iteration": 1,
+      "archive_bytes": 513738,
+      "restore_s": 0.43808769999304786,
+      "mib_s": 71.16873909909457,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129084612,
+      "decoder_counts": {
+        "stream_zstd": 1
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 48471383,
+      "restore_s": 0.881084099994041,
+      "mib_s": 229.399645735269,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102
+    },
+    {
+      "case": "silesia",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 52841761,
+      "restore_s": 0.26749179999751505,
+      "mib_s": 755.6133698434456,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 573075,
+      "restore_s": 0.8162760999985039,
+      "mib_s": 38.19559242685751,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 11714684,
+      "restore_s": 0.05785069998819381,
+      "mib_s": 423.84156552995825,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 8076876,
+      "restore_s": 0.06909280001127627,
+      "mib_s": 354.8782397876233,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca9_stream",
+      "iteration": 1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.20444050000514835,
+      "mib_s": 125.58224549690831,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900,
+      "decoder_counts": {
+        "stream_zstd": 2
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "deep8_new",
+      "iteration": 1,
+      "archive_bytes": 3534076,
+      "restore_s": 0.27070360000652727,
+      "mib_s": 94.8420968932004,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32534081,
+      "decoder_counts": {
+        "native_lzma2": 2
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.28370519999589305,
+      "mib_s": 90.49568728923153,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "cpython",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 5600666,
+      "restore_s": 0.48291649999737274,
+      "mib_s": 53.16467145209763,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 11714684,
+      "restore_s": 0.05809150000277441,
+      "mib_s": 422.0846638291138,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 285899977,
+      "restore_s": 2.0873076999996556,
+      "mib_s": 456.89206071841124,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 235273643,
+      "restore_s": 1.4056389999896055,
+      "mib_s": 678.4631874992813,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 229572820,
+      "restore_s": 1.314483599999221,
+      "mib_s": 725.5125255323194,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 5764728,
+      "restore_s": 0.2512659999920288,
+      "mib_s": 97.58395983052964,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 3531432,
+      "restore_s": 0.48504549999779556,
+      "mib_s": 52.931316879084356,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 8068196,
+      "restore_s": 0.06259490000957157,
+      "mib_s": 391.7177157603997,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 68851948,
+      "restore_s": 0.3619334999966668,
+      "mib_s": 558.4461797636105,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca9_stream",
+      "iteration": 2,
+      "archive_bytes": 52311586,
+      "restore_s": 0.19304689999262337,
+      "mib_s": 1047.0014302707511,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496877644,
+      "decoder_counts": {
+        "stream_zstd": 4
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 213674948,
+      "restore_s": 1.4046318999899086,
+      "mib_s": 678.9496354262648,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8_new",
+      "iteration": 2,
+      "archive_bytes": 7435535,
+      "restore_s": 0.07389529999636579,
+      "mib_s": 331.81448957113486,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 119922360,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "deep8_new",
+      "iteration": 2,
+      "archive_bytes": 48471383,
+      "restore_s": 0.6941427999990992,
+      "mib_s": 291.1798269777827,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 264603355,
+      "decoder_counts": {
+        "native_lzma2": 4
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "deep9_stream",
+      "iteration": 2,
+      "archive_bytes": 473372,
+      "restore_s": 0.42443650000495836,
+      "mib_s": 73.45774744387772,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106072702,
+      "decoder_counts": {
+        "stream_lzma2": 1
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "deep9",
+      "iteration": 2,
+      "archive_bytes": 473372,
+      "restore_s": 0.5278757999913068,
+      "mib_s": 59.06341837197516,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128788876,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 8076876,
+      "restore_s": 0.058146099996520206,
+      "mib_s": 421.68832048009045,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5638437000015983,
+      "mib_s": 609.8271306814584,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    },
+    {
+      "case": "cpython",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 3429892,
+      "restore_s": 0.4832431999966502,
+      "mib_s": 53.128729098174986,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9",
+      "iteration": 2,
+      "archive_bytes": 215293642,
+      "restore_s": 3.6460275999997975,
+      "mib_s": 261.5653036763361,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 502671288,
+      "decoder_counts": {
+        "native_lzma2": 8
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 623208,
+      "restore_s": 0.8803277999977581,
+      "mib_s": 35.41652237201533,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 573075,
+      "restore_s": 0.7827738000050886,
+      "mib_s": 39.83034335477881,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_stream",
+      "iteration": 2,
+      "archive_bytes": 215293642,
+      "restore_s": 5.375603899999987,
+      "mib_s": 177.4078474059914,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534730714,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 326334658,
+      "restore_s": 1.5192649000091478,
+      "mib_s": 627.7208908074607,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8_new",
+      "iteration": 2,
+      "archive_bytes": 219999963,
+      "restore_s": 3.3777158000011696,
+      "mib_s": 282.34297166325234,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 339246988,
+      "decoder_counts": {
+        "native_lzma2": 15
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 618671,
+      "restore_s": 0.8351000000111526,
+      "mib_s": 37.334629652629935,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 4175404,
+      "restore_s": 0.8214196000044467,
+      "mib_s": 37.956422300075204,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9",
+      "iteration": 2,
+      "archive_bytes": 220249747,
+      "restore_s": 1.714571899996372,
+      "mib_s": 556.217162084756,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 504431994,
+      "decoder_counts": {
+        "native_zstd": 8
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "aca9",
+      "iteration": 2,
+      "archive_bytes": 3667869,
+      "restore_s": 0.2094580999983009,
+      "mib_s": 122.5739040952128,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32667874,
+      "decoder_counts": {
+        "native_zstd": 2
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 5307985,
+      "restore_s": 0.31937919999472797,
+      "mib_s": 76.77247375660264,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111823580
+    },
+    {
+      "case": "enwik9",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 230153820,
+      "restore_s": 7.43519250000827,
+      "mib_s": 128.26491263073407,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 9830021,
+      "restore_s": 0.03979300000355579,
+      "mib_s": 616.1769971555049,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 8089649,
+      "restore_s": 0.056094200001098216,
+      "mib_s": 437.1134849863258,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 3625394,
+      "restore_s": 0.4035965000075521,
+      "mib_s": 63.6132797501386,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 52283216,
+      "restore_s": 0.29798449999361765,
+      "mib_s": 678.2915903543319,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep8_new",
+      "iteration": 2,
+      "archive_bytes": 480089,
+      "restore_s": 0.44270279999182094,
+      "mib_s": 70.4268173228262,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128795593,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep9_stream",
+      "iteration": 2,
+      "archive_bytes": 5275935,
+      "restore_s": 0.3034930000139866,
+      "mib_s": 80.79109320106232,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111759480,
+      "decoder_counts": {
+        "stream_lzma2": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 3534076,
+      "restore_s": 0.2944733000040287,
+      "mib_s": 87.18650234437546,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172365964
+    },
+    {
+      "case": "cldr",
+      "key": "aca9",
+      "iteration": 2,
+      "archive_bytes": 513738,
+      "restore_s": 0.4465453000011621,
+      "mib_s": 69.82079807635753,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128829242,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 219999963,
+      "restore_s": 4.270229899993865,
+      "mib_s": 223.33090693960534,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 510073168
+    },
+    {
+      "case": "silesia",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 48408536,
+      "restore_s": 1.665116299991496,
+      "mib_s": 121.38514312942802,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 211773576,
+      "restore_s": 7.577676299988525,
+      "mib_s": 125.85313474101476,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca8_new",
+      "iteration": 2,
+      "archive_bytes": 518252,
+      "restore_s": 0.4360490999970352,
+      "mib_s": 71.5014644532912,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128833756,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "deep9",
+      "iteration": 2,
+      "archive_bytes": 48471383,
+      "restore_s": 0.7557841999951052,
+      "mib_s": 267.4313387378571,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 264603355,
+      "decoder_counts": {
+        "native_lzma2": 4
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 4228667,
+      "restore_s": 0.8682912000076612,
+      "mib_s": 35.90748037415621,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca9",
+      "iteration": 2,
+      "archive_bytes": 52311586,
+      "restore_s": 0.20247889999882318,
+      "mib_s": 998.2293483557352,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 268443558,
+      "decoder_counts": {
+        "native_zstd": 4
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 582958,
+      "restore_s": 0.8498107000050368,
+      "mib_s": 36.68834626716614,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 52335793,
+      "restore_s": 0.23201730000437237,
+      "mib_s": 871.1435759221505,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496926058
+    },
+    {
+      "case": "silesia",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 52841761,
+      "restore_s": 0.27187189999676775,
+      "mib_s": 743.4397611669846,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 5674894,
+      "restore_s": 0.396648499998264,
+      "mib_s": 64.72757885450113,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 52594643,
+      "restore_s": 0.288051000010455,
+      "mib_s": 701.6826200717068,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca9",
+      "iteration": 2,
+      "archive_bytes": 7434392,
+      "restore_s": 0.08883949999290053,
+      "mib_s": 275.9980780166417,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 119921217,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep9",
+      "iteration": 2,
+      "archive_bytes": 5275935,
+      "restore_s": 0.28386710000631865,
+      "mib_s": 86.37679833081825,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 117762760,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 3590016,
+      "restore_s": 0.38238389999605715,
+      "mib_s": 67.14220201588498,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 3667869,
+      "restore_s": 0.26318379999429453,
+      "mib_s": 97.55196581899725,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "sqlite",
+      "key": "aca9_stream",
+      "iteration": 2,
+      "archive_bytes": 7434392,
+      "restore_s": 0.08611029999156017,
+      "mib_s": 284.7456256963825,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127147882,
+      "decoder_counts": {
+        "stream_zstd": 1
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 802835,
+      "restore_s": 0.8309767000027932,
+      "mib_s": 37.51988379845408,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "deep9_stream",
+      "iteration": 2,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8656619000103092,
+      "mib_s": 233.48651523095134,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102,
+      "decoder_counts": {
+        "stream_lzma2": 4
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "deep9",
+      "iteration": 2,
+      "archive_bytes": 3510459,
+      "restore_s": 0.24233700000331737,
+      "mib_s": 105.94377689253301,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32510464,
+      "decoder_counts": {
+        "native_lzma2": 2
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 518252,
+      "restore_s": 0.7405280000093626,
+      "mib_s": 42.102593315760444,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129093640
+    },
+    {
+      "case": "cpython",
+      "key": "deep8_new",
+      "iteration": 2,
+      "archive_bytes": 3534076,
+      "restore_s": 0.27729919999546837,
+      "mib_s": 92.58626444496339,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32534081,
+      "decoder_counts": {
+        "native_lzma2": 2
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new",
+      "iteration": 2,
+      "archive_bytes": 226235124,
+      "restore_s": 3.2975369000050705,
+      "mib_s": 289.2080802506815,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 340877447,
+      "decoder_counts": {
+        "native_zstd": 15
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 9652692,
+      "restore_s": 0.051323499996215105,
+      "mib_s": 477.74472223851086,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 480089,
+      "restore_s": 0.7139142000087304,
+      "mib_s": 43.67212365708143,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106086136
+    },
+    {
+      "case": "cpython",
+      "key": "aca9_stream",
+      "iteration": 2,
+      "archive_bytes": 3667869,
+      "restore_s": 0.19644429998879787,
+      "mib_s": 130.694029109632,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900,
+      "decoder_counts": {
+        "stream_zstd": 2
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 61405942,
+      "restore_s": 0.3155752000020584,
+      "mib_s": 640.4824599660967,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 3557316,
+      "restore_s": 0.3892884000088088,
+      "mib_s": 65.95135395911174,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca9_stream",
+      "iteration": 2,
+      "archive_bytes": 513738,
+      "restore_s": 0.4799302000028547,
+      "mib_s": 64.96392438555061,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129084612,
+      "decoder_counts": {
+        "stream_zstd": 1
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_new",
+      "iteration": 2,
+      "archive_bytes": 52335793,
+      "restore_s": 0.20471320000069682,
+      "mib_s": 987.3343800054092,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 268467765,
+      "decoder_counts": {
+        "native_zstd": 4
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8053712999972049,
+      "mib_s": 250.9654620202046,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102
+    },
+    {
+      "case": "cpython",
+      "key": "aca8_new",
+      "iteration": 2,
+      "archive_bytes": 3667869,
+      "restore_s": 0.19376949999423232,
+      "mib_s": 132.4981334106835,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32667874,
+      "decoder_counts": {
+        "native_zstd": 2
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 5758284,
+      "restore_s": 0.2542017000087071,
+      "mib_s": 96.4569916297182,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 4542724,
+      "restore_s": 0.398547899996629,
+      "mib_s": 64.41910009154329,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 539856,
+      "restore_s": 0.9017211000027601,
+      "mib_s": 34.57626667850204,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 7435535,
+      "restore_s": 0.08497450000140816,
+      "mib_s": 288.55163901633637,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127150168
+    },
+    {
+      "case": "silesia",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 49213116,
+      "restore_s": 1.7219996000058018,
+      "mib_s": 117.37539335138658,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 285805577,
+      "restore_s": 1.2889729000016814,
+      "mib_s": 739.8715026553359,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 5600666,
+      "restore_s": 0.4741593999933684,
+      "mib_s": 54.14655295564383,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_stream",
+      "iteration": 2,
+      "archive_bytes": 220249747,
+      "restore_s": 2.7479292000061832,
+      "mib_s": 347.0519969743413,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483183002,
+      "decoder_counts": {
+        "stream_zstd": 8
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 61231477,
+      "restore_s": 0.27390220000233967,
+      "mib_s": 737.9290140783273,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep9_stream",
+      "iteration": 2,
+      "archive_bytes": 3510459,
+      "restore_s": 0.2398520999995526,
+      "mib_s": 107.04136866512788,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172318730,
+      "decoder_counts": {
+        "stream_lzma2": 2
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8_new",
+      "iteration": 2,
+      "archive_bytes": 5307985,
+      "restore_s": 0.2770055000000866,
+      "mib_s": 88.51640581140929,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 117794810,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 5758284,
+      "restore_s": 0.2447505000018282,
+      "mib_s": 100.18174120100612,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep8_new",
+      "iteration": 3,
+      "archive_bytes": 480089,
+      "restore_s": 0.5016230000037467,
+      "mib_s": 62.15454479378889,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128795593,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 8089649,
+      "restore_s": 0.06076849999953993,
+      "mib_s": 403.4908093862056,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 573075,
+      "restore_s": 0.7911333999945782,
+      "mib_s": 39.40947155503902,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca9",
+      "iteration": 3,
+      "archive_bytes": 52311586,
+      "restore_s": 0.20292880000488367,
+      "mib_s": 996.0162401627916,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 268443558,
+      "decoder_counts": {
+        "native_zstd": 4
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 8076876,
+      "restore_s": 0.060677799992845394,
+      "mib_s": 404.0939396763088,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 3534076,
+      "restore_s": 0.7300350000004983,
+      "mib_s": 35.16830982232318,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172365964
+    },
+    {
+      "case": "sqlite",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 11714684,
+      "restore_s": 0.058332200002041645,
+      "mib_s": 420.3429880776279,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8_new",
+      "iteration": 3,
+      "archive_bytes": 5307985,
+      "restore_s": 0.2970713000104297,
+      "mib_s": 82.5375297079831,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 117794810,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 5674894,
+      "restore_s": 0.41747340001165867,
+      "mib_s": 61.49876150298494,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 480089,
+      "restore_s": 0.7773126999964006,
+      "mib_s": 40.11017602500513,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106086136
+    },
+    {
+      "case": "cpython",
+      "key": "deep9",
+      "iteration": 3,
+      "archive_bytes": 3510459,
+      "restore_s": 0.2308515000040643,
+      "mib_s": 111.21477252998234,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32510464,
+      "decoder_counts": {
+        "native_lzma2": 2
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "aca9",
+      "iteration": 3,
+      "archive_bytes": 513738,
+      "restore_s": 0.7032735000102548,
+      "mib_s": 44.33289356540949,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128829242,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep9_stream",
+      "iteration": 3,
+      "archive_bytes": 5275935,
+      "restore_s": 0.29521709999244194,
+      "mib_s": 83.05593155216192,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111759480,
+      "decoder_counts": {
+        "stream_lzma2": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "deep9_stream",
+      "iteration": 3,
+      "archive_bytes": 3510459,
+      "restore_s": 0.2365838999976404,
+      "mib_s": 108.52005170856212,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172318730,
+      "decoder_counts": {
+        "stream_lzma2": 2
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 229572820,
+      "restore_s": 1.2546193000016501,
+      "mib_s": 760.1304367029869,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_stream",
+      "iteration": 3,
+      "archive_bytes": 215293642,
+      "restore_s": 5.643997100007255,
+      "mib_s": 168.9714398338412,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534730714,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 9830021,
+      "restore_s": 0.04940830000850838,
+      "mib_s": 496.26340606290046,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 52283216,
+      "restore_s": 0.29110179998679087,
+      "mib_s": 694.3288581890693,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 4228667,
+      "restore_s": 0.8307424999948125,
+      "mib_s": 37.53046127232244,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "deep8_new",
+      "iteration": 3,
+      "archive_bytes": 48471383,
+      "restore_s": 0.7393889999948442,
+      "mib_s": 273.3613570164294,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 264603355,
+      "decoder_counts": {
+        "native_lzma2": 4
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "deep9",
+      "iteration": 3,
+      "archive_bytes": 48471383,
+      "restore_s": 0.725089300001855,
+      "mib_s": 278.7523969821293,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 264603355,
+      "decoder_counts": {
+        "native_lzma2": 4
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 5307985,
+      "restore_s": 0.299388799990993,
+      "mib_s": 81.89862563575412,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111823580
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5156084999907762,
+      "mib_s": 629.2352651836236,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    },
+    {
+      "case": "sqlite",
+      "key": "aca9",
+      "iteration": 3,
+      "archive_bytes": 7434392,
+      "restore_s": 0.07818349999433849,
+      "mib_s": 313.61516498718447,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 119921217,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9",
+      "iteration": 3,
+      "archive_bytes": 215293642,
+      "restore_s": 3.399869100001524,
+      "mib_s": 280.5032453766595,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 502671288,
+      "decoder_counts": {
+        "native_lzma2": 8
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 68851948,
+      "restore_s": 0.3065387999959057,
+      "mib_s": 659.3631227247936,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 3557316,
+      "restore_s": 0.41507540000020526,
+      "mib_s": 61.8540560610061,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "deep9",
+      "iteration": 3,
+      "archive_bytes": 5275935,
+      "restore_s": 0.27646949999325443,
+      "mib_s": 88.68801531669226,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 117762760,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 518252,
+      "restore_s": 0.6971812999981921,
+      "mib_s": 44.720289002887036,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129093640
+    },
+    {
+      "case": "cpython",
+      "key": "aca9_stream",
+      "iteration": 3,
+      "archive_bytes": 3667869,
+      "restore_s": 0.2027410000009695,
+      "mib_s": 126.63495327059871,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900,
+      "decoder_counts": {
+        "stream_zstd": 2
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 623208,
+      "restore_s": 0.9012211999943247,
+      "mib_s": 34.59544585005765,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 235273643,
+      "restore_s": 1.3078200000018114,
+      "mib_s": 729.2091544745676,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 211773576,
+      "restore_s": 7.454286999985925,
+      "mib_s": 127.93635614084228,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 285805577,
+      "restore_s": 1.3229999999894062,
+      "mib_s": 720.8422648631039,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 9652692,
+      "restore_s": 0.0544099999970058,
+      "mib_s": 450.64383847361364,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca9_stream",
+      "iteration": 3,
+      "archive_bytes": 513738,
+      "restore_s": 0.4283432000083849,
+      "mib_s": 72.78777677039655,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129084612,
+      "decoder_counts": {
+        "stream_zstd": 1
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "deep9",
+      "iteration": 3,
+      "archive_bytes": 473372,
+      "restore_s": 0.5582933999976376,
+      "mib_s": 55.84545549608784,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128788876,
+      "decoder_counts": {
+        "native_lzma2": 1
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 582958,
+      "restore_s": 0.8420839000027627,
+      "mib_s": 37.024991480332716,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 61231477,
+      "restore_s": 0.2622181999904569,
+      "mib_s": 770.8098843214057,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca8_new",
+      "iteration": 3,
+      "archive_bytes": 518252,
+      "restore_s": 0.4531155000004219,
+      "mib_s": 68.80839261358,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 128833756,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 3531432,
+      "restore_s": 0.5309960000013234,
+      "mib_s": 48.35082949983284,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 326334658,
+      "restore_s": 1.5556747999944491,
+      "mib_s": 613.0293531846455,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca8_new",
+      "iteration": 3,
+      "archive_bytes": 3667869,
+      "restore_s": 0.20901819999562576,
+      "mib_s": 122.83187330909233,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32667874,
+      "decoder_counts": {
+        "native_zstd": 2
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 3590016,
+      "restore_s": 0.4073867999977665,
+      "mib_s": 63.02142597967824,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 4542724,
+      "restore_s": 0.46920370000589173,
+      "mib_s": 54.71844544455817,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 285899977,
+      "restore_s": 1.9013211999990745,
+      "mib_s": 501.58506432617185,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8774971999955596,
+      "mib_s": 230.33735082303863,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 213674948,
+      "restore_s": 1.4117389000020921,
+      "mib_s": 675.5316556091475,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 219999963,
+      "restore_s": 4.371147700003348,
+      "mib_s": 218.17480942259616,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 510073168
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 8068196,
+      "restore_s": 0.05925189999106806,
+      "mib_s": 413.8184809887312,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 61405942,
+      "restore_s": 0.3884166999923764,
+      "mib_s": 520.3699542413558,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca9_stream",
+      "iteration": 3,
+      "archive_bytes": 52311586,
+      "restore_s": 0.23519859999942128,
+      "mib_s": 859.3604740934201,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496877644,
+      "decoder_counts": {
+        "stream_zstd": 4
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 618671,
+      "restore_s": 0.7858351000031689,
+      "mib_s": 39.675180229544225,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 52335793,
+      "restore_s": 0.23406380000233185,
+      "mib_s": 863.5268691681401,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496926058
+    },
+    {
+      "case": "cldr",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 4175404,
+      "restore_s": 0.8519603000022471,
+      "mib_s": 36.59577708403244,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 539856,
+      "restore_s": 0.8214130999986082,
+      "mib_s": 37.95672265682208,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 3625394,
+      "restore_s": 0.39634680000017397,
+      "mib_s": 64.77684962044844,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep9_stream",
+      "iteration": 3,
+      "archive_bytes": 473372,
+      "restore_s": 0.47960170000442304,
+      "mib_s": 65.0084209940042,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106072702,
+      "decoder_counts": {
+        "stream_lzma2": 1
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_new",
+      "iteration": 3,
+      "archive_bytes": 52335793,
+      "restore_s": 0.20627119998971466,
+      "mib_s": 979.8768825298428,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 268467765,
+      "decoder_counts": {
+        "native_zstd": 4
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_stream",
+      "iteration": 3,
+      "archive_bytes": 220249747,
+      "restore_s": 3.0473533000040334,
+      "mib_s": 312.9516739673696,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483183002,
+      "decoder_counts": {
+        "stream_zstd": 8
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 49213116,
+      "restore_s": 1.6595002000103705,
+      "mib_s": 121.79593615014223,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 3429892,
+      "restore_s": 0.49360849999357015,
+      "mib_s": 52.013077289981155,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 52841761,
+      "restore_s": 0.2627083999977913,
+      "mib_s": 769.3715937644577,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep8_new",
+      "iteration": 3,
+      "archive_bytes": 3534076,
+      "restore_s": 0.3113182999950368,
+      "mib_s": 82.46896202878706,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32534081,
+      "decoder_counts": {
+        "native_lzma2": 2
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 230153820,
+      "restore_s": 7.688350799988257,
+      "mib_s": 124.04146756775285,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8_new",
+      "iteration": 3,
+      "archive_bytes": 7435535,
+      "restore_s": 0.09526550000009593,
+      "mib_s": 257.38101673717466,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 119922360,
+      "decoder_counts": {
+        "native_zstd": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "aca9",
+      "iteration": 3,
+      "archive_bytes": 3667869,
+      "restore_s": 0.19725159999507014,
+      "mib_s": 130.1591321023449,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 32667874,
+      "decoder_counts": {
+        "native_zstd": 2
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 7435535,
+      "restore_s": 0.0955132999952184,
+      "mib_s": 256.7132666469225,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127150168
+    },
+    {
+      "case": "sqlite",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 5764728,
+      "restore_s": 0.24609179999970365,
+      "mib_s": 99.63571012942946,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 52594643,
+      "restore_s": 0.27316790001350455,
+      "mib_s": 739.9126339208199,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9",
+      "iteration": 3,
+      "archive_bytes": 220249747,
+      "restore_s": 1.737618900006055,
+      "mib_s": 548.8397463925645,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 504431994,
+      "decoder_counts": {
+        "native_zstd": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new",
+      "iteration": 3,
+      "archive_bytes": 226235124,
+      "restore_s": 3.2268678000109503,
+      "mib_s": 295.54179951314205,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 340877447,
+      "decoder_counts": {
+        "native_zstd": 15
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 802835,
+      "restore_s": 0.777132300005178,
+      "mib_s": 40.11948702057539,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8_new",
+      "iteration": 3,
+      "archive_bytes": 219999963,
+      "restore_s": 2.967905299999984,
+      "mib_s": 321.3290924094698,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 339246988,
+      "decoder_counts": {
+        "native_lzma2": 15
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "deep9_stream",
+      "iteration": 3,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8705103000102099,
+      "mib_s": 232.18608717121523,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102,
+      "decoder_counts": {
+        "stream_lzma2": 4
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 3667869,
+      "restore_s": 0.26923820000956766,
+      "mib_s": 95.35830004897103,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "silesia",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 48408536,
+      "restore_s": 1.6816576000128407,
+      "mib_s": 120.19116162533204,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca9_stream",
+      "iteration": 3,
+      "archive_bytes": 7434392,
+      "restore_s": 0.09338839999691118,
+      "mib_s": 262.55435633131077,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127147882,
+      "decoder_counts": {
+        "stream_zstd": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 5600666,
+      "restore_s": 0.48701479998999275,
+      "mib_s": 52.71728305112038,
+      "verified": true
+    }
+  ],
+  "serial_runs": [
+    {
+      "case": "enwik9",
+      "key": "aca9_serial_stream",
+      "iteration": 1,
+      "archive_bytes": 220249747,
+      "restore_s": 3.633600799992564,
+      "mib_s": 262.4598487561434,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 337498732,
+      "decoder_counts": {
+        "stream_zstd": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_serial",
+      "iteration": 1,
+      "archive_bytes": 215293642,
+      "restore_s": 10.207089599993196,
+      "mib_s": 93.43254088872558,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 168197067,
+      "decoder_counts": {
+        "native_lzma2": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_serial_stream",
+      "iteration": 1,
+      "archive_bytes": 215293642,
+      "restore_s": 10.039676199987298,
+      "mib_s": 94.99054525358662,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 269285270,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_serial",
+      "iteration": 1,
+      "archive_bytes": 220249747,
+      "restore_s": 3.492934599998989,
+      "mib_s": 273.02953694195304,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 168749366,
+      "decoder_counts": {
+        "native_zstd": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_serial",
+      "iteration": 2,
+      "archive_bytes": 220249747,
+      "restore_s": 3.505310799999279,
+      "mib_s": 272.06555162139864,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 168749366,
+      "decoder_counts": {
+        "native_zstd": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_serial_stream",
+      "iteration": 2,
+      "archive_bytes": 215293642,
+      "restore_s": 10.040960000013001,
+      "mib_s": 94.97840011363606,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 269285270,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_serial",
+      "iteration": 2,
+      "archive_bytes": 215293642,
+      "restore_s": 10.211618700006511,
+      "mib_s": 93.39110129578594,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 168197067,
+      "decoder_counts": {
+        "native_lzma2": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_serial_stream",
+      "iteration": 2,
+      "archive_bytes": 220249747,
+      "restore_s": 3.6688592999998946,
+      "mib_s": 259.93755508865587,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 337498732,
+      "decoder_counts": {
+        "stream_zstd": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_serial",
+      "iteration": 3,
+      "archive_bytes": 220249747,
+      "restore_s": 3.440325399991707,
+      "mib_s": 277.20468430356874,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 168749366,
+      "decoder_counts": {
+        "native_zstd": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_serial",
+      "iteration": 3,
+      "archive_bytes": 215293642,
+      "restore_s": 10.175669200005359,
+      "mib_s": 93.72104160046277,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 168197067,
+      "decoder_counts": {
+        "native_lzma2": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_serial_stream",
+      "iteration": 3,
+      "archive_bytes": 215293642,
+      "restore_s": 10.083939300006023,
+      "mib_s": 94.57358756668442,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 269285270,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_serial_stream",
+      "iteration": 3,
+      "archive_bytes": 220249747,
+      "restore_s": 3.636257000005571,
+      "mib_s": 262.26812802417123,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 337498732,
+      "decoder_counts": {
+        "stream_zstd": 8
+      }
+    }
+  ],
+  "serial_summary": {
+    "aca9_serial": {
+      "case": "enwik9",
+      "key": "aca9_serial",
+      "label": "ACA 0.9",
+      "bytes_in": 1000000000,
+      "archive_bytes": 220249747,
+      "stored_pct": 22.0249747,
+      "restore_s": 3.492934599998989,
+      "mib_s": 273.02953694195304,
+      "min_s": 3.440325399991707,
+      "max_s": 3.505310799999279,
+      "decoder_counts": {
+        "native_zstd": 8
+      },
+      "in_flight": 1
+    },
+    "aca9_serial_stream": {
+      "case": "enwik9",
+      "key": "aca9_serial_stream",
+      "label": "0.9 stream",
+      "bytes_in": 1000000000,
+      "archive_bytes": 220249747,
+      "stored_pct": 22.0249747,
+      "restore_s": 3.636257000005571,
+      "mib_s": 262.26812802417123,
+      "min_s": 3.633600799992564,
+      "max_s": 3.6688592999998946,
+      "decoder_counts": {
+        "stream_zstd": 8
+      },
+      "in_flight": 1
+    },
+    "deep9_serial": {
+      "case": "enwik9",
+      "key": "deep9_serial",
+      "label": "ACA 0.9 Deep",
+      "bytes_in": 1000000000,
+      "archive_bytes": 215293642,
+      "stored_pct": 21.5293642,
+      "restore_s": 10.207089599993196,
+      "mib_s": 93.43254088872558,
+      "min_s": 10.175669200005359,
+      "max_s": 10.211618700006511,
+      "decoder_counts": {
+        "native_lzma2": 8
+      },
+      "in_flight": 1
+    },
+    "deep9_serial_stream": {
+      "case": "enwik9",
+      "key": "deep9_serial_stream",
+      "label": "0.9 Deep stream",
+      "bytes_in": 1000000000,
+      "archive_bytes": 215293642,
+      "stored_pct": 21.5293642,
+      "restore_s": 10.040960000013001,
+      "mib_s": 94.97840011363606,
+      "min_s": 10.039676199987298,
+      "max_s": 10.083939300006023,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      },
+      "in_flight": 1
+    }
+  },
+  "followup_runs": [
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5618755000032252,
+      "mib_s": 610.5956053502861,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new",
+      "iteration": 1,
+      "archive_bytes": 226235124,
+      "restore_s": 1.2560488999879453,
+      "mib_s": 759.265277343424,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 340877447,
+      "decoder_counts": {
+        "native_zstd": 15
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new_stream",
+      "iteration": 1,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5586661999986973,
+      "mib_s": 611.852824169182,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526,
+      "decoder_counts": {
+        "stream_zstd": 15
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new_stream",
+      "iteration": 2,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5975067000108538,
+      "mib_s": 596.9767240411389,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526,
+      "decoder_counts": {
+        "stream_zstd": 15
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5730764999898383,
+      "mib_s": 606.2478947542669,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new",
+      "iteration": 2,
+      "archive_bytes": 226235124,
+      "restore_s": 3.370100000000093,
+      "mib_s": 282.98101433376564,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 340877447,
+      "decoder_counts": {
+        "native_zstd": 15
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new_stream",
+      "iteration": 3,
+      "archive_bytes": 226235124,
+      "restore_s": 1.553627300003427,
+      "mib_s": 613.8372545359794,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526,
+      "decoder_counts": {
+        "stream_zstd": 15
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new",
+      "iteration": 3,
+      "archive_bytes": 226235124,
+      "restore_s": 2.884826299996348,
+      "mib_s": 330.5829250126627,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 340877447,
+      "decoder_counts": {
+        "native_zstd": 15
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5310184999980265,
+      "mib_s": 622.9018894333931,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    }
+  ],
+  "followup_summary": {
+    "aca8": {
+      "case": "enwik9",
+      "key": "aca8",
+      "label": "ACA 0.8",
+      "bytes_in": 1000000000,
+      "archive_bytes": 226235124,
+      "stored_pct": 22.6235124,
+      "restore_s": 1.5618755000032252,
+      "mib_s": 610.5956053502861,
+      "min_s": 1.5310184999980265,
+      "max_s": 1.5730764999898383
+    },
+    "aca8_new": {
+      "case": "enwik9",
+      "key": "aca8_new",
+      "label": "0.8 → 0.9",
+      "bytes_in": 1000000000,
+      "archive_bytes": 226235124,
+      "stored_pct": 22.6235124,
+      "restore_s": 2.884826299996348,
+      "mib_s": 330.5829250126627,
+      "min_s": 1.2560488999879453,
+      "max_s": 3.370100000000093,
+      "decoder_counts": {
+        "native_zstd": 15
+      },
+      "in_flight": 4
+    },
+    "aca8_new_stream": {
+      "case": "enwik9",
+      "key": "aca8_new_stream",
+      "label": "0.8 → 0.9 stream",
+      "bytes_in": 1000000000,
+      "archive_bytes": 226235124,
+      "stored_pct": 22.6235124,
+      "restore_s": 1.5586661999986973,
+      "mib_s": 611.852824169182,
+      "min_s": 1.553627300003427,
+      "max_s": 1.5975067000108538,
+      "decoder_counts": {
+        "stream_zstd": 15
+      },
+      "in_flight": 3
+    }
+  },
+  "isolated_peak_runs": [
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 0,
+      "archive_bytes": 226235124,
+      "restore_s": 1.3779076000064379,
+      "mib_s": 692.1177562282073,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526,
+      "peak_working_set_bytes": 535396352
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_new",
+      "iteration": 0,
+      "archive_bytes": 226235124,
+      "restore_s": 1.2405421999865212,
+      "mib_s": 768.7560458778524,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 340877447,
+      "decoder_counts": {
+        "native_zstd": 15
+      },
+      "peak_working_set_bytes": 365793280
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9",
+      "iteration": 0,
+      "archive_bytes": 220249747,
+      "restore_s": 1.549986700003501,
+      "mib_s": 615.2790320098204,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 504431994,
+      "decoder_counts": {
+        "native_zstd": 8
+      },
+      "peak_working_set_bytes": 530202624
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_stream",
+      "iteration": 0,
+      "archive_bytes": 220249747,
+      "restore_s": 3.4516780999983894,
+      "mib_s": 276.29294759748745,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483183002,
+      "decoder_counts": {
+        "stream_zstd": 8
+      },
+      "peak_working_set_bytes": 433102848
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8",
+      "iteration": 0,
+      "archive_bytes": 219999963,
+      "restore_s": 4.086413100012578,
+      "mib_s": 233.37687430654393,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 510073168,
+      "peak_working_set_bytes": 531685376
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8_new",
+      "iteration": 0,
+      "archive_bytes": 219999963,
+      "restore_s": 2.9862880000000587,
+      "mib_s": 319.3510861665825,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 339246988,
+      "decoder_counts": {
+        "native_lzma2": 15
+      },
+      "peak_working_set_bytes": 364384256
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9",
+      "iteration": 0,
+      "archive_bytes": 215293642,
+      "restore_s": 3.1822163999895565,
+      "mib_s": 299.68870640267573,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 502671288,
+      "decoder_counts": {
+        "native_lzma2": 8
+      },
+      "peak_working_set_bytes": 528191488
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_stream",
+      "iteration": 0,
+      "archive_bytes": 215293642,
+      "restore_s": 5.112909499992384,
+      "mib_s": 186.5228235327988,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534730714,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      },
+      "peak_working_set_bytes": 559570944
+    },
+    {
+      "case": "silesia",
+      "key": "aca8",
+      "iteration": 0,
+      "archive_bytes": 52335793,
+      "restore_s": 0.20640699999057688,
+      "mib_s": 979.2321985729105,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496926058,
+      "peak_working_set_bytes": 517931008
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_new",
+      "iteration": 0,
+      "archive_bytes": 52335793,
+      "restore_s": 0.17381190000742208,
+      "mib_s": 1162.868482497346,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 268467765,
+      "decoder_counts": {
+        "native_zstd": 4
+      },
+      "peak_working_set_bytes": 272920576
+    },
+    {
+      "case": "silesia",
+      "key": "aca9",
+      "iteration": 0,
+      "archive_bytes": 52311586,
+      "restore_s": 0.17324390000430867,
+      "mib_s": 1166.6810802376563,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 268443558,
+      "decoder_counts": {
+        "native_zstd": 4
+      },
+      "peak_working_set_bytes": 272818176
+    },
+    {
+      "case": "silesia",
+      "key": "aca9_stream",
+      "iteration": 0,
+      "archive_bytes": 52311586,
+      "restore_s": 0.20232560001022648,
+      "mib_s": 998.985696280625,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496877644,
+      "decoder_counts": {
+        "stream_zstd": 4
+      },
+      "peak_working_set_bytes": 518238208
+    },
+    {
+      "case": "silesia",
+      "key": "deep8",
+      "iteration": 0,
+      "archive_bytes": 48471383,
+      "restore_s": 0.7787594999972498,
+      "mib_s": 259.5414635742166,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102,
+      "peak_working_set_bytes": 454107136
+    },
+    {
+      "case": "silesia",
+      "key": "deep8_new",
+      "iteration": 0,
+      "archive_bytes": 48471383,
+      "restore_s": 0.6777829000056954,
+      "mib_s": 298.2081436399663,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 264603355,
+      "decoder_counts": {
+        "native_lzma2": 4
+      },
+      "peak_working_set_bytes": 251174912
+    },
+    {
+      "case": "silesia",
+      "key": "deep9",
+      "iteration": 0,
+      "archive_bytes": 48471383,
+      "restore_s": 0.6839151000021957,
+      "mib_s": 295.53431471386205,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 264603355,
+      "decoder_counts": {
+        "native_lzma2": 4
+      },
+      "peak_working_set_bytes": 251514880
+    },
+    {
+      "case": "silesia",
+      "key": "deep9_stream",
+      "iteration": 0,
+      "archive_bytes": 48471383,
+      "restore_s": 0.769064599997364,
+      "mib_s": 262.8132674450288,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102,
+      "decoder_counts": {
+        "stream_lzma2": 4
+      },
+      "peak_working_set_bytes": 468004864
+    }
+  ],
+  "compatibility_runs": [
+    {
+      "case": "cldr",
+      "key": "aca9_old",
+      "iteration": -1,
+      "archive_bytes": 513738,
+      "restore_s": 0.7580354000092484,
+      "mib_s": 41.130202129013036,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129084612
+    },
+    {
+      "case": "cldr",
+      "key": "aca9_pure",
+      "iteration": -1,
+      "archive_bytes": 513738,
+      "restore_s": 0.7363389999954961,
+      "mib_s": 42.342113107574555,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129084612,
+      "decoder_counts": {
+        "stream_zstd": 1
+      }
+    },
+    {
+      "case": "cldr",
+      "key": "deep9_old",
+      "iteration": -1,
+      "archive_bytes": 473372,
+      "restore_s": 0.7549367999890819,
+      "mib_s": 41.29901896924159,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106072702
+    },
+    {
+      "case": "cldr",
+      "key": "deep9_pure",
+      "iteration": -1,
+      "archive_bytes": 473372,
+      "restore_s": 0.7394108000007691,
+      "mib_s": 42.16620750372487,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106072702,
+      "decoder_counts": {
+        "stream_lzma2": 1
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "aca9_old",
+      "iteration": -1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.27300970000214875,
+      "mib_s": 94.0409701961328,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "cpython",
+      "key": "aca9_pure",
+      "iteration": -1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.21405070000037085,
+      "mib_s": 119.94399953428204,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900,
+      "decoder_counts": {
+        "stream_zstd": 2
+      }
+    },
+    {
+      "case": "cpython",
+      "key": "deep9_old",
+      "iteration": -1,
+      "archive_bytes": 3510459,
+      "restore_s": 0.29994660000375006,
+      "mib_s": 85.59555954571994,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172318730
+    },
+    {
+      "case": "cpython",
+      "key": "deep9_pure",
+      "iteration": -1,
+      "archive_bytes": 3510459,
+      "restore_s": 0.24053229999844916,
+      "mib_s": 106.73866695376364,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172318730,
+      "decoder_counts": {
+        "stream_lzma2": 2
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_old",
+      "iteration": -1,
+      "archive_bytes": 220249747,
+      "restore_s": 3.072299599996768,
+      "mib_s": 310.4105850898308,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483183002
+    },
+    {
+      "case": "enwik9",
+      "key": "aca9_pure",
+      "iteration": -1,
+      "archive_bytes": 220249747,
+      "restore_s": 3.1010278000030667,
+      "mib_s": 307.53491355521123,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483183002,
+      "decoder_counts": {
+        "stream_zstd": 8
+      }
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_old",
+      "iteration": -1,
+      "archive_bytes": 215293642,
+      "restore_s": 5.905961600001319,
+      "mib_s": 161.4765521682425,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534730714
+    },
+    {
+      "case": "enwik9",
+      "key": "deep9_pure",
+      "iteration": -1,
+      "archive_bytes": 215293642,
+      "restore_s": 5.887355999991996,
+      "mib_s": 161.9868607244995,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534730714,
+      "decoder_counts": {
+        "stream_lzma2": 8
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "aca9_old",
+      "iteration": -1,
+      "archive_bytes": 52311586,
+      "restore_s": 0.22704529999464285,
+      "mib_s": 890.2204996376511,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496877644
+    },
+    {
+      "case": "silesia",
+      "key": "aca9_pure",
+      "iteration": -1,
+      "archive_bytes": 52311586,
+      "restore_s": 0.2319920000009006,
+      "mib_s": 871.2385789200779,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496877644,
+      "decoder_counts": {
+        "stream_zstd": 4
+      }
+    },
+    {
+      "case": "silesia",
+      "key": "deep9_old",
+      "iteration": -1,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8765977000002749,
+      "mib_s": 230.57370604730988,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102
+    },
+    {
+      "case": "silesia",
+      "key": "deep9_pure",
+      "iteration": -1,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8604667000035988,
+      "mib_s": 234.89622596756618,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102,
+      "decoder_counts": {
+        "stream_lzma2": 4
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "aca9_old",
+      "iteration": -1,
+      "archive_bytes": 7434392,
+      "restore_s": 0.09756180000840686,
+      "mib_s": 251.3230716108883,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127147882
+    },
+    {
+      "case": "sqlite",
+      "key": "aca9_pure",
+      "iteration": -1,
+      "archive_bytes": 7434392,
+      "restore_s": 0.1143508999957703,
+      "mib_s": 214.42359658653274,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127147882,
+      "decoder_counts": {
+        "stream_zstd": 1
+      }
+    },
+    {
+      "case": "sqlite",
+      "key": "deep9_old",
+      "iteration": -1,
+      "archive_bytes": 5275935,
+      "restore_s": 0.3318715999921551,
+      "mib_s": 73.88258365759408,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111759480
+    },
+    {
+      "case": "sqlite",
+      "key": "deep9_pure",
+      "iteration": -1,
+      "archive_bytes": 5275935,
+      "restore_s": 0.34394439999596216,
+      "mib_s": 71.2892294518761,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111759480,
+      "decoder_counts": {
+        "stream_lzma2": 1
+      }
+    }
+  ],
+  "checks": "All relative files, directories, lengths and SHA-256 compared after each restore. Timers stop before comparison.",
+  "aggregation": "Sum of per-corpus archive sizes and median wall times from three restores. MiB is 1048576 bytes. No fsync. No cache purge."
+}

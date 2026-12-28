@@ -1,0 +1,1037 @@
+{
+  "python": "3.15.0",
+  "os": "Windows",
+  "zstd": "1.5.7",
+  "aca": "0.2.0",
+  "native_kernels": true,
+  "repeats": 3,
+  "results": [
+    {
+      "case": "dickens",
+      "method": "agent",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "plan_s": 0.16137679999519605,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.31371849999413826,
+          "archive_bytes": 3376514,
+          "restore_s": 0.030803400004515424
+        },
+        {
+          "plan_s": 0.18867850000970066,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.33920480000961106,
+          "archive_bytes": 3376514,
+          "restore_s": 0.033371099998475984
+        },
+        {
+          "plan_s": 0.17520180001156405,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.3356917000055546,
+          "archive_bytes": 3376514,
+          "restore_s": 0.034450399994966574
+        }
+      ],
+      "median": {
+        "archive_bytes": 3376514,
+        "pack_s": 0.3356917000055546,
+        "restore_s": 0.033371099998475984
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "control",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "plan_s": 0.18767610000213608,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.33422249999421183,
+          "archive_bytes": 3376514,
+          "restore_s": 0.034611600000062026
+        },
+        {
+          "plan_s": 0.16099210000538733,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.31969250000838656,
+          "archive_bytes": 3376514,
+          "restore_s": 0.0345136999967508
+        },
+        {
+          "plan_s": 0.18204179999884218,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.3458504999871366,
+          "archive_bytes": 3376514,
+          "restore_s": 0.0352880999998888
+        }
+      ],
+      "median": {
+        "archive_bytes": 3376514,
+        "pack_s": 0.33422249999421183,
+        "restore_s": 0.034611600000062026
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "deflate",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "archive_bytes": 3895885,
+          "pack_s": 0.202,
+          "restore_s": 0.03
+        },
+        {
+          "archive_bytes": 3895885,
+          "pack_s": 0.215,
+          "restore_s": 0.029
+        },
+        {
+          "archive_bytes": 3895885,
+          "pack_s": 0.222,
+          "restore_s": 0.033
+        }
+      ],
+      "median": {
+        "archive_bytes": 3895885,
+        "pack_s": 0.215,
+        "restore_s": 0.03
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "legacy",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "archive_bytes": 3376514,
+          "pack_s": 0.259,
+          "restore_s": 0.046,
+          "plan_s": 0.131,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        },
+        {
+          "archive_bytes": 3376514,
+          "pack_s": 0.265,
+          "restore_s": 0.052,
+          "plan_s": 0.134,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        },
+        {
+          "archive_bytes": 3376514,
+          "pack_s": 0.279,
+          "restore_s": 0.046,
+          "plan_s": 0.143,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 3376514,
+        "pack_s": 0.265,
+        "restore_s": 0.046
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "long",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "pack_s": 0.2005224000022281,
+          "archive_bytes": 3413501,
+          "restore_s": 0.03324800000700634
+        },
+        {
+          "pack_s": 0.1921555000008084,
+          "archive_bytes": 3413497,
+          "restore_s": 0.036917000004905276
+        },
+        {
+          "pack_s": 0.19108389999018982,
+          "archive_bytes": 3413502,
+          "restore_s": 0.031102199995075352
+        }
+      ],
+      "median": {
+        "archive_bytes": 3413501,
+        "pack_s": 0.1921555000008084,
+        "restore_s": 0.03324800000700634
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "long12",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "pack_s": 0.6727903999999398,
+          "archive_bytes": 3162366,
+          "restore_s": 0.03068939999502618
+        },
+        {
+          "pack_s": 0.7040261999936774,
+          "archive_bytes": 3162361,
+          "restore_s": 0.031990600007702596
+        },
+        {
+          "pack_s": 0.7615440000081435,
+          "archive_bytes": 3162367,
+          "restore_s": 0.031301700000767596
+        }
+      ],
+      "median": {
+        "archive_bytes": 3162366,
+        "pack_s": 0.7040261999936774,
+        "restore_s": 0.031301700000767596
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "long19",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "pack_s": 4.6799199000088265,
+          "archive_bytes": 2849088,
+          "restore_s": 0.02497449998918455
+        },
+        {
+          "pack_s": 4.986526999986381,
+          "archive_bytes": 2849956,
+          "restore_s": 0.03015900000173133
+        },
+        {
+          "pack_s": 5.786502200004179,
+          "archive_bytes": 2849192,
+          "restore_s": 0.033818399999290705
+        }
+      ],
+      "median": {
+        "archive_bytes": 2849192,
+        "pack_s": 4.986526999986381,
+        "restore_s": 0.03015900000173133
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "tar",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "pack_s": 0.17898979999881703,
+          "archive_bytes": 3418646,
+          "restore_s": 0.028099499992094934
+        },
+        {
+          "pack_s": 0.1668643000011798,
+          "archive_bytes": 3418644,
+          "restore_s": 0.02984149999974761
+        },
+        {
+          "pack_s": 0.16695130000880454,
+          "archive_bytes": 3418648,
+          "restore_s": 0.02784889999020379
+        }
+      ],
+      "median": {
+        "archive_bytes": 3418646,
+        "pack_s": 0.16695130000880454,
+        "restore_s": 0.028099499992094934
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "xz",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "pack_s": 4.342089099998702,
+          "archive_bytes": 2831800,
+          "restore_s": 0.10093319999577943
+        },
+        {
+          "pack_s": 4.919082699998398,
+          "archive_bytes": 2831616,
+          "restore_s": 0.0962905999913346
+        },
+        {
+          "pack_s": 5.230320600006962,
+          "archive_bytes": 2831856,
+          "restore_s": 0.10056170000461861
+        }
+      ],
+      "median": {
+        "archive_bytes": 2831800,
+        "pack_s": 4.919082699998398,
+        "restore_s": 0.10056170000461861
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "dickens",
+      "method": "zip",
+      "input_bytes": 10192446,
+      "runs": [
+        {
+          "archive_bytes": 3418635,
+          "pack_s": 0.186,
+          "restore_s": 0.034
+        },
+        {
+          "archive_bytes": 3418635,
+          "pack_s": 0.191,
+          "restore_s": 0.032
+        },
+        {
+          "archive_bytes": 3418635,
+          "pack_s": 0.198,
+          "restore_s": 0.033
+        }
+      ],
+      "median": {
+        "archive_bytes": 3418635,
+        "pack_s": 0.191,
+        "restore_s": 0.033
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "agent",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "plan_s": 0.13934819999849424,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.23562419999507256,
+          "archive_bytes": 3336703,
+          "restore_s": 0.02728880000358913
+        },
+        {
+          "plan_s": 0.16810930000792723,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.27262440000777133,
+          "archive_bytes": 3336703,
+          "restore_s": 0.02898079999431502
+        },
+        {
+          "plan_s": 0.19839890000002924,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.319601800001692,
+          "archive_bytes": 3336703,
+          "restore_s": 0.029939100000774488
+        }
+      ],
+      "median": {
+        "archive_bytes": 3336703,
+        "pack_s": 0.27262440000777133,
+        "restore_s": 0.02898079999431502
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "control",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "plan_s": 0.10892430000239983,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.2034743999975035,
+          "archive_bytes": 3336703,
+          "restore_s": 0.026179699998465367
+        },
+        {
+          "plan_s": 0.13476790000277106,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.2468708000087645,
+          "archive_bytes": 3336703,
+          "restore_s": 0.029369400013820268
+        },
+        {
+          "plan_s": 0.14886469999328256,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.26268010000057984,
+          "archive_bytes": 3336703,
+          "restore_s": 0.02812449999328237
+        }
+      ],
+      "median": {
+        "archive_bytes": 3336703,
+        "pack_s": 0.2468708000087645,
+        "restore_s": 0.02812449999328237
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "deflate",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "archive_bytes": 3676635,
+          "pack_s": 0.103,
+          "restore_s": 0.022
+        },
+        {
+          "archive_bytes": 3676635,
+          "pack_s": 0.119,
+          "restore_s": 0.027
+        },
+        {
+          "archive_bytes": 3676635,
+          "pack_s": 0.131,
+          "restore_s": 0.027
+        }
+      ],
+      "median": {
+        "archive_bytes": 3676635,
+        "pack_s": 0.119,
+        "restore_s": 0.027
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "legacy",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "archive_bytes": 3336703,
+          "pack_s": 0.196,
+          "restore_s": 0.043,
+          "plan_s": 0.115,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        },
+        {
+          "archive_bytes": 3336703,
+          "pack_s": 0.219,
+          "restore_s": 0.054,
+          "plan_s": 0.114,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        },
+        {
+          "archive_bytes": 3336703,
+          "pack_s": 0.227,
+          "restore_s": 0.041,
+          "plan_s": 0.124,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 3336703,
+        "pack_s": 0.219,
+        "restore_s": 0.043
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "long",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "pack_s": 0.1487831999984337,
+          "archive_bytes": 3396099,
+          "restore_s": 0.02862930000992492
+        },
+        {
+          "pack_s": 0.1380905999976676,
+          "archive_bytes": 3396096,
+          "restore_s": 0.02434039999207016
+        },
+        {
+          "pack_s": 0.1586109000054421,
+          "archive_bytes": 3396100,
+          "restore_s": 0.024589799999375828
+        }
+      ],
+      "median": {
+        "archive_bytes": 3396099,
+        "pack_s": 0.1487831999984337,
+        "restore_s": 0.024589799999375828
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "long12",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "pack_s": 0.3812596000061603,
+          "archive_bytes": 3226185,
+          "restore_s": 0.02061939999111928
+        },
+        {
+          "pack_s": 0.5192657000006875,
+          "archive_bytes": 3226182,
+          "restore_s": 0.02782669999578502
+        },
+        {
+          "pack_s": 0.5670072000066284,
+          "archive_bytes": 3226185,
+          "restore_s": 0.030160499998601153
+        }
+      ],
+      "median": {
+        "archive_bytes": 3226185,
+        "pack_s": 0.5192657000006875,
+        "restore_s": 0.02782669999578502
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "long19",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "pack_s": 3.5556075000058627,
+          "archive_bytes": 3095833,
+          "restore_s": 0.025245600001653656
+        },
+        {
+          "pack_s": 3.931640700000571,
+          "archive_bytes": 3095779,
+          "restore_s": 0.02750370001012925
+        },
+        {
+          "pack_s": 4.233473200001754,
+          "archive_bytes": 3095794,
+          "restore_s": 0.026603300007991493
+        }
+      ],
+      "median": {
+        "archive_bytes": 3095794,
+        "pack_s": 3.931640700000571,
+        "restore_s": 0.026603300007991493
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "tar",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "pack_s": 0.10105679999105632,
+          "archive_bytes": 3396749,
+          "restore_s": 0.024313399990205653
+        },
+        {
+          "pack_s": 0.13314330000139307,
+          "archive_bytes": 3396748,
+          "restore_s": 0.025466299994150177
+        },
+        {
+          "pack_s": 0.13869000000704546,
+          "archive_bytes": 3396752,
+          "restore_s": 0.025631299999076873
+        }
+      ],
+      "median": {
+        "archive_bytes": 3396749,
+        "pack_s": 0.13314330000139307,
+        "restore_s": 0.025466299994150177
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "xz",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "pack_s": 2.4564339999924414,
+          "archive_bytes": 2850192,
+          "restore_s": 0.10386339999968186
+        },
+        {
+          "pack_s": 3.1452901999873575,
+          "archive_bytes": 2850200,
+          "restore_s": 0.11377490000450052
+        },
+        {
+          "pack_s": 3.6142242000059923,
+          "archive_bytes": 2850132,
+          "restore_s": 0.1370794999966165
+        }
+      ],
+      "median": {
+        "archive_bytes": 2850192,
+        "pack_s": 3.1452901999873575,
+        "restore_s": 0.11377490000450052
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "osdb",
+      "method": "zip",
+      "input_bytes": 10085684,
+      "runs": [
+        {
+          "archive_bytes": 3395943,
+          "pack_s": 0.104,
+          "restore_s": 0.02
+        },
+        {
+          "archive_bytes": 3395943,
+          "pack_s": 0.12,
+          "restore_s": 0.024
+        },
+        {
+          "archive_bytes": 3395943,
+          "pack_s": 0.141,
+          "restore_s": 0.021
+        }
+      ],
+      "median": {
+        "archive_bytes": 3395943,
+        "pack_s": 0.12,
+        "restore_s": 0.021
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "agent",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "plan_s": 0.1513305999978911,
+          "recipes": {
+            "binary": "rule-3"
+          },
+          "program_bytes": 21,
+          "program_blocks": 7,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.18642489999183454,
+          "archive_bytes": 4825765,
+          "restore_s": 0.03134899999713525
+        },
+        {
+          "plan_s": 0.18796090000250842,
+          "recipes": {
+            "binary": "rule-3"
+          },
+          "program_bytes": 21,
+          "program_blocks": 7,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.23442100000102073,
+          "archive_bytes": 4825765,
+          "restore_s": 0.03179130000353325
+        },
+        {
+          "plan_s": 0.21655300000566058,
+          "recipes": {
+            "binary": "rule-3"
+          },
+          "program_bytes": 21,
+          "program_blocks": 7,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.263367699997616,
+          "archive_bytes": 4825765,
+          "restore_s": 0.03172850000555627
+        }
+      ],
+      "median": {
+        "archive_bytes": 4825765,
+        "pack_s": 0.23442100000102073,
+        "restore_s": 0.03172850000555627
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "control",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "plan_s": 0.11803320000763051,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.18313119999947958,
+          "archive_bytes": 5310818,
+          "restore_s": 0.027212500004679896
+        },
+        {
+          "plan_s": 0.15121199999703094,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.23073830000066664,
+          "archive_bytes": 5310818,
+          "restore_s": 0.031111199990846217
+        },
+        {
+          "plan_s": 0.1382469999953173,
+          "recipes": {
+            "binary": "zstd-12"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.23108110000612214,
+          "archive_bytes": 5310818,
+          "restore_s": 0.031185500003630295
+        }
+      ],
+      "median": {
+        "archive_bytes": 5310818,
+        "pack_s": 0.23073830000066664,
+        "restore_s": 0.031111199990846217
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "deflate",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "archive_bytes": 5438203,
+          "pack_s": 0.151,
+          "restore_s": 0.026
+        },
+        {
+          "archive_bytes": 5438203,
+          "pack_s": 0.178,
+          "restore_s": 0.033
+        },
+        {
+          "archive_bytes": 5438203,
+          "pack_s": 0.192,
+          "restore_s": 0.036
+        }
+      ],
+      "median": {
+        "archive_bytes": 5438203,
+        "pack_s": 0.178,
+        "restore_s": 0.033
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "legacy",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "archive_bytes": 5310818,
+          "pack_s": 0.16,
+          "restore_s": 0.044,
+          "plan_s": 0.102,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        },
+        {
+          "archive_bytes": 5310818,
+          "pack_s": 0.17,
+          "restore_s": 0.041,
+          "plan_s": 0.105,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        },
+        {
+          "archive_bytes": 5310818,
+          "pack_s": 0.183,
+          "restore_s": 0.047,
+          "plan_s": 0.11,
+          "recipes": {
+            "binary": "zstd-12"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 5310818,
+        "pack_s": 0.17,
+        "restore_s": 0.044
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "long",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "pack_s": 0.10883219999959692,
+          "archive_bytes": 5272554,
+          "restore_s": 0.02222769999934826
+        },
+        {
+          "pack_s": 0.14350659999763593,
+          "archive_bytes": 5272552,
+          "restore_s": 0.023471600012271665
+        },
+        {
+          "pack_s": 0.1595439999946393,
+          "archive_bytes": 5272554,
+          "restore_s": 0.026729499993962236
+        }
+      ],
+      "median": {
+        "archive_bytes": 5272554,
+        "pack_s": 0.14350659999763593,
+        "restore_s": 0.023471600012271665
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "long12",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "pack_s": 0.2621679000003496,
+          "archive_bytes": 5196354,
+          "restore_s": 0.021150499989744276
+        },
+        {
+          "pack_s": 0.37001269999018405,
+          "archive_bytes": 5196351,
+          "restore_s": 0.022833299997728318
+        },
+        {
+          "pack_s": 0.4756521000090288,
+          "archive_bytes": 5196354,
+          "restore_s": 0.028094399996916763
+        }
+      ],
+      "median": {
+        "archive_bytes": 5196354,
+        "pack_s": 0.37001269999018405,
+        "restore_s": 0.022833299997728318
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "long19",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "pack_s": 1.5784746999997878,
+          "archive_bytes": 5000924,
+          "restore_s": 0.02177520000259392
+        },
+        {
+          "pack_s": 1.908525600010762,
+          "archive_bytes": 5000922,
+          "restore_s": 0.024375799999688752
+        },
+        {
+          "pack_s": 2.281185200001346,
+          "archive_bytes": 5000920,
+          "restore_s": 0.028691599989542738
+        }
+      ],
+      "median": {
+        "archive_bytes": 5000922,
+        "pack_s": 1.908525600010762,
+        "restore_s": 0.024375799999688752
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "tar",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "pack_s": 0.09741380000195932,
+          "archive_bytes": 5272535,
+          "restore_s": 0.020686600008048117
+        },
+        {
+          "pack_s": 0.12370270000246819,
+          "archive_bytes": 5272540,
+          "restore_s": 0.024892999994335696
+        },
+        {
+          "pack_s": 0.1313049000018509,
+          "archive_bytes": 5272535,
+          "restore_s": 0.02617310000641737
+        }
+      ],
+      "median": {
+        "archive_bytes": 5272535,
+        "pack_s": 0.12370270000246819,
+        "restore_s": 0.024892999994335696
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "xz",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "pack_s": 1.4428471999999601,
+          "archive_bytes": 4420240,
+          "restore_s": 0.16547279999940656
+        },
+        {
+          "pack_s": 2.262017700006254,
+          "archive_bytes": 4420268,
+          "restore_s": 0.19842050000443123
+        },
+        {
+          "pack_s": 2.313154700008454,
+          "archive_bytes": 4423688,
+          "restore_s": 0.19555410000612028
+        }
+      ],
+      "median": {
+        "archive_bytes": 4420268,
+        "pack_s": 2.262017700006254,
+        "restore_s": 0.19555410000612028
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sao",
+      "method": "zip",
+      "input_bytes": 7251944,
+      "runs": [
+        {
+          "archive_bytes": 5272493,
+          "pack_s": 0.101,
+          "restore_s": 0.021
+        },
+        {
+          "archive_bytes": 5272493,
+          "pack_s": 0.154,
+          "restore_s": 0.025
+        },
+        {
+          "archive_bytes": 5272493,
+          "pack_s": 0.149,
+          "restore_s": 0.026
+        }
+      ],
+      "median": {
+        "archive_bytes": 5272493,
+        "pack_s": 0.149,
+        "restore_s": 0.025
+      },
+      "all_restores_matched": true
+    }
+  ],
+  "corpus": "Silesia subset",
+  "files_sha256": {
+    "sao": "c2d0ea2cc59d4c21b7fe43a71499342a00cbe530a1d5548770e91ecd6214adcc",
+    "osdb": "60f027179302ca3ad87c58ac90b6be72ec23588aaa7a3b7fe8ecc0f11def3fa3",
+    "dickens": "b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a"
+  },
+  "sample_mib": 1
+}

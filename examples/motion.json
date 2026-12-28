@@ -1,0 +1,8 @@
+{
+  "numeric": [
+    {"ops":[{"op":"predict","taps":[[12,2],[24,-1]]},{"op":"lanes","width":12}],"level":3},
+    {"ops":[{"op":"predict","taps":[[12,2],[24,-1]]},{"op":"lanes","width":2}],"level":6},
+    {"ops":[{"op":"predict","taps":[[12,2],[24,-1]]},{"op":"lanes","width":2}],"level":1},
+    {"ops":[{"op":"predict","taps":[[12,2],[24,-1]]},{"op":"lanes","width":2}],"level":12}
+  ]
+}

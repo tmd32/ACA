@@ -1,0 +1,38 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.14", "3.15"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[mcp,dev]"
+      - run: python -m ruff check aca examples tests native
+      - run: python -m ruff format --check aca examples tests native
+      - run: python -m unittest discover -v
+      - run: python -I -m aca demo
+      - run: python examples/mcp_roundtrip.py
+      - if: matrix.python == '3.14'
+        run: python -m pip install ./native
+      - if: matrix.python == '3.15'
+        run: python native/fetch_sources.py
+      - if: matrix.python == '3.15'
+        env:
+          ACA_FRAME_CODECS: '1'
+        run: python -m pip install ./native
+      - run: python -c "import aca_kernels_v1 as k, sys; assert hasattr(k, 'unregions') and hasattr(k, 'unwords') and hasattr(k, 'untemplate'); assert all(hasattr(k, f) for f in ('unkeys', 'unrows', 'unranked', 'unintegers', 'untable', 'landmarks', 'unlines', 'period', 'number_scan', 'number_lanes', 'ungrids', 'word_order', 'midi_split', 'unmidi', 'mesh_filter', 'mesh_distinct', 'mesh_expand', 'unmesh', 'mesh_group', 'shift_hits', 'shift_candidates', 'unshifts', 'phrase_candidates', 'deflate_tokens', 'undeflate', 'precision_map', 'precision_lags', 'precision_measure', 'precision_ans', 'precision_split', 'precision_fill', 'unprecision', 'edit_anchors', 'edit_sparse', 'edit_bytes', 'apply_edit', 'assemble_edits', 'unsurface', 'encode_surface', 'remap_ranks', 'encode_ranked', 'ununits16', 'encode_units16', 'unutf8', 'encode_utf8', 'unphrases', 'encode_phrases')); assert all(hasattr(k, f) == (sys.version_info[:2] == (3, 15)) for f in ('frame_decode', 'pipeline_frame', 'notation_frame', 'tagged_frame', 'signal_frame', 'phrase_frame', 'utf8_frame', 'units16_frame', 'alphabet_frame'))"
+      - run: python -m unittest discover -v
+      - run: python examples/mcp_roundtrip.py
+      - run: python -m build

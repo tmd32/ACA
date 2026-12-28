@@ -1,0 +1,11 @@
+{
+  "numeric": [
+    {
+      "level": 12,
+      "ops": [
+        {"op": "predict", "taps": [[12, 2], [24, -1]]},
+        {"op": "lanes", "width": 12}
+      ]
+    }
+  ]
+}

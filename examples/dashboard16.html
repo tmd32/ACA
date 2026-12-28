@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>ACA 0.16 · SQLite</title>
+<style>
+:root{--ink:#152828;--gray:#526665;--line:#d4dfdc;--green:#007265;--pale:#e1f4ed;--rust:#994113}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:15px/1.55 system-ui,'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{margin:auto;width:min(1112px,94%);padding:18px 0 42px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.58rem,3.4vw,2.32rem);line-height:1.22;letter-spacing:-.04em;margin:19px 0 5px}
+h2{font-size:1.18rem}p{color:var(--gray)}
+nav,.line,.row,.brand,.choices{display:flex;align-items:center;gap:10px}
+nav,.line{justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:20px}
+.brand span{font-size:13px;letter-spacing:.03em}
+small,nav label,footer,.hint{font-size:13px;color:var(--gray)}
+.brand svg{width:28px}
+select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #b8c9c5;background:white;padding:8px 11px;border-radius:8px;max-width:100%;text-align:left}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #257ccc;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.filters{display:grid;grid-template-columns:1.15fr 1.3fr 1fr;gap:15px;margin:21px 0 16px}
+.filters label,.filters>div{display:grid;gap:4px;min-width:0}
+.filters label span,.filters .label{font-weight:600;color:var(--gray);font-size:13px}
+.choices{gap:5px}.choices button{flex:1;text-align:center;height:100%;font-weight:600}
+.hero{border-radius:15px;background:#113732;color:white;display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:23px 26px;gap:22px;margin-bottom:16px}
+.hero p,.hero small{color:#c1dcd5}.hero strong{display:block;font-size:clamp(21px,2.6vw,32px);letter-spacing:-.03em}
+.hero .accent{color:#83edd1}
+.panel,details{border-radius:15px;background:white;padding:21px 24px;border:1px solid var(--line);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(286px,1fr);gap:16px}
+.line{flex-wrap:wrap}
+#limit{width:100%;accent-color:var(--green);cursor:pointer;height:24px;margin:14px 0 0}
+#output{color:var(--green);font-weight:750;font-size:1.1rem}
+#winner{margin:16px 0 10px;padding:16px;border-radius:10px;background:var(--pale);color:var(--green)}
+#winner b,#winner span{display:block}
+#winner b{font-size:1.32rem}
+#reset{margin-top:14px;font-size:13px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:inherit;font-size:13px;fill:var(--gray)}
+svg circle,svg path{vector-effect:non-scaling-stroke}
+#dots{padding-top:6px}
+.dot{display:inline-flex;justify-content:center;align-items:center;font-size:12px;font-weight:700;border-radius:50%;background:#e6eeef;color:#213837;width:23px;height:23px;flex-shrink:0}
+#inspect{font-size:14px;padding-top:4px;min-height:26px;color:var(--green);font-weight:650}
+#rows{display:grid;gap:3px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(144px,.88fr) minmax(110px,1fr) minmax(110px,1fr) 84px;gap:18px;padding:9px 10px;border-bottom:1px solid #e9f0ef}
+.row:last-child{border-bottom:none}
+.row button{padding:0;background:none;border:none;display:flex;align-items:center;font-size:14px;gap:9px;font-weight:680}
+.row:first-child{font-size:13px;font-weight:600;color:var(--gray);align-items:end}
+.row.focus{background:#eef9f5;border-radius:5px}
+.row.focus .dot{background:#00685e;color:white}
+.row.base .dot{background:#ffebd6;color:var(--rust)}
+.value{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.track{background:#edf2f1;border-radius:3px;height:6px;margin-top:5px}
+.track i{display:block;height:100%;background:#5a767c;border-radius:inherit}
+.focus .track i{background:var(--green)}
+.base:not(.focus) .track i{background:#be632b}
+.row>div:last-child{text-align:right}
+.row .admit{color:var(--green);font-weight:650}
+summary{cursor:pointer;font-weight:650}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{padding:7px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+footer p{margin:6px 0}
+@media(max-width:860px){
+.grid{grid-template-columns:1fr}.hero{padding:20px;gap:15px}
+.filters{grid-template-columns:1fr 1fr}.filters>div{grid-row:2;grid-column:1/-1}
+.row{gap:12px;grid-template-columns:1fr 1fr 1fr 58px}
+}
+@media(max-width:600px){
+body{font-size:14px}main{padding:12px 0 22px}.brand{font-size:18px}.brand span{font-size:11px}
+.panel,details{padding:15px 12px}.hero{grid-template-columns:1fr 1fr;padding:16px 14px}
+.hero>div:first-child{grid-column:1/-1}.hero small{font-size:12px}
+.filters{gap:8px;grid-template-columns:1fr}
+.filters>div{grid-row:3}.filters select{width:100%}
+.row{font-size:13px;padding:9px 3px;gap:7px;grid-template-columns:1fr 1fr 52px}
+.row:first-child>span:first-child{display:none}
+.row button{grid-column:1/-1}.row:first-child{font-size:11px}
+.value{font-size:13px}.value small{font-size:11px}
+}
+@media print{body{background:white}main{width:100%}.hero{color:var(--ink);background:var(--pale)}.hero .accent,.hero small,.hero p{color:var(--green)}.panel,details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#007265"/><path d="m6 21 8-14h3l7 14h-4l-4.5-9-5 9z" fill="white"/><path d="m15.5 17 2 4h-4z" fill="#9af6d7"/></svg>ACA <span>0.16 / SQLite</span></div>
+<select id="lang" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option></select>
+</nav>
+<h1 data-t="title"></h1><p id="context"></p>
+<section class="filters">
+<label><span data-t="inputs"></span><select id="dataset"></select></label>
+<div><span class="label" data-t="mode"></span><div class="choices"><button id="files" type="button" data-t="files"></button><button id="memory" type="button" data-t="memory"></button></div></div>
+<label><span data-t="reference"></span><select id="base"></select></label>
+</section>
+<section class="hero" aria-live="polite">
+<div><p data-t="selection"></p><strong id="selection" class="accent"></strong><small id="comparison"></small></div>
+<div><p data-t="archive"></p><strong id="size"></strong><small id="compareSize"></small></div>
+<div><p data-t="restore"></p><strong id="rate"></strong><small id="compareRate"></small></div>
+</section>
+<div class="grid">
+<section class="panel">
+<h2 data-t="trade"></h2><p class="hint" data-t="direction"></p>
+<svg id="dots" role="img" aria-labelledby="alttext"></svg>
+<div id="inspect"></div>
+</section>
+<section class="panel">
+<div class="line"><h2><label for="limit" data-t="cap"></label></h2><output for="limit" id="output"></output></div>
+<input id="limit" type="range" step="1"><div class="line hint"><span id="low"></span><span id="high"></span></div>
+<div id="winner" aria-live="polite"></div><p class="hint" id="margin"></p>
+<button type="button" id="reset" data-t="reset"></button>
+</section>
+</div>
+<section class="panel">
+<div class="line"><h2 data-t="compare"></h2><p class="hint" data-t="click"></p></div>
+<div id="rows"></div>
+</section>
+<details><summary data-t="detail"></summary><div class="scroll"><table id="rounds"></table></div><p class="hint" data-t="roundNote"></p></details>
+<footer><p id="note"></p><p data-t="hardware"></p><p data-t="scope"></p></footer>
+</main>
+<script>
+"use strict";
+const report=__ACA_REPORT__;
+const $=id=>document.getElementById(id);
+const names={aca15:"ACA 0.15",aca16:"ACA 0.16",legacy16:"0.16 · AC12",fast16:"0.16 · Fast",deep16:"0.16 · Deep",zstd6:"TAR + Zstd 6",zstd22:"TAR + Zstd 22",xz9e:"TAR + XZ 9e"};
+const methods=Object.keys(names);
+const labels={
+ko:{
+title:"압축 크기와 복원 속도",selection:"선택한 압축 방식",inputs:"공개 데이터",mode:"측정 범위",reference:"비교 기준",files:"파일 복원",memory:"메모리 복원",archive:"압축 크기",restore:"복원 속도",
+sets:{all:"전체 4개 데이터베이스",holdout:"추가 검증 2종",sqlite:"Chinook + Northwind",sakila:"Sakila",lahman:"Lahman 2022"},
+context:"원본",times:"방식별 9회 측정",ref:"대비",trade:"방식별 측정값",direction:"왼쪽일수록 작고 위쪽일수록 빠릅니다. 옅은 초록 영역은 용량 한도 안입니다.",
+cap:"압축 파일 용량 한도",reset:"선택한 방식의 크기로 맞추기",fits:"한도 안에서 가장 빠른 방식",space:"남는 용량",count:"가지 방식이 한도에 들어옵니다.",best:"한도 안에서 복원 속도가 같은 경우 더 작은 파일을 고릅니다.",
+compare:"전체 비교",click:"방식 이름을 누르면 상단에서 변화를 볼 수 있습니다.",method:"방식",fitsHead:"한도",yes:"가능",no:"초과",detail:"9회 복원 시간 자세히 보기 (ms)",roundNote:"여러 입력을 선택하면 회차별 시간을 합산합니다. 상단 속도는 입력별 중앙값의 합으로 계산합니다.",
+noteFiles:"파일 복원은 ACA의 검증과 파일 쓰기, 또는 외부 TAR 명령 실행을 포함합니다. 매회 원본 파일과 이름·길이·SHA-256이 일치했습니다.",
+noteMemory:"메모리 복원은 미리 읽어 둔 압축 데이터의 단일 스레드 해제와 SHA-256 계산을 잽니다. 외부 형식은 TAR 전체를 복원합니다.",
+hardware:"Windows 11 · Ryzen 7 7800X3D · Python 3.15 · Zstd 1.5.7 · 1 MB = 1,000,000 B · 1 MiB = 1,048,576 B",
+scope:"AC12는 새 인덱스 기능을 끈 0.16입니다. ‘추가 검증’은 인덱스 모델을 고정한 뒤 확보한 Sakila와 Lahman입니다. 용량 한도는 실측한 파일에만 적용됩니다.",
+sizeAxis:"압축 크기 (MB)",speedAxis:"복원 속도 (MiB/s)",same:"동일"
+},
+en:{
+title:"Archive size and restore speed",selection:"Selected method",inputs:"Public inputs",mode:"Measurement",reference:"Compare against",files:"Files",memory:"Memory",archive:"Archive size",restore:"Restore speed",
+sets:{all:"All four databases",holdout:"Two holdout cases",sqlite:"Chinook + Northwind",sakila:"Sakila",lahman:"Lahman 2022"},
+context:"Original",times:"9 trials per method",ref:"vs",trade:"Measured results",direction:"Smaller archives are on the left. Faster restores are higher. Shading shows what fits.",
+cap:"Archive size limit",reset:"Match the selected archive size",fits:"Fastest within the limit",space:"Space left",count:"methods fit.",best:"For equal speeds, the smaller archive wins.",
+compare:"Compare methods",click:"Choose a name to update the comparison above.",method:"Method",fitsHead:"Fits",yes:"Yes",no:"No",detail:"Restore times for all 9 rounds (ms)",roundNote:"Round totals sum the selected cases. Throughput above uses the sum of individual case medians.",
+noteFiles:"File timings include ACA verification and file creation or an external TAR command. Names, lengths and SHA-256 matched the original files after each run.",
+noteMemory:"Preloaded, single-thread decoding includes SHA-256. External codecs decode the complete TAR.",
+hardware:"Windows 11 · Ryzen 7 7800X3D · Python 3.15 · Zstd 1.5.7 · 1 MB = 1,000,000 B · 1 MiB = 1,048,576 B",
+scope:"AC12 uses 0.16 with the new index model disabled. Sakila and Lahman were acquired after freezing the model. The size limit applies to these measured archives only.",
+sizeAxis:"Archive size (MB)",speedAxis:"Restore speed (MiB/s)",same:"Equal"
+}};
+let lang="ko",mode="files",dataset="all",base="xz9e",chosen="aca16";
+const fmt=(n,d=1)=>n.toLocaleString(lang==="ko"?"ko-KR":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const size=n=>fmt(n/1e6,n<1e6?3:2)+" MB";
+const exact=n=>fmt(n,0)+" B";
+const speed=n=>fmt(n,1)+" MiB/s";
+const current=()=>report[mode][dataset];
+function difference(a,b){
+ const delta=100*(a/b-1);
+ if(!delta)return labels[lang].same;
+ return (delta>0?"+":"−")+fmt(Math.abs(delta),Math.abs(delta)<.1?3:2)+"%";
+}
+function options(id,labels,value){
+ const el=$(id);
+ el.replaceChildren(...Object.entries(labels).map(([key,txt])=>new Option(txt,key,false,key===value)));
+}
+function badge(i){return '<span class="dot">'+(i+1)+'</span>';}
+function chart(){
+ const r=current(),t=labels[lang],list=Object.values(r);
+ const max=Math.max(...list.map(a=>a.size)),min=Math.min(...list.map(a=>a.size));
+ const w=Math.max(240,Math.round($("dots").getBoundingClientRect().width)),h=w>440?254:241,L=45,R=w-15,T=42,B=h-53;
+ const spread=Math.max(max-min,1),yTop=Math.max(...list.map(a=>a.speed))*1.10;
+ const x=v=>L+(R-L)*(.05+.9*(v-min)/spread),y=v=>B-(B-T)*v/yTop;
+ const cap=x(+$("limit").value);
+ const txt=(a,b,s,anchor="middle")=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+s+'</text>';
+ let content='<title id="alttext">'+t.trade+' · '+t.direction+'</title><rect fill="#e8f7ef" x="'+L+'" y="'+(T-7)+'" width="'+(cap-L)+'" height="'+(B-T+7)+'"/>';
+ content+=txt(L,T-18,t.speedAxis,"start")+txt((L+R)/2,h-4,t.sizeAxis);
+ for(let i=0;i<=4;i++){
+   const v=i*yTop/4;
+   content+='<path d="M'+L+' '+y(v)+' H'+R+'" stroke="#d7e4df"/>'+txt(L-6,y(v)+4,fmt(v,0),"end");
+ }
+ const stops=w<420?2:4;
+ for(let i=0;i<=stops;i++){
+   const v=min+spread*i/stops;
+   content+=txt(x(v),B+22,fmt(v/1e6,max<1e6?2:1));
+ }
+ content+='<path d="M'+cap+' '+(T-8)+' V'+B+'" stroke="#007265" stroke-dasharray="3 3"/>';
+ const placed=[],points=[];
+ methods.forEach((k,i)=>{
+   const a=r[k],cx=x(a.size),cy=y(a.speed),color=k===chosen?"#00685e":k===base?"#a84b1d":"#425969";
+   let px=cx,py=cy;
+   for(let trial=0;trial<600;trial++){
+     if(px>=L+2&&px<=R+1&&py>=T-3&&py<=B+2&&placed.every(([u,v])=>Math.hypot(u-px,v-py)>22))break;
+     const radius=23*(1+Math.floor(trial/36)),angle=trial*Math.PI/18;
+     px=cx+radius*Math.cos(angle);py=cy+radius*Math.sin(angle);
+   }
+   placed.push([px,py]);
+   content+='<circle cx="'+cx+'" cy="'+cy+'" fill="'+color+'" r="2.4"/><path d="M'+cx+' '+cy+' L'+px+' '+py+'" stroke="'+color+'"/>';
+   points.push('<g data-k="'+k+'" style="cursor:pointer"><title>'+names[k]+' · '+exact(a.size)+' · '+speed(a.speed)+'</title><circle cx="'+px+'" cy="'+py+'" fill="'+color+'" r="10"/><text x="'+px+'" y="'+(py+4)+'" text-anchor="middle" style="fill:white;font-size:11px;font-weight:700">'+(i+1)+'</text></g>');
+ });
+ $("dots").setAttribute("viewBox","0 0 "+w+" "+h);
+ $("dots").innerHTML=content+points.join("");
+ const inspect=k=>$("inspect").textContent=(methods.indexOf(k)+1)+" · "+names[k]+" · "+exact(r[k].size)+" · "+speed(r[k].speed);
+ inspect(chosen);
+ $("dots").querySelectorAll("g").forEach(e=>{
+   e.onpointerenter=()=>inspect(e.dataset.k);
+   e.onpointerleave=()=>inspect(chosen);
+   e.onclick=()=>selectMethod(e.dataset.k);
+ });
+}
+function budget(){
+ const t=labels[lang],r=current(),cap=+$("limit").value;
+ const fits=methods.filter(k=>r[k].size<=cap).sort((a,b)=>r[b].speed-r[a].speed||r[a].size-r[b].size);
+ const winner=fits[0],a=r[winner];
+ $("output").textContent=exact(cap);
+ $("limit").setAttribute("aria-valuetext",exact(cap));
+ $("winner").innerHTML='<span>'+t.fits+'</span><b>'+names[winner]+'</b>'+size(a.size)+' · '+speed(a.speed);
+ $("margin").textContent=t.space+" "+exact(cap-a.size)+" · "+fits.length+(lang==="ko"?"":" ")+t.count+" "+t.best;
+ document.querySelectorAll("[data-admit]").forEach(el=>{
+   const ok=r[el.dataset.admit].size<=cap;
+   el.textContent=ok?t.yes:t.no;el.className=ok?"admit":"hint";
+ });
+ chart();
+}
+function selectMethod(k){chosen=k;render(false);}
+function render(newCap){
+ const t=labels[lang],r=current(),a=r[chosen],b=r[base];
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("context").textContent=t.context+" "+exact(a.raw)+" · "+t.times;
+ options("dataset",t.sets,dataset);options("base",names,base);
+ for(const id of ["files","memory"])$(id).setAttribute("aria-pressed",mode===id);
+ $("selection").textContent=names[chosen];$("comparison").textContent=lang==="ko"?names[base]+" "+t.ref:t.ref+" "+names[base];
+ $("size").textContent=size(a.size);$("rate").textContent=speed(a.speed);
+ $("compareSize").textContent=exact(a.size)+" · "+difference(a.size,b.size);
+ $("compareRate").textContent=fmt(a.seconds*1000,2)+" ms · "+difference(a.speed,b.speed);
+ $("note").textContent=mode==="files"?t.noteFiles:t.noteMemory;
+ const list=Object.values(r),max=Math.max(...list.map(x=>x.size)),min=Math.min(...list.map(x=>x.size)),top=Math.max(...list.map(x=>x.speed));
+ if(newCap){
+   $("limit").min=min;$("limit").max=max;$("limit").value=a.size;
+ }
+ $("low").textContent=size(min);$("high").textContent=size(max);
+ const cell=(text,small,bar)=>'<div><div class="value"><span>'+text+'</span><small>'+small+'</small></div><div class="track"><i style="width:'+bar*100+'%"></i></div></div>';
+ let rows='<div class="row"><span>'+t.method+'</span><span>'+t.archive+' · MB</span><span>'+t.restore+' · MiB/s</span><div>'+t.fitsHead+'</div></div>';
+ let times='<thead><tr><th>'+t.method+'</th>'+a.rounds.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join("")+'</tr></thead><tbody>';
+ methods.forEach((k,i)=>{
+   const v=r[k];
+   rows+='<div class="row'+(chosen===k?' focus':base===k?' base':'')+'"><button data-method="'+k+'" type="button" aria-pressed="'+(k===chosen)+'">'+badge(i)+names[k]+'</button>'+cell(fmt(v.size/1e6,3),fmt(v.size/v.raw*100,1)+"%",v.size/max)+cell(fmt(v.speed),fmt(v.seconds*1000,2)+" ms",v.speed/top)+'<div data-admit="'+k+'"></div></div>';
+   times+='<tr><th scope="row">'+names[k]+'</th>'+v.rounds.map(s=>'<td>'+fmt(s*1e3,2)+'</td>').join("")+'</tr>';
+ });
+ $("rounds").innerHTML=times+"</tbody>";
+ $("rows").innerHTML=rows;
+ $("rows").querySelectorAll("button").forEach(e=>e.onclick=()=>{
+   selectMethod(e.dataset.method);
+   $("rows").querySelector('[data-method="'+chosen+'"]').focus({preventScroll:true});
+ });
+ budget();
+}
+$("lang").onchange=e=>{lang=e.target.value;render(false);};
+$("dataset").onchange=e=>{dataset=e.target.value;render(true);};
+$("base").onchange=e=>{base=e.target.value;render(false);};
+for(const id of ["files","memory"])$(id).onclick=()=>{mode=id;render(false);};
+$("limit").oninput=budget;
+$("reset").onclick=()=>{$("limit").value=current()[chosen].size;budget();};
+window.addEventListener("resize",chart);
+render(true);
+</script>
+</body>
+</html>

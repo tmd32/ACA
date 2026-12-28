@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ACA 0.23 · 압축 크기와 복원 속도</title>
+<style>
+:root{--ink:#132e35;--soft:#51666b;--rule:#d8e2df;--paper:#f3f6f4;--panel:#fff;--teal:#087367;--pale:#e2f4ef;--coral:#ae4b30;--blue:#385eb2;--shade:#f6f9f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,40px);letter-spacing:-.052em;line-height:1.22}
+h2{font-size:20px;letter-spacing:-.036em}
+small,.muted,.help{color:var(--soft);font-size:13px}
+button,input,select{font:inherit;font-size:14px;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2c8add;outline-offset:3px}
+button:hover{text-decoration:underline;text-underline-offset:4px}
+main,header{max-width:1152px;margin:auto;padding:0 24px}
+header,.flex{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+header{padding-top:26px;padding-bottom:20px}
+.brand{font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.brand span{font-weight:500;font-size:13px;border-left:1px solid #b6c5c2;padding:0 10px;color:var(--soft)}
+#lang{font-size:13px;font-weight:700;border-radius:20px;padding:5px 13px;border:1px solid #bdceca;background:#fff}
+.intro{margin:10px 0 23px}
+#lead{margin-top:9px;color:var(--soft);max-width:915px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:18px;overflow:hidden;margin-bottom:16px}
+.filters{display:grid;grid-template-columns:1.15fr 1.25fr 1.15fr 1fr;gap:14px;padding:19px 21px}
+label,.label{display:block;color:var(--soft);font-weight:620;font-size:13px}
+select,input,.switch{display:block;width:100%;background:var(--shade);border:1px solid var(--rule);border-radius:9px;margin-top:6px;padding:0 10px;height:41px;color:var(--ink);font-weight:600;min-width:0}
+.switch{display:flex;gap:3px;padding:3px}
+.switch button{display:block;flex:1;border-radius:6px;white-space:nowrap;font-size:13px;font-weight:600}
+.switch [aria-pressed="true"]{background:var(--ink);color:white}
+.floor{position:relative}.unit{position:absolute;right:13px;bottom:10px;font-size:12px;color:var(--soft);pointer-events:none}
+input{padding-right:57px}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;background:#163c40;color:white;margin-bottom:18px;border-radius:17px;overflow:hidden}
+.stat{padding:21px 24px;position:relative}
+.stat+.stat:before{content:"";position:absolute;left:0;top:23px;bottom:23px;width:1px;background:#426266}
+.stat small{color:#c1dad6;font-size:13px}
+.stat strong{display:block;font-size:clamp(21px,2.15vw,29px);letter-spacing:-.04em;line-height:1.2;margin:8px 0 6px}
+.stat:first-child strong{color:#93edcd}
+.stat span{display:block;font-size:13px;color:#e2eeec}
+.section{padding:20px 22px 15px}
+.section p{margin-top:5px}
+#sort,#against{margin:0;width:auto;height:36px;font-size:13px}
+#sorter,#ref{display:flex;align-items:center;gap:10px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:12px 18px;border-top:1px solid #e5ece9}
+th{padding-top:10px;padding-bottom:10px;font-size:12px;color:var(--soft);background:var(--shade);font-weight:650}
+th:first-child,td:first-child{text-align:left;padding-left:23px}
+th:last-child,td:last-child{padding-right:23px}
+th button{font-size:inherit;font-weight:inherit}
+#board th:first-child{width:24%}
+#board td:first-child button{font-weight:680;display:flex;align-items:center;gap:9px}
+.dot{background:var(--teal);border-radius:50%;display:inline-block;width:9px;height:9px;flex:none}
+.dot.past{background:#7f9497}
+.dot.other{background:#bb593c}
+.accepted{background:#f2faf7}
+.selected{background:var(--pale)}
+.selected td:first-child{box-shadow:inset 4px 0 var(--teal)}
+.below{color:#6d7d80}
+.star{color:#087367;font-size:12px;font-weight:750;background:#d0f2e5;border-radius:20px;padding:3px 7px;display:inline-block}
+.bytes{font-weight:630;min-width:126px}
+.bar{height:5px;background:#ebf0ee;border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:#61978d;border-radius:3px}
+.bar i.past{background:#9dafb1}.bar i.other{background:#c97c63}
+.rate{font-weight:700;min-width:103px}
+.speed{width:25%;min-width:170px}
+.track{height:22px;position:relative}
+.track:before{content:"";background:#d6e0de;position:absolute;left:0;right:0;top:10px;height:2px}
+.track i{position:absolute;top:8px;height:6px;width:6px;margin-left:-3px;border-radius:100%;background:#8ba89e}
+.track b{position:absolute;top:4px;width:4px;height:14px;margin-left:-2px;background:#006b5c;border-radius:3px}
+.track b.other{background:var(--coral)}.track b.past{background:#455d68}
+.low{color:var(--teal)}.high{color:var(--coral)}
+.foot{border-top:1px solid var(--rule);padding:14px 22px 17px;line-height:1.7}
+.details .section{background:#fdfefd}
+.details th:nth-child(1){width:24%}
+.details button{font-size:inherit;font-weight:630}
+#casebody button{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#casebody button:disabled{color:var(--ink);text-decoration:none;cursor:default}
+#totals{margin-top:6px;font-weight:630;color:var(--ink)}
+.info{padding:15px 4px 34px;font-size:13px;color:var(--soft)}
+.info div{margin-top:7px}.info h2{font-size:15px;color:var(--ink)}
+#legend{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:12px}
+#legend span{display:flex;align-items:center;gap:5px}
+@media(max-width:880px){
+.filters{grid-template-columns:1fr 1fr}.stat{padding:17px}.stat strong{font-size:20px}
+td,th{padding:11px 12px}.scroll{overscroll-behavior-x:contain}
+}
+@media(max-width:670px){
+main,header{padding-left:13px;padding-right:13px}
+header{padding-top:18px;padding-bottom:13px}.brand span{display:none}
+.filters{padding:14px;gap:12px}.stat{padding:15px 17px}.stats{grid-template-columns:1fr 1fr}
+.stat:first-child{grid-column:1/-1;border-bottom:1px solid #426266}.stat:nth-child(2):before{display:none}
+.stat strong{font-size:19px}.stat:first-child strong{font-size:23px}.stat small,.stat span{font-size:12px}
+.filters label{font-size:12px}select,input{font-size:13px;padding-left:7px}
+.switch button{font-size:12px}
+.section{padding:16px 15px 12px}
+h2{font-size:18px}.foot{padding:12px 15px}.section.flex{gap:10px}
+td,th{font-size:13px}th{font-size:12px}
+td:first-child,th:first-child{padding-left:15px}td:last-child,th:last-child{padding-right:15px}
+#board td:first-child button{font-size:13px}.speed{min-width:110px}
+}
+@media(max-width:365px){.filters,.stats{display:block}.filters>*+*{margin-top:10px}.stat+.stat:before{display:none}}
+@media print{body{background:white}main,header{padding:0}#lang,#sorter{display:none}tr,.stat{break-inside:avoid}.scroll{overflow:visible}th,td{font-size:10px;padding:6px 7px}.panel,.stats{break-inside:avoid}.stats{print-color-adjust:exact}}
+.filters{margin-bottom:0}
+.filters>*{min-width:0}
+.choice{display:flex;align-items:center;gap:13px 20px;flex-wrap:wrap;margin:16px 3px}
+#views{display:flex;gap:5px;flex-wrap:wrap}
+#views button{font-size:13px;background:#fff;border:1px solid #bbc9c7;border-radius:20px;padding:6px 13px;font-weight:650}
+#views button[aria-pressed="true"]{background:#deefeb;color:#095448;border-color:var(--teal)}
+#viewNote{flex:1;min-width:245px;color:#3b5558;font-size:13px}
+#summary{font-size:14px;font-weight:650;color:#24474c;padding:14px 21px;border-top:1px solid var(--rule);background:var(--shade)}
+#totals{font-weight:630}
+#usage,#introBar{max-width:735px}
+@media(max-width:670px){
+  #views button{padding:6px 9px;font-size:12px}
+  .choice{margin:14px 2px}
+  #summary{font-size:13px;padding:11px 14px}
+  .filters select{font-size:12px}
+}
+#choices{padding:18px 22px 20px}
+#limitNote{color:var(--soft);font-size:13px;margin-top:4px}
+#front{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(166px,100%),1fr));gap:9px;margin-top:14px}
+#front button{display:grid;grid-template-rows:auto 1fr auto;gap:5px;text-align:left;align-content:start;padding:12px 14px 13px;border:1px solid var(--rule);background:var(--shade);border-radius:12px;min-width:0}
+#front button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--pale)}
+#front b{font-size:14px;color:var(--ink);font-weight:700}
+#front small{color:var(--soft);font-size:12px}
+#front strong{color:var(--teal);font-size:16px;font-weight:700;letter-spacing:-.02em}
+#front .meter{height:4px;background:#d4e5e3;border-radius:3px;overflow:hidden}
+#front .meter i{display:block;height:100%;background:var(--teal);border-radius:3px}
+#resetFloor{border:1px solid var(--rule);padding:6px 12px;border-radius:8px;font-size:13px;color:var(--soft)}
+#resetFloor:disabled{opacity:.65;cursor:default}
+@media(max-width:600px){#choices{padding:16px 14px}#front{grid-template-columns:repeat(2,minmax(0,1fr))}#front button{padding:10px}#front strong{font-size:14px}#front b{font-size:13px}#choices .flex{gap:6px}#front small{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a7264"/><g fill="#e0fff4"><rect x="7" y="7" width="18" height="4" rx="1.7"/><rect x="7" y="14" width="13" height="4" rx="1.7"/><rect x="7" y="21" width="8" height="4" rx="1.7"/></g></svg>
+    ACA 0.23 <span id="brand"></span>
+  </div>
+  <button id="lang" type="button">English</button>
+</header>
+<main>
+  <div class="intro"><h1 id="title"></h1><p id="lead"></p></div>
+  <section class="panel filters" id="filters">
+    <label><span id="suiteTitle"></span><select id="suite"></select></label>
+    <label><span id="caseTitle"></span><select id="case"></select></label>
+    <div><div class="label" id="modeTitle"></div><div class="switch" role="group" aria-labelledby="modeTitle"><button id="files" type="button"></button><button id="memory" type="button"></button></div></div>
+    <label class="floor"><span id="floorTitle"></span><input id="floor" type="number" min="0" value="0" step="any" inputmode="decimal"><span class="unit">MiB/s</span></label>
+  </section>
+  <div class="choice">
+    <div id="views" role="group"></div>
+    <p id="viewNote"></p>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <section id="choices" class="panel" aria-labelledby="limitTitle">
+    <div class="flex"><h2 id="limitTitle"></h2><button id="resetFloor" type="button"></button></div>
+    <p id="limitNote"></p>
+    <div role="group" aria-labelledby="limitTitle" id="front"></div>
+  </section>
+  <section class="panel">
+    <div class="section flex">
+      <div><h2 id="compareTitle"></h2><p id="subtitle" class="muted"></p></div>
+      <label id="sorter"><span id="sortTitle"></span><select id="sort"></select></label>
+    </div>
+    <div class="scroll" role="region" aria-labelledby="compareTitle" tabindex="0">
+      <table id="board"><thead id="head"></thead><tbody id="body"></tbody></table>
+    </div>
+    <div id="summary" aria-live="polite"></div>
+    <div class="foot help"><div id="introBar"></div><div id="legend"></div></div>
+  </section>
+  <section class="panel details">
+    <div class="section flex">
+      <div><h2 id="detailTitle"></h2><p id="detailNote" class="muted"></p></div>
+      <label id="ref"><span id="refTitle"></span><select id="against"></select></label>
+    </div>
+    <div class="scroll" role="region" aria-labelledby="detailTitle" tabindex="0">
+      <table><thead id="casehead"></thead><tbody id="casebody"></tbody></table>
+    </div>
+    <div class="foot help"><div id="usage"></div><div id="totals"></div></div>
+  </section>
+  <section class="info"><h2 id="aboutTitle"></h2><div id="scope"></div><div id="notes"></div><div id="environment"></div></section>
+</main>
+<script id="measurements" type="application/json">__AC23_DATA__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const db = JSON.parse(el("measurements").textContent);
+const settings = {ko:true,suite:"terrain",group:"all",mode:"files",view:"direct",sort:"size",active:"deep23",against:"raw9e",floor:0};
+const suites = {
+  terrain:["지형 6종","6 terrain grids"],
+  short8:["짧은 글 · UTF-8","Short text · UTF-8"],
+  short16:["짧은 글 · UTF-16","Short text · UTF-16"],
+  utf16:["기존 UTF-16 문서","Earlier UTF-16"],
+  utf8:["기존 UTF-8 문서","Earlier UTF-8"],
+  arrays:["합성 배열 5종","5 synthetic arrays"],
+  prior:["0.21 문서 모음","0.21 text set"],
+  macro:["대용량·혼합 5종","5 mixed corpora"]
+};
+const views = {
+  direct:["단일 스트림","Direct streams"],
+  tar:["TAR 비교","TAR archives"],
+  same:["판독기 비교","Same archive"]
+};
+const captions = {
+  all:["전체","All cases"],excluding_enwik9:["enwik9 제외","Excluding enwik9"],
+  bpalette:["ID 팔레트","ID palette"],bnarrow:["좁은 값 범위","Small alphabet"],bwalk:["누적 변동","Random walk"],
+  buniform:["균등 난수","Uniform random"],bodd:["홀수 바이트","Odd byte count"],
+  kaist:["한국어 KAIST","Korean KAIST"],kgsd:["한국어 GSD","Korean GSD"],jgsd:["일본어 GSD","Japanese GSD"],
+  zgsd:["중국어 GSD","Chinese GSD"],rgsd:["러시아어 GSD","Russian GSD"],ewt:["영어 EWT","English EWT"],
+  dgsd:["독일어 GSD","German GSD"],vtb:["베트남어 VTB","Vietnamese VTB"],bible:["Bible","Bible"],world:["World 192","World 192"],
+  enwik9:["enwik9","enwik9"],silesia:["Silesia","Silesia"],sqlite:["SQLite","SQLite"],cpython:["CPython","CPython"],cldr:["CLDR","CLDR"]
+};
+const textNames=[
+  ["kkt","한국어 KAIST","Korean KAIST"],["kgt","한국어 GSD","Korean GSD"],
+  ["jgt","일본어 GSD","Japanese GSD"],["zgt","중국어 GSD","Chinese GSD"],
+  ["kpt","한국어 PUD","Korean PUD"],["tpt","태국어 PUD","Thai PUD"],
+  ["fin","핀란드어","Finnish"],["esp","스페인어","Spanish"],["cze","체코어","Czech"],["ind","인도네시아어","Indonesian"]
+];
+textNames.forEach(([key,ko,en],i)=>{
+  const order=i%2?"BE":"LE";
+  captions["w"+key]=[ko+" · "+order,en+" · "+order];
+  captions["u"+key]=[ko,en];
+});
+const shortNames=[
+  ["kak","한국어 KAIST","Korean KAIST"],["kog","한국어 GSD","Korean GSD"],
+  ["jag","일본어","Japanese"],["zhg","중국어","Chinese"],["rug","러시아어","Russian"],
+  ["hin","힌디어","Hindi"],["ara","아랍어","Arabic"],["heb","히브리어","Hebrew"],
+  ["ell","그리스어","Greek"],["ukr","우크라이나어","Ukrainian"]
+];
+shortNames.forEach(([key,ko,en],i)=>{
+  const order=i%2?"BE":"LE";
+  captions["s"+key]=[ko,en];
+  captions["p"+key]=[ko+" · "+order,en+" · "+order];
+});
+["N37E126","N35E138","N46E008","N36W113","N52E013","S28E153"].forEach(key=>{
+  captions["h"+key.toLowerCase()]=[key,key];
+});
+const names = {
+  aca22:["0.22 기본","0.22 Balanced"],aca23:["0.23 기본","0.23 Balanced"],
+  fast22:["0.22 고속","0.22 Fast"],fast23:["0.23 고속","0.23 Fast"],
+  deep22:["0.22 최고 압축","0.22 Deep"],deep23:["0.23 최고 압축","0.23 Deep"],
+  pair22:["0.22 기본 + 구문","0.22 Balanced + phrases"],pair23:["0.23 기본 + 구문","0.23 Balanced + phrases"],
+  raw6:["Zstd 6","Zstd 6"],raw22:["Zstd 22","Zstd 22"],raw9e:["XZ 9e","XZ 9e"],
+  zstd6:["TAR + Zstd 6","TAR + Zstd 6"],zstd22:["TAR + Zstd 22","TAR + Zstd 22"],xz9e:["TAR + XZ 9e","TAR + XZ 9e"]
+};
+const say = (ko,en) => settings.ko ? ko : en;
+const label = key => say(...captions[key]);
+const method = key => settings.view==="same" ? "ACA 0."+key.slice(-2)+say(" 판독기"," reader") : say(...names[key]);
+const color = k => /^(aca|pair|fast|deep)/.test(k)?(k.endsWith("23")?"current":"past"):"other";
+const viewKeys = () => settings.suite==="macro"?["tar"]:Object.keys(views);
+const methods = () => {
+  if(settings.view==="same")return ["aca22","aca23"];
+  const exclude=settings.view==="direct"?["zstd6","zstd22","xz9e"]:["raw6","raw22","raw9e"];
+  return db[settings.suite].methods.filter(k=>!exclude.includes(k));
+};
+const columns = () => (settings.view==="same"?"same_":"")+settings.mode;
+const formatters = [0,1,2].map(d=>new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}));
+const number = (x,d=0) => formatters[d].format(x);
+const bytes = x => number(x)+" B";
+const rate = x => number(x,2)+" MiB/s";
+const delta = (x,y) => (x===y?"0.00":(x>y?"+":"−")+number(100*Math.abs(x/y-1),2))+"%";
+const change = (x,y,lower) => '<span class="'+(x===y?"":((x<y)===lower?"low":"high"))+'">'+delta(x,y)+'</span>';
+const put = (id,t) => el(id).textContent=t;
+const options = (id,values,get,key) => {
+  el(id).innerHTML=values.map(k=>'<option value="'+k+'">'+get(k)+'</option>').join("");
+  el(id).value=key;
+};
+function selectCases(){
+  const doc=db[settings.suite],g=settings.group;
+  if(g==="all")return doc.cases;
+  if(g==="excluding_enwik9")return doc.cases.slice(1);
+  return [g];
+}
+function measure(group,key){
+  const [n,b,t,times]=db[settings.suite][columns()][group][key];
+  return {key,n,b,t,s:n/1048576/t,series:times.map(v=>n/1048576/v)};
+}
+function ranking(){
+  const items=methods().map(k=>measure(settings.group,k));
+  const bySize=(a,b)=>a.b-b.b || b.s-a.s;
+  const bySpeed=(a,b)=>b.s-a.s || a.b-b.b;
+  const best=items.filter(r=>r.s>=settings.floor).sort(bySize)[0];
+  const quickest=items.slice().sort(bySpeed)[0];
+  if(settings.sort==="size")items.sort(bySize);
+  if(settings.sort==="rate")items.sort(bySpeed);
+  return {items,best,quickest};
+}
+function labels(){
+  const same=settings.view==="same",macro=settings.suite==="macro";
+  document.documentElement.lang=say("ko","en");
+  put("lang",say("English","한국어"));
+  put("brand",say("공개 벤치마크","Public benchmarks"));
+  put("title",say("압축 크기와 복원 속도","Archive size and restore speed"));
+  document.title="ACA 0.23 · "+el("title").textContent;
+  put("lead",say("원하는 복원 속도를 입력하면 기준을 충족하는 가장 작은 압축본이 표시됩니다. 방법 이름을 눌러 아래에서 자료별 결과를 비교하세요.","Set a minimum restore speed to find the smallest qualifying archive. Choose a method to compare individual inputs below."));
+  put("suiteTitle",say("자료 모음","Suite"));
+  put("caseTitle",say("평가 범위","Scope"));
+  put("modeTitle",say("복원 방식","Restore test"));
+  put("files",say("파일","Files"));
+  put("memory",say("메모리","Memory"));
+  put("floorTitle",say("최소 복원 속도","Speed floor"));
+  put("sortTitle",say("정렬","Sort by"));
+  put("refTitle",say("비교 대상","Reference"));
+  put("compareTitle",say(...views[settings.view]));
+  put("aboutTitle",say("측정 조건과 해석","How to read these results"));
+  options("suite",Object.keys(suites),k=>say(...suites[k]),settings.suite);
+  const groups=macro?["all","excluding_enwik9"]:["all"];
+  el("views").setAttribute("aria-label",say("비교 방법","Comparison"));
+  el("views").innerHTML=viewKeys().map(k=>'<button type="button" data-view="'+k+'" aria-pressed="'+(settings.view===k)+'">'+say(...views[k])+'</button>').join("");
+  put("viewNote",same?
+    say("두 판독기가 바이트까지 같은 0.22 기본 압축본을 읽습니다.","Both readers open byte-identical 0.22 Balanced archives."):
+    settings.view==="direct"?say("Zstd와 XZ는 원본 파일만 압축합니다. 파일명과 검증용 해시 비용은 ACA만 부담합니다.","Zstd and XZ compress just the file. Only ACA pays for the filename and verification hash."):
+    say("Zstd와 XZ는 자료별 TAR를 압축합니다. 파일 복원 시간은 bsdtar 실행을 포함합니다.","Zstd and XZ compress one TAR per case. File restore timings include bsdtar startup."));
+  options("case",[...groups,...db[settings.suite].cases],label,settings.group);
+  const order={size:["작은 순","Size"],rate:["빠른 순","Speed"],preset:["설정별","Preset"]};
+  options("sort",Object.keys(order),k=>say(...order[k]),settings.sort);
+  options("against",methods(),method,settings.against);
+  el("head").innerHTML="<tr>"+[
+    say("방법","Method"),say("압축 크기","Archive bytes"),say("원본 대비","% of input"),
+    say("복원 MiB/s","MiB/s"),say("회차별 속도","Speed by round"),say("기준 통과","Meets floor")
+  ].map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr>";
+  el("casehead").innerHTML="<tr>"+[say("자료","Case"),say("압축 크기","Size"),say("크기 차이","Size change"),say("복원 MiB/s","MiB/s"),say("속도 차이","Speed change"),say("AC20 / 전체 묶음","AC20 / groups")].map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr>";
+  const paired=say("0.22 문서 10종을 두 가지 인코딩으로 재측정했습니다. 문장 내용이 같으므로 두 모음은 따로 비교하세요.","We retested the 0.22 texts. UTF-8 and UTF-16 contain the same sentences. Compare them separately.");
+  const short=say("개발에 쓰지 않은 10개 텍스트에서 앞부분을 잘라 두 인코딩으로 만들었습니다. UTF-16에는 바이트 순서 표식이 있습니다. 자료마다 언어가 달라 바이트 순서의 효과만 분리할 수 없습니다.","Ten prefixes from reserved text splits. UTF-16 includes a byte order mark. The two suites encode the same text. Language varies with byte order.");
+  const context={
+    short8:short, short16:short,
+    terrain:say("Skadi 지형 6곳입니다. 각 파일은 가로와 세로가 3,601개인 16비트 높이 값입니다. 모델을 고정한 뒤 압축되지 않은 HGT 파일을 준비했습니다.","Six Skadi grids of 3,601 × 3,601 16-bit elevations. We prepared the uncompressed HGT files after freezing the code."),
+    macro:say("이 자료는 개발에도 사용했습니다. enwik9가 원본 바이트의 약 77%를 차지합니다.","These corpora were also used during development. enwik9 accounts for about 77% of the input bytes."),
+    arrays:say("개별 구조의 영향을 확인하는 합성 값입니다. 실제 프로젝트의 예상 절감량으로 볼 수 없습니다.","Generated arrays isolate specific structures. Results do not predict total project savings."),
+    prior:say("0.21 실험의 문서 10종을 다시 사용했습니다. 기존 압축본은 SHA-256을 확인하고 재측정했습니다.","The ten texts come from the 0.21 study. We checked the SHA-256 hashes of retained archives before retiming them.")
+  };
+  put("scope",context[settings.suite]||paired);
+  put("environment",say("테스트 환경은 Ryzen 7 7800X3D, 64 GiB, Windows 11, CPython 3.15.0입니다. 실제 프로젝트의 크기와 속도는 데이터와 저장장치에 따라 달라집니다.","Ryzen 7 7800X3D, 64 GiB, Windows 11, CPython 3.15.0. Results depend on hardware, storage and input structure."));
+  const legend=[["current","ACA 0.23"],["past","ACA 0.22"]];
+  if(!same)legend.push(["other",say("외부 압축기","Other codecs")]);
+  el("legend").innerHTML=legend.map(([c,t])=>'<span><i class="dot '+c+'"></i>'+t+'</span>').join("");
+}
+function chip(t,v,h){
+  return '<div class="stat"><small>'+t+'</small><strong>'+v+'</strong><span>'+h+'</span></div>';
+}
+function frontier(items){
+  const points=[];
+  // A higher speed floor can only move the answer toward a larger archive.
+  for(const r of items.slice().sort((a,b)=>a.b-b.b || b.s-a.s)){
+    const prev=points[points.length-1];
+    if(!prev||r.s>prev.s)points.push(r);
+  }
+  return points;
+}
+function choices(items,best){
+  const points=frontier(items);
+  const first=points[0], top=points[points.length-1].s;
+  put("limitTitle",say("속도에 따른 최소 크기","Smallest size at each speed"));
+  put("limitNote",say("조건을 높일 때 선택이 달라지는 지점입니다. 하나를 누르면 해당 속도를 적용합니다. 크기 증가는 가장 작은 압축본 기준입니다.","These are the points where a higher speed floor changes the recommendation. Select one to apply its speed. Size increases are relative to the smallest archive."));
+  put("resetFloor",say("속도 조건 해제","Clear speed floor"));
+  el("resetFloor").disabled=!settings.floor;
+  el("front").innerHTML=points.map(r=>{
+    const extra=r.b===first.b?say("최소 크기","Smallest"):say("크기 ","Size ")+delta(r.b,first.b);
+    return '<button type="button" data-limit="'+r.key+'" aria-pressed="'+!!(best&&best.key===r.key)+'">'+
+       '<strong>'+rate(r.s)+'</strong><b>'+method(r.key)+'</b><small>'+bytes(r.b)+'<br>'+extra+'</small>'+
+       '<span class="meter" aria-hidden="true"><i style="width:'+100*r.s/top+'%"></i></span></button>';
+  }).join("");
+}
+el("front").onclick=e=>{
+  const button=e.target.closest("[data-limit]");
+  if(!button)return;
+  const items=frontier(ranking().items);
+  const i=items.findIndex(item=>item.key===button.dataset.limit);
+  if(i<0)return;
+  const r=items[i],lo=Math.floor(r.s*100)/100;
+  const floor=i&&lo<=items[i-1].s?r.s:lo;
+  settings.active=r.key;
+  settings.floor=floor;
+  el("floor").value=String(floor);
+  render();
+  el("front").querySelector('[data-limit="'+r.key+'"]').focus({preventScroll:true});
+};
+el("resetFloor").onclick=()=>{
+  settings.floor=0;
+  el("floor").value="0";
+  render();
+  el("floor").focus({preventScroll:true});
+};
+
+function render(){
+  const {items,best,quickest}=ranking();
+  choices(items,best);
+  const group=settings.group, n=items[0].n;
+  const selected=selectCases();
+  const rounds=items[0].series.length;
+  const top=Math.max(...items.flatMap(r=>[r.s,...r.series]));
+  const longest=Math.max(...items.map(r=>r.b));
+  const maximum=Math.max(1,top);
+  for(const id of ["files","memory"])el(id).setAttribute("aria-pressed",String(id===settings.mode));
+  el("stats").innerHTML=[
+    chip(say("기준을 만족하는 최소 크기","Smallest meeting the floor"),best?method(best.key):say("해당 없음","No match"),best?bytes(best.b)+" · "+rate(best.s):say("최소 속도를 낮춰 보세요.","Try a lower speed floor.")),
+    chip(say("가장 빠른 복원","Fastest restore"),rate(quickest.s),method(quickest.key)),
+    chip(say("원본 크기","Original size"),bytes(n),say(selected.length+"종 · 각 "+rounds+"회",selected.length+" case"+(selected.length===1?"":"s")+" · "+rounds+" rounds"))
+  ].join("");
+  put("subtitle",say("막대가 짧을수록 작고, 점이 오른쪽에 있을수록 빠릅니다.","Shorter bars mean smaller archives. Dots farther right mean faster restores."));
+  el("body").innerHTML=items.map(r=>{
+    const k=r.key, family=color(k);
+    const above=r.s>=settings.floor, win=best && best.key===k;
+    const row=[win?"accepted":"",k===settings.active?"selected":"",above?"":"below"].join(" ");
+    const track=rate(Math.min(...r.series))+" – "+rate(Math.max(...r.series));
+    const detail=r.series.map(rate).join(" · ");
+    return '<tr class="'+row+'"><td><button type="button" data-method="'+k+'" aria-pressed="'+(k===settings.active)+'"><i class="dot '+family+'"></i>'+method(k)+'</button></td>'+
+      '<td class="bytes">'+number(r.b)+'<div class="bar"><i class="'+family+'" style="width:'+100*r.b/longest+'%"></i></div></td>'+
+      '<td>'+number(100*r.b/n,2)+'%</td><td class="rate">'+number(r.s,2)+'</td>'+
+      '<td class="speed"><div class="track" role="img" aria-label="'+track+'" title="'+detail+'">'+r.series.map(v=>'<i style="left:'+100*v/maximum+'%"></i>').join("")+'<b class="'+family+'" style="left:'+100*r.s/maximum+'%"></b></div></td>'+
+      '<td>'+(win?'<span class="star">'+say("최소","Smallest")+'</span>':above?say("통과","Yes"):say("미달","No"))+'</td></tr>';
+  }).join("");
+  const bestLabel=say("크기가 같으면 측정 속도가 높은 방법을 먼저 표시합니다.","Ties on size favor the faster measurement.");
+  put("introBar",say("막대는 선택 범위에서 가장 큰 압축 파일을 기준으로 합니다. 점은 회차별 속도이고 세로선은 자료별 복원 시간 중앙값을 합산한 속도입니다. ","Bars scale to the largest archive here. Each dot is one round. The tick uses total input divided by the sum of per-case median seconds. ")+bestLabel);
+  const same=settings.view==="same",direct=settings.view==="direct";
+  let note;
+  if(settings.mode==="files"){
+    note=say("ACA는 최대 4개 작업자와 512 MiB 메모리 목표로 복원합니다. ","ACA extracts with up to four workers and a 512 MiB target. ");
+    if(!same)note+=direct?say("단일 스트림은 한 프로세스 안에서 읽기, 복원, SHA-256 계산, 폴더 생성과 쓰기까지 측정합니다. ","Direct stream timings cover reading, decoding, SHA-256, directory creation and writing in one process. "):say("TAR 방식은 작은 파일에서 프로세스 시작 비용의 영향이 큽니다. ","Process startup is significant for small TAR cases. ");
+  }else{
+    note=say("메모리 복원은 데이터를 미리 읽고 한 작업자로 복원과 SHA-256 검사를 합니다. 파일 쓰기는 제외합니다. ","One worker decodes preloaded data and checks SHA-256 in memory. File writes are excluded. ");
+    if(!same&&!direct)note+=say("TAR 방식은 패딩을 포함한 TAR 전체를 풉니다. ","The TAR controls expand all TAR headers and padding. ");
+  }
+  put("notes",note+say("속도는 원본 파일 크기로 계산했습니다. 측정 뒤 파일별 크기와 해시를 다시 확인했습니다.","Rates use original file bytes. Sizes and hashes were checked again after timing."));
+  const key=settings.active, ref=settings.against;
+  put("detailTitle",method(key)+" · "+say("자료별 차이","Individual cases"));
+  put("detailNote",say("비교 대상보다 크기가 작거나 속도가 빠르면 녹색으로 표시합니다.","Green indicates a smaller size or higher speed than the selected reference."));
+  const used=Array(9).fill(0);
+  el("casebody").innerHTML=selected.map(c=>{
+    const a=measure(c,key),b=measure(c,ref);
+    const counts=db[settings.suite].profiles[c][same?"aca22":key];
+    if(counts)counts.forEach((v,i)=>used[i]+=v);
+    return '<tr><td><button type="button" data-case="'+c+'" '+(c===group?"disabled":"")+'>'+label(c)+'</button></td>'+
+      '<td>'+number(a.b)+'</td><td>'+change(a.b,b.b,true)+'</td><td>'+number(a.s,2)+'</td><td>'+change(a.s,b.s,false)+'</td>'+
+      '<td>'+(counts?(counts[5]+counts[6]+counts[7])+" / "+counts[8]:"—")+'</td></tr>';
+  }).join("");
+  const s=measure(group,key),t=measure(group,ref);
+  const groupStats=say("지형 등 2차원 값","Surfaces")+" "+used[5]+" · "+say("정렬 사전","Sorted alphabets")+" "+(used[6]+used[7])+" · "+say("16비트 사전","16-bit units")+" "+(used[0]+used[1])+" · UTF-8 "+(used[2]+used[3])+" · "+say("구문","Phrases")+" "+used[4]+" · "+say("전체 묶음","All groups")+" "+used[8];
+  put("usage",used[8]?groupStats:key.startsWith("raw")?say("단일 스트림은 자료별 파일 한 개를 직접 압축합니다.","Direct streams compress one file each."):say("TAR 방식은 자료별 TAR 하나를 압축합니다.","Each TAR archive contains one complete case."));
+  const comparison=method(key)+" / "+method(ref);
+  el("summary").innerHTML=comparison+" &nbsp; · &nbsp; "+say("크기 ","Size ")+change(s.b,t.b,true)+" &nbsp; · &nbsp; "+say("속도 ","Speed ")+change(s.s,t.s,false);
+  el("totals").innerHTML=label(group)+" · "+method(key)+" / "+method(ref)+" &nbsp; "+say("크기 ","Size ")+change(s.b,t.b,true)+" &nbsp; "+say("속도 ","Speed ")+change(s.s,t.s,false);
+}
+function refresh(){labels();render()}
+el("lang").onclick=()=>{settings.ko=!settings.ko;refresh()};
+function view(name){
+  const fromSame=settings.view==="same";
+  settings.view=name;
+  if(name==="same"){
+    settings.active="aca23";settings.against="aca22";
+  }else{
+    if(!methods().includes(settings.active)||fromSame)settings.active="deep23";
+    settings.against=name==="direct"?"raw9e":"xz9e";
+  }
+  refresh();
+}
+el("suite").onchange=e=>{
+  settings.suite=e.target.value;
+  settings.group="all";
+  view(viewKeys().includes(settings.view)?settings.view:"tar");
+};
+el("views").onclick=e=>{
+  const btn=e.target.closest("[data-view]");
+  if(!btn)return;
+  const name=btn.dataset.view;
+  if(name===settings.view)return;
+  view(name);
+  el("views").querySelector('[data-view="'+name+'"]').focus({preventScroll:true});
+};
+for (const id of ["case","sort","against"])el(id).onchange=e=>{settings[id==="case"?"group":id]=e.target.value;render()};
+for (const id of ["files","memory"])el(id).onclick=()=>{settings.mode=id;render()};
+el("floor").oninput=e=>{settings.floor=Math.max(0,Number(e.target.value)||0);render()};
+el("body").onclick=e=>{
+  const btn=e.target.closest("[data-method]");
+  if(!btn)return;
+  settings.active=btn.dataset.method;
+  render();
+  el("body").querySelector('[data-method="'+settings.active+'"]').focus({preventScroll:true});
+};
+el("casebody").onclick=e=>{
+  const btn=e.target.closest("[data-case]");
+  if(!btn)return;
+  settings.group=btn.dataset.case;
+  el("case").value=settings.group;
+  render();
+  el("case").focus();
+};
+refresh();
+</script>
+</body>
+</html>

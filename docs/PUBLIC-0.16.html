@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>ACA 0.16 · SQLite</title>
+<style>
+:root{--ink:#152828;--gray:#526665;--line:#d4dfdc;--green:#007265;--pale:#e1f4ed;--rust:#994113}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:15px/1.55 system-ui,'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{margin:auto;width:min(1112px,94%);padding:18px 0 42px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.58rem,3.4vw,2.32rem);line-height:1.22;letter-spacing:-.04em;margin:19px 0 5px}
+h2{font-size:1.18rem}p{color:var(--gray)}
+nav,.line,.row,.brand,.choices{display:flex;align-items:center;gap:10px}
+nav,.line{justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:20px}
+.brand span{font-size:13px;letter-spacing:.03em}
+small,nav label,footer,.hint{font-size:13px;color:var(--gray)}
+.brand svg{width:28px}
+select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #b8c9c5;background:white;padding:8px 11px;border-radius:8px;max-width:100%;text-align:left}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #257ccc;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.filters{display:grid;grid-template-columns:1.15fr 1.3fr 1fr;gap:15px;margin:21px 0 16px}
+.filters label,.filters>div{display:grid;gap:4px;min-width:0}
+.filters label span,.filters .label{font-weight:600;color:var(--gray);font-size:13px}
+.choices{gap:5px}.choices button{flex:1;text-align:center;height:100%;font-weight:600}
+.hero{border-radius:15px;background:#113732;color:white;display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:23px 26px;gap:22px;margin-bottom:16px}
+.hero p,.hero small{color:#c1dcd5}.hero strong{display:block;font-size:clamp(21px,2.6vw,32px);letter-spacing:-.03em}
+.hero .accent{color:#83edd1}
+.panel,details{border-radius:15px;background:white;padding:21px 24px;border:1px solid var(--line);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(286px,1fr);gap:16px}
+.line{flex-wrap:wrap}
+#limit{width:100%;accent-color:var(--green);cursor:pointer;height:24px;margin:14px 0 0}
+#output{color:var(--green);font-weight:750;font-size:1.1rem}
+#winner{margin:16px 0 10px;padding:16px;border-radius:10px;background:var(--pale);color:var(--green)}
+#winner b,#winner span{display:block}
+#winner b{font-size:1.32rem}
+#reset{margin-top:14px;font-size:13px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:inherit;font-size:13px;fill:var(--gray)}
+svg circle,svg path{vector-effect:non-scaling-stroke}
+#dots{padding-top:6px}
+.dot{display:inline-flex;justify-content:center;align-items:center;font-size:12px;font-weight:700;border-radius:50%;background:#e6eeef;color:#213837;width:23px;height:23px;flex-shrink:0}
+#inspect{font-size:14px;padding-top:4px;min-height:26px;color:var(--green);font-weight:650}
+#rows{display:grid;gap:3px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(144px,.88fr) minmax(110px,1fr) minmax(110px,1fr) 84px;gap:18px;padding:9px 10px;border-bottom:1px solid #e9f0ef}
+.row:last-child{border-bottom:none}
+.row button{padding:0;background:none;border:none;display:flex;align-items:center;font-size:14px;gap:9px;font-weight:680}
+.row:first-child{font-size:13px;font-weight:600;color:var(--gray);align-items:end}
+.row.focus{background:#eef9f5;border-radius:5px}
+.row.focus .dot{background:#00685e;color:white}
+.row.base .dot{background:#ffebd6;color:var(--rust)}
+.value{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.track{background:#edf2f1;border-radius:3px;height:6px;margin-top:5px}
+.track i{display:block;height:100%;background:#5a767c;border-radius:inherit}
+.focus .track i{background:var(--green)}
+.base:not(.focus) .track i{background:#be632b}
+.row>div:last-child{text-align:right}
+.row .admit{color:var(--green);font-weight:650}
+summary{cursor:pointer;font-weight:650}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{padding:7px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+footer p{margin:6px 0}
+@media(max-width:860px){
+.grid{grid-template-columns:1fr}.hero{padding:20px;gap:15px}
+.filters{grid-template-columns:1fr 1fr}.filters>div{grid-row:2;grid-column:1/-1}
+.row{gap:12px;grid-template-columns:1fr 1fr 1fr 58px}
+}
+@media(max-width:600px){
+body{font-size:14px}main{padding:12px 0 22px}.brand{font-size:18px}.brand span{font-size:11px}
+.panel,details{padding:15px 12px}.hero{grid-template-columns:1fr 1fr;padding:16px 14px}
+.hero>div:first-child{grid-column:1/-1}.hero small{font-size:12px}
+.filters{gap:8px;grid-template-columns:1fr}
+.filters>div{grid-row:3}.filters select{width:100%}
+.row{font-size:13px;padding:9px 3px;gap:7px;grid-template-columns:1fr 1fr 52px}
+.row:first-child>span:first-child{display:none}
+.row button{grid-column:1/-1}.row:first-child{font-size:11px}
+.value{font-size:13px}.value small{font-size:11px}
+}
+@media print{body{background:white}main{width:100%}.hero{color:var(--ink);background:var(--pale)}.hero .accent,.hero small,.hero p{color:var(--green)}.panel,details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<nav>
+<div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#007265"/><path d="m6 21 8-14h3l7 14h-4l-4.5-9-5 9z" fill="white"/><path d="m15.5 17 2 4h-4z" fill="#9af6d7"/></svg>ACA <span>0.16 / SQLite</span></div>
+<select id="lang" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option></select>
+</nav>
+<h1 data-t="title"></h1><p id="context"></p>
+<section class="filters">
+<label><span data-t="inputs"></span><select id="dataset"></select></label>
+<div><span class="label" data-t="mode"></span><div class="choices"><button id="files" type="button" data-t="files"></button><button id="memory" type="button" data-t="memory"></button></div></div>
+<label><span data-t="reference"></span><select id="base"></select></label>
+</section>
+<section class="hero" aria-live="polite">
+<div><p data-t="selection"></p><strong id="selection" class="accent"></strong><small id="comparison"></small></div>
+<div><p data-t="archive"></p><strong id="size"></strong><small id="compareSize"></small></div>
+<div><p data-t="restore"></p><strong id="rate"></strong><small id="compareRate"></small></div>
+</section>
+<div class="grid">
+<section class="panel">
+<h2 data-t="trade"></h2><p class="hint" data-t="direction"></p>
+<svg id="dots" role="img" aria-labelledby="alttext"></svg>
+<div id="inspect"></div>
+</section>
+<section class="panel">
+<div class="line"><h2><label for="limit" data-t="cap"></label></h2><output for="limit" id="output"></output></div>
+<input id="limit" type="range" step="1"><div class="line hint"><span id="low"></span><span id="high"></span></div>
+<div id="winner" aria-live="polite"></div><p class="hint" id="margin"></p>
+<button type="button" id="reset" data-t="reset"></button>
+</section>
+</div>
+<section class="panel">
+<div class="line"><h2 data-t="compare"></h2><p class="hint" data-t="click"></p></div>
+<div id="rows"></div>
+</section>
+<details><summary data-t="detail"></summary><div class="scroll"><table id="rounds"></table></div><p class="hint" data-t="roundNote"></p></details>
+<footer><p id="note"></p><p data-t="hardware"></p><p data-t="scope"></p></footer>
+</main>
+<script>
+"use strict";
+const report={"files":{"all":{"aca15":{"raw":100802560,"size":12012301,"speed":517.3484662156378,"seconds":0.1858183000003919,"rounds":[0.16175219998694956,0.18135710002388805,0.1889280999894254,0.19032560000778176,0.18164659998728894,0.18737039997358806,0.18559300000197254,0.1836427999951411,0.18857579998439178]},"aca16":{"raw":100802560,"size":11162170,"speed":547.1738668525644,"seconds":0.17568969997228123,"rounds":[0.14890549998381175,0.17012039996916428,0.18134149996330962,0.172429500031285,0.1801215999876149,0.17653519997838885,0.1731170000275597,0.1840879999799654,0.1782355000032112]},"legacy16":{"raw":100802560,"size":11822496,"speed":474.82115080783177,"seconds":0.20246110000880435,"rounds":[0.17537160002393648,0.20442930000717752,0.20477879996178672,0.20089340000413358,0.19977940001990646,0.20512669999152422,0.220293499995023,0.19862989999819547,0.20635279998532496]},"fast16":{"raw":100802560,"size":12422916,"speed":841.489132836426,"seconds":0.11424130003433675,"rounds":[0.096883499994874,0.10895610001171008,0.12280519999330863,0.12610480000148527,0.1191891000198666,0.11900919998879544,0.11091059999307618,0.11789409999619238,0.11585810000542551]},"deep16":{"raw":100802560,"size":10649289,"speed":395.97965536011316,"seconds":0.2427721000276506,"rounds":[0.2024591000226792,0.27722630006610416,0.25194980000378564,0.2521304000110831,0.24002060003113002,0.2505857999785803,0.24323299995739944,0.24345959999482147,0.24170130002312362]},"zstd6":{"raw":100802560,"size":30825710,"speed":587.5467478572463,"seconds":0.16361729998607188,"rounds":[0.1639310000173282,0.17453479999676347,0.16055439997580834,0.16637020002235658,0.1614467000181321,0.16061499997158535,0.1666358999791555,0.16390900002443232,0.16292609999072738]},"zstd22":{"raw":100802560,"size":25426682,"speed":505.3445867864972,"seconds":0.19023219999508,"rounds":[0.18511090002721176,0.19596279997495003,0.18659259998821653,0.1880896000075154,0.19133679996593855,0.1902463999867905,0.18985450000036508,0.1958505999937188,0.19092980001005344]},"xz9e":{"raw":100802560,"size":19556424,"speed":115.30675821945869,"seconds":0.8337136000045575,"rounds":[0.8272428999771364,0.8570872000127565,0.8225109000049997,0.8323024999699555,0.8497219000128098,0.834637499996461,0.8231173999956809,0.862232400017092,0.8423948000126984]}},"holdout":{"aca15":{"raw":75091968,"size":9095582,"speed":498.2088070915235,"seconds":0.14374150001094677,"rounds":[0.12273609999101609,0.1383063000102993,0.1469189999916125,0.14484779999474995,0.14117739998619072,0.1460046999854967,0.1422049000102561,0.14156600000569597,0.14546099997824058]},"aca16":{"raw":75091968,"size":9091111,"speed":484.69586746333914,"seconds":0.14774889999534935,"rounds":[0.12593379997997545,0.14435959997354075,0.15091269998811185,0.14390960001037456,0.1515746999939438,0.15004039998166263,0.1475802000204567,0.1561472000030335,0.1499212000053376]},"legacy16":{"raw":75091968,"size":8905777,"speed":443.6522488865962,"seconds":0.16141760000027716,"rounds":[0.13724230002844706,0.16338579999865033,0.1651574999850709,0.1610283000045456,0.16114320000633597,0.16244519999600016,0.17860990000190213,0.15587170000071637,0.16426879999926314]},"fast16":{"raw":75091968,"size":10351857,"speed":826.1971433530493,"seconds":0.08667820002301596,"rounds":[0.07445379998534918,0.07539100002031773,0.09201940000639297,0.09854169999016449,0.09409370002686046,0.09186069999122992,0.0852082000055816,0.08771880000131205,0.08826900002895854]},"deep16":{"raw":75091968,"size":8651465,"speed":378.05392836453916,"seconds":0.18942610002704896,"rounds":[0.15639610000653192,0.21969920003903098,0.1959713000105694,0.20023230000515468,0.18723660003161058,0.19570199996815063,0.18458339996868744,0.19011359999421984,0.18906450000940822]},"zstd6":{"raw":75091968,"size":21173018,"speed":623.2732073116124,"seconds":0.11489869997603819,"rounds":[0.11479220000910573,0.12468179999268614,0.11343549998127855,0.11690270001417957,0.11272810000809841,0.11191279997001402,0.11599319998640567,0.11725370000931434,0.11489869997603819]},"zstd22":{"raw":75091968,"size":17358486,"speed":543.1906780322129,"seconds":0.13183820000267588,"rounds":[0.12735150000662543,0.135883399983868,0.12991359998704866,0.12719400000059977,0.13410289998864755,0.12833820001105778,0.13146050000796095,0.13299509999342263,0.13348330001463182]},"xz9e":{"raw":75091968,"size":13798140,"speed":122.42848493648319,"seconds":0.5849396999983583,"rounds":[0.5799603999766987,0.5861581000208389,0.5765510000055656,0.5829391999868676,0.5981917000026442,0.5858635999902617,0.5766011999803595,0.6137174000032246,0.5934626999951433]}},"sqlite":{"aca15":{"raw":25710592,"size":2916719,"speed":582.7327947027974,"seconds":0.042076799989445135,"rounds":[0.03901609999593347,0.04305080001358874,0.04200909999781288,0.04547780001303181,0.040469200001098216,0.041365699988091365,0.043388099991716444,0.042076799989445135,0.0431148000061512]},"aca16":{"raw":25710592,"size":2071059,"speed":877.5529430167888,"seconds":0.027940799976931885,"rounds":[0.022971700003836304,0.02576079999562353,0.030428799975197762,0.028519900020910427,0.028546899993671104,0.026494799996726215,0.02553680000710301,0.027940799976931885,0.028314299997873604]},"legacy16":{"raw":25710592,"size":2916719,"speed":597.4035168761394,"seconds":0.04104350000852719,"rounds":[0.03812929999548942,0.04104350000852719,0.03962129997671582,0.03986509999958798,0.03863620001357049,0.042681499995524064,0.04168359999312088,0.042758199997479096,0.042083999986061826]},"fast16":{"raw":25710592,"size":2071059,"speed":889.5781403372363,"seconds":0.027563100011320785,"rounds":[0.022429700009524822,0.033565099991392344,0.030785799986915663,0.027563100011320785,0.02509539999300614,0.027148499997565523,0.025702399987494573,0.030175299994880334,0.02758909997646697]},"deep16":{"raw":25710592,"size":1997824,"speed":459.63204832083886,"seconds":0.053346000000601634,"rounds":[0.04606300001614727,0.057527100027073175,0.055978499993216246,0.05189810000592843,0.05278399999951944,0.054883800010429695,0.058649599988712,0.053346000000601634,0.0526368000137154]},"zstd6":{"raw":25710592,"size":9652692,"speed":503.2889131656113,"seconds":0.0487186000100337,"rounds":[0.04913880000822246,0.04985300000407733,0.047118899994529784,0.04946750000817701,0.0487186000100337,0.04870220000157133,0.05064269999274984,0.04665530001511797,0.04802740001468919]},"zstd22":{"raw":25710592,"size":8068196,"speed":419.8981274307205,"seconds":0.05839399999240413,"rounds":[0.05775940002058633,0.06007939999108203,0.05667900000116788,0.06089560000691563,0.057233899977291,0.061908199975732714,0.05839399999240413,0.06285550000029616,0.05744649999542162]},"xz9e":{"raw":25710592,"size":5758284,"speed":98.56151006753117,"seconds":0.24877390000619926,"rounds":[0.24728250000043772,0.2709290999919176,0.24595989999943413,0.24936329998308793,0.25153020001016557,0.24877390000619926,0.24651620001532137,0.2485150000138674,0.24893210001755506]}},"sakila":{"aca15":{"raw":5791744,"size":591096,"speed":159.22000481996065,"seconds":0.03469060000497848,"rounds":[0.032872899988433346,0.035402200010139495,0.03786809998564422,0.035179800004698336,0.03320109998458065,0.03374819998862222,0.032864400011021644,0.03469060000497848,0.03503259998979047]},"aca16":{"raw":5791744,"size":586625,"speed":159.89987875879626,"seconds":0.03454309998778626,"rounds":[0.03410339998663403,0.03454309998778626,0.03427709999959916,0.035914799984311685,0.035073100007139146,0.03419489998486824,0.0343744000128936,0.03720019999309443,0.03672260002349503]},"legacy16":{"raw":5791744,"size":591096,"speed":163.75153421460988,"seconds":0.03373060000012629,"rounds":[0.0336144000175409,0.03370830000494607,0.037470499984920025,0.03373060000012629,0.0342473000055179,0.032912900001974776,0.03323729999829084,0.034154699998907745,0.035568899998907]},"fast16":{"raw":5791744,"size":659450,"speed":341.9513455565301,"seconds":0.01615270000183955,"rounds":[0.015754299995023757,0.01574500001152046,0.01643390001845546,0.021237699984339997,0.016142900014529005,0.01615270000183955,0.016053600003942847,0.018074899999191985,0.01774350000778213]},"deep16":{"raw":5791744,"size":586625,"speed":160.35620749655874,"seconds":0.03444480002508499,"rounds":[0.03276390000246465,0.041801300016231835,0.037164000008488074,0.03857319999951869,0.03444480002508499,0.03430669999215752,0.033525099977850914,0.036351699993247166,0.03408320000744425]},"zstd6":{"raw":5791744,"size":1534226,"speed":312.3550887072103,"seconds":0.017683199985185638,"rounds":[0.017217400018125772,0.017803399998228997,0.01763399998890236,0.01828469999600202,0.01824880001368001,0.017388499982189387,0.018810999987181276,0.01663420000113547,0.017683199985185638]},"zstd22":{"raw":5791744,"size":1269224,"speed":308.5409010736322,"seconds":0.017901799990795553,"rounds":[0.017166600009659305,0.018141599983209744,0.018025600002147257,0.017507199983811006,0.01886680000461638,0.01775279999128543,0.017524099996080622,0.01843430000008084,0.017901799990795553]},"xz9e":{"raw":5791744,"size":985520,"speed":108.91282146527584,"seconds":0.05071429998497479,"rounds":[0.04981599998427555,0.051932700007455423,0.049070000008214265,0.049763499991968274,0.05193950000102632,0.0494157999928575,0.05071429998497479,0.0527421000006143,0.051052399998297915]}},"lahman":{"aca15":{"raw":69300224,"size":8504486,"speed":606.0458349851577,"seconds":0.10905090000596829,"rounds":[0.08986320000258274,0.10290410000015981,0.10905090000596829,0.10966799999005161,0.10797630000161007,0.11225649999687448,0.10934049999923445,0.10687540000071749,0.11042839998845011]},"aca16":{"raw":69300224,"size":8504486,"speed":583.8026297732506,"seconds":0.11320580000756308,"rounds":[0.09183039999334142,0.10981649998575449,0.1166355999885127,0.10799480002606288,0.11650159998680465,0.11584549999679439,0.11320580000756308,0.11894700000993907,0.11319859998184256]},"legacy16":{"raw":69300224,"size":8314681,"speed":517.5925799018061,"seconds":0.12768700000015087,"rounds":[0.10362790001090616,0.12967749999370426,0.12768700000015087,0.1272977000044193,0.12689590000081807,0.12953229999402538,0.1453726000036113,0.12171700000180863,0.12869990000035614]},"fast16":{"raw":69300224,"size":9692407,"speed":937.1056388136981,"seconds":0.07052550002117641,"rounds":[0.05869949999032542,0.05964600000879727,0.07558549998793751,0.07730400000582449,0.07795080001233146,0.07570799998939037,0.06915460000163876,0.06964390000212006,0.07052550002117641]},"deep16":{"raw":69300224,"size":8064840,"speed":426.43753632962483,"seconds":0.15498130000196397,"rounds":[0.12363220000406727,0.17789790002279915,0.15880730000208132,0.161659100005636,0.1527918000065256,0.1613952999759931,0.15105829999083653,0.15376190000097267,0.15498130000196397]},"zstd6":{"raw":69300224,"size":19638792,"speed":679.8282553319038,"seconds":0.09721549999085255,"rounds":[0.09757479999097995,0.10687839999445714,0.0958014999923762,0.09861800001817755,0.0944792999944184,0.09452429998782463,0.0971821999992244,0.10061950000817887,0.09721549999085255]},"zstd22":{"raw":69300224,"size":16089262,"speed":580.0590833404312,"seconds":0.11393640001188032,"rounds":[0.11018489999696612,0.11774180000065826,0.1118879999849014,0.10968680001678877,0.11523609998403117,0.11058540001977235,0.11393640001188032,0.11456079999334179,0.11558150002383627]},"xz9e":{"raw":69300224,"size":12812620,"speed":123.71153402354945,"seconds":0.5342254000133835,"rounds":[0.5301443999924231,0.5342254000133835,0.5274809999973513,0.5331756999948993,0.5462522000016179,0.5364477999974042,0.5258868999953847,0.5609753000026103,0.5424102999968454]}}},"memory":{"all":{"aca15":{"raw":100802560,"size":12012301,"speed":255.1039532161643,"seconds":0.37683779999497347,"rounds":[0.38526679994538426,0.39782320003723726,0.37396739999530837,0.3750914000265766,0.3761667000071611,0.39695889997528866,0.37473430001409724,0.374222499987809,0.40118730001267977]},"aca16":{"raw":100802560,"size":11162170,"speed":256.58166907977085,"seconds":0.3746675000002142,"rounds":[0.3686700999678578,0.37768269996740855,0.3741300000110641,0.3563138000026811,0.36859770002774894,0.38742690000799485,0.4047190999845043,0.37721350000356324,0.3813662999891676]},"legacy16":{"raw":100802560,"size":11822496,"speed":212.1399568786622,"seconds":0.45315749995643273,"rounds":[0.4608367000182625,0.4723235999699682,0.4497947000199929,0.44430229999125004,0.4558754999889061,0.4663991999696009,0.4384120999893639,0.44897459997446276,0.46554570001899265]},"fast16":{"raw":100802560,"size":12422916,"speed":400.80990377971244,"seconds":0.2398463999852538,"rounds":[0.23967000003904104,0.2374507999920752,0.23479199997382239,0.2329063999641221,0.25775839999550954,0.2431648000201676,0.24761850002687424,0.24618320001172833,0.24507139998604544]},"deep16":{"raw":100802560,"size":10649289,"speed":163.4716056182927,"seconds":0.5880703999719117,"rounds":[0.6373197000066284,0.6294654999801423,0.6022781000065152,0.5679999999993015,0.581700999988243,0.5988931000174489,0.587902999977814,0.5723686999990605,0.656360799970571]},"zstd6":{"raw":100802560,"size":30825710,"speed":618.3419074542584,"seconds":0.15546869998797774,"rounds":[0.15745550001156516,0.1569255999638699,0.16657770000165328,0.15647079999325797,0.1553012999938801,0.15827169999829493,0.15672599998652004,0.15358910002396442,0.15832689995295368]},"zstd22":{"raw":100802560,"size":25426682,"speed":547.2807127748732,"seconds":0.17565539997303858,"rounds":[0.1843597000115551,0.20271050001611002,0.1753127999836579,0.17464229997131042,0.17986890001338907,0.1856526999908965,0.18061949996626936,0.16662340000038967,0.17202800000086427]},"xz9e":{"raw":100802560,"size":19556424,"speed":111.81206132722588,"seconds":0.859771399962483,"rounds":[0.8637059000029694,0.892948399996385,0.8840378999884706,0.8441062000347301,0.8568940000259317,0.8598573000053875,0.8600487999792676,0.8440466999891214,0.9217364999931306]}},"holdout":{"aca15":{"raw":75091968,"size":9095582,"speed":235.86071796174883,"seconds":0.30362530000275,"rounds":[0.31255579995922744,0.32043180003529415,0.3007549000030849,0.3031813000270631,0.3006429999950342,0.3176299999759067,0.30362530000275,0.302145699999528,0.3264404000074137]},"aca16":{"raw":75091968,"size":9091111,"speed":222.7090682348798,"seconds":0.32155530000454746,"rounds":[0.3155883999716025,0.3220493999833707,0.32101780001539737,0.3040490999992471,0.31651590002002195,0.335896300006425,0.3476346999814268,0.32274290002533235,0.32525960000930354]},"legacy16":{"raw":75091968,"size":8905777,"speed":187.5920923519903,"seconds":0.38174999997136183,"rounds":[0.3864307000185363,0.391387699986808,0.37843229999998584,0.37606330000562593,0.3844680000038352,0.39325099997222424,0.3702241999853868,0.38180599999031983,0.38224400000763126]},"fast16":{"raw":75091968,"size":10351857,"speed":384.26708077417044,"seconds":0.18636329998844303,"rounds":[0.18575890001375228,0.18636329998844303,0.1828263999777846,0.1796611999743618,0.20427529999869876,0.1893669000128284,0.1955966000095941,0.1825542000005953,0.1907014999887906]},"deep16":{"raw":75091968,"size":8651465,"speed":153.16845095764157,"seconds":0.4675458999699913,"rounds":[0.516795200004708,0.4896201999799814,0.48756580002373084,0.45098279998637736,0.4633611000026576,0.4668670000100974,0.4675458999699913,0.45116029999917373,0.5358086999913212]},"zstd6":{"raw":75091968,"size":21173018,"speed":647.9104352905075,"seconds":0.11052960000233725,"rounds":[0.11331720001180656,0.11048919998575002,0.11040380000486039,0.11153170000761747,0.10986870000488125,0.11129030000302009,0.11223040000186302,0.1093725000100676,0.11354979997850023]},"zstd22":{"raw":75091968,"size":17358486,"speed":576.5783624472908,"seconds":0.12420389996259473,"rounds":[0.12298460002057254,0.1344708999968134,0.12533609999809414,0.12414889998035505,0.1278939000039827,0.12985890000709333,0.1305162999778986,0.11621710000326857,0.12057649999042042]},"xz9e":{"raw":75091968,"size":13798140,"speed":117.55177392927651,"seconds":0.6092062999668997,"rounds":[0.6199968000000808,0.6424683000077493,0.630205900000874,0.5935411000391468,0.5981271000055131,0.6113713999802712,0.5985562999849208,0.5938932999852113,0.6500281000044197]}},"sqlite":{"aca15":{"raw":25710592,"size":2916719,"speed":334.9090831839431,"seconds":0.07321249999222346,"rounds":[0.07271099998615682,0.07739140000194311,0.07321249999222346,0.07191009999951348,0.07552370001212694,0.07932889999938197,0.07110900001134723,0.07207679998828098,0.07474690000526607]},"aca16":{"raw":25710592,"size":2071059,"speed":461.6553494677395,"seconds":0.05311219999566674,"rounds":[0.05308169999625534,0.055633299984037876,0.05311219999566674,0.05226470000343397,0.052081800007727,0.05153060000156984,0.05708440000307746,0.054470599978230894,0.05610669997986406]},"legacy16":{"raw":25710592,"size":2916719,"speed":343.3747331180377,"seconds":0.0714074999850709,"rounds":[0.07440599999972619,0.0809358999831602,0.07136240002000704,0.0682389999856241,0.0714074999850709,0.07314819999737665,0.06818790000397712,0.06716859998414293,0.08330170001136139]},"fast16":{"raw":25710592,"size":2071059,"speed":458.45381534469976,"seconds":0.05348309999681078,"rounds":[0.05391110002528876,0.05108750000363216,0.05196559999603778,0.053245199989760295,0.05348309999681078,0.053797900007339194,0.05202190001728013,0.06362900001113303,0.054369899997254834]},"deep16":{"raw":25710592,"size":1997824,"speed":203.44022376868867,"seconds":0.12052450000192039,"rounds":[0.12052450000192039,0.13984530000016093,0.11471229998278432,0.11701720001292415,0.11833989998558536,0.1320261000073515,0.12035710000782274,0.12120839999988675,0.12055209997924976]},"zstd6":{"raw":25710592,"size":9652692,"speed":545.6168738990052,"seconds":0.044939099985640496,"rounds":[0.0441382999997586,0.04643639997811988,0.0561738999967929,0.044939099985640496,0.045432599988998845,0.04698139999527484,0.04449559998465702,0.04421660001389682,0.04477709997445345]},"zstd22":{"raw":25710592,"size":8068196,"speed":476.5561984591881,"seconds":0.05145150001044385,"rounds":[0.06137509999098256,0.06823960001929663,0.049976699985563755,0.05049339999095537,0.05197500000940636,0.05579379998380318,0.05010319998837076,0.050406299997121096,0.05145150001044385]},"xz9e":{"raw":25710592,"size":5758284,"speed":97.85692919896748,"seconds":0.2505650999955833,"rounds":[0.2437091000028886,0.25048009998863563,0.25383199998759665,0.2505650999955833,0.2587669000204187,0.24848590002511628,0.26149249999434687,0.25015340000391006,0.2717083999887109]}},"sakila":{"aca15":{"raw":5791744,"size":591096,"speed":189.66611034240228,"seconds":0.029121900006430224,"rounds":[0.029023699986282736,0.02931510002235882,0.029044700000667945,0.028970400016987696,0.030703700002050027,0.028635499998927116,0.029121900006430224,0.029728900000918657,0.03803739999420941]},"aca16":{"raw":5791744,"size":586625,"speed":180.34065453229766,"seconds":0.03062780000618659,"rounds":[0.029515399975934997,0.036572699988028035,0.030090300017036498,0.02946039999369532,0.031502700003329664,0.030908200016710907,0.0299312999995891,0.031394400022691116,0.03062780000618659]},"legacy16":{"raw":5791744,"size":591096,"speed":184.95427586675368,"seconds":0.029863799980375916,"rounds":[0.028297600016230717,0.033148599992273375,0.029774599999655038,0.030249100003857166,0.029863799980375916,0.029589799989480525,0.028917399991769344,0.031944199989084154,0.030357800016645342]},"fast16":{"raw":5791744,"size":659450,"speed":456.3843725815118,"seconds":0.012102599983336404,"rounds":[0.016131100011989474,0.012102599983336404,0.012667999981204048,0.011718199995812029,0.011453999992227182,0.01302480002050288,0.01175210002111271,0.011948900006245822,0.014028899982804433]},"deep16":{"raw":5791744,"size":586625,"speed":186.0676737594716,"seconds":0.029685099987545982,"rounds":[0.029808000021148473,0.02953879997949116,0.02982029999839142,0.02953890000935644,0.029678999999305233,0.030431699997279793,0.029685099987545982,0.029327800002647564,0.0300336999935098]},"zstd6":{"raw":5791744,"size":1534226,"speed":657.0983720375073,"seconds":0.008405800006585196,"rounds":[0.008405800006585196,0.008441399986622855,0.008115500007988885,0.009437500004423782,0.008253699983470142,0.009166500007268041,0.008940300001995638,0.007835900003556162,0.00813989999005571]},"zstd22":{"raw":5791744,"size":1269224,"speed":632.3629603859567,"seconds":0.008734599978197366,"rounds":[0.009583600010955706,0.008471500012092292,0.010398899990832433,0.008679599995957687,0.008402700012084097,0.008758899988606572,0.008734599978197366,0.008512900007190183,0.008754299982683733]},"xz9e":{"raw":5791744,"size":985520,"speed":128.64290509948157,"seconds":0.042936199984978884,"rounds":[0.04633529999409802,0.043960100010735914,0.04193549999035895,0.04178230001707561,0.04116180000710301,0.04510129999835044,0.042936199984978884,0.04170139998313971,0.0431203999905847]}},"lahman":{"aca15":{"raw":69300224,"size":8504486,"speed":240.76147599951787,"seconds":0.2745033999963198,"rounds":[0.2835320999729447,0.2911167000129353,0.27171020000241697,0.2742109000100754,0.26993929999298416,0.28899449997697957,0.2745033999963198,0.27241679999860935,0.2884030000132043]},"aca16":{"raw":69300224,"size":8504486,"speed":227.16946232436726,"seconds":0.2909274999983609,"rounds":[0.2860729999956675,0.28547669999534264,0.2909274999983609,0.2745887000055518,0.2850132000166923,0.3049880999897141,0.3177033999818377,0.29134850000264123,0.29463180000311695]},"legacy16":{"raw":69300224,"size":8314681,"speed":187.81595797645087,"seconds":0.3518861999909859,"rounds":[0.3581331000023056,0.3582390999945346,0.3486577000003308,0.34581420000176877,0.35460420002345927,0.3636611999827437,0.34130679999361746,0.3498618000012357,0.3518861999909859]},"fast16":{"raw":69300224,"size":9692407,"speed":379.2584544195178,"seconds":0.17426070000510663,"rounds":[0.1696278000017628,0.17426070000510663,0.17015839999658056,0.16794299997854978,0.19282130000647157,0.17634209999232553,0.1838444999884814,0.17060529999434948,0.17667260000598617]},"deep16":{"raw":69300224,"size":8064840,"speed":150.93802357427217,"seconds":0.4378607999824453,"rounds":[0.48698719998355955,0.46008140000049025,0.4577455000253394,0.4214438999770209,0.4336821000033524,0.4364353000128176,0.4378607999824453,0.42183249999652617,0.5057749999978114]},"zstd6":{"raw":69300224,"size":19638792,"speed":647.1541771139448,"seconds":0.10212379999575205,"rounds":[0.10491140000522137,0.10204779999912716,0.1022882999968715,0.10209420000319369,0.1016150000214111,0.10212379999575205,0.10329009999986738,0.10153660000651143,0.10540989998844452]},"zstd22":{"raw":69300224,"size":16089262,"speed":572.3585728754769,"seconds":0.11546929998439737,"rounds":[0.11340100000961684,0.1259993999847211,0.11493720000726171,0.11546929998439737,0.11949119999189861,0.12110000001848675,0.12178169999970123,0.10770419999607839,0.11182220000773668]},"xz9e":{"raw":69300224,"size":12812620,"speed":116.71081300621388,"seconds":0.5662700999819208,"rounds":[0.5736615000059828,0.5985081999970134,0.588270400010515,0.5517588000220712,0.55696529999841,0.5662700999819208,0.5556200999999419,0.5521919000020716,0.606907700013835]}}}};
+const $=id=>document.getElementById(id);
+const names={aca15:"ACA 0.15",aca16:"ACA 0.16",legacy16:"0.16 · AC12",fast16:"0.16 · Fast",deep16:"0.16 · Deep",zstd6:"TAR + Zstd 6",zstd22:"TAR + Zstd 22",xz9e:"TAR + XZ 9e"};
+const methods=Object.keys(names);
+const labels={
+ko:{
+title:"압축 크기와 복원 속도",selection:"선택한 압축 방식",inputs:"공개 데이터",mode:"측정 범위",reference:"비교 기준",files:"파일 복원",memory:"메모리 복원",archive:"압축 크기",restore:"복원 속도",
+sets:{all:"전체 4개 데이터베이스",holdout:"추가 검증 2종",sqlite:"Chinook + Northwind",sakila:"Sakila",lahman:"Lahman 2022"},
+context:"원본",times:"방식별 9회 측정",ref:"대비",trade:"방식별 측정값",direction:"왼쪽일수록 작고 위쪽일수록 빠릅니다. 옅은 초록 영역은 용량 한도 안입니다.",
+cap:"압축 파일 용량 한도",reset:"선택한 방식의 크기로 맞추기",fits:"한도 안에서 가장 빠른 방식",space:"남는 용량",count:"가지 방식이 한도에 들어옵니다.",best:"한도 안에서 복원 속도가 같은 경우 더 작은 파일을 고릅니다.",
+compare:"전체 비교",click:"방식 이름을 누르면 상단에서 변화를 볼 수 있습니다.",method:"방식",fitsHead:"한도",yes:"가능",no:"초과",detail:"9회 복원 시간 자세히 보기 (ms)",roundNote:"여러 입력을 선택하면 회차별 시간을 합산합니다. 상단 속도는 입력별 중앙값의 합으로 계산합니다.",
+noteFiles:"파일 복원은 ACA의 검증과 파일 쓰기, 또는 외부 TAR 명령 실행을 포함합니다. 매회 원본 파일과 이름·길이·SHA-256이 일치했습니다.",
+noteMemory:"메모리 복원은 미리 읽어 둔 압축 데이터의 단일 스레드 해제와 SHA-256 계산을 잽니다. 외부 형식은 TAR 전체를 복원합니다.",
+hardware:"Windows 11 · Ryzen 7 7800X3D · Python 3.15 · Zstd 1.5.7 · 1 MB = 1,000,000 B · 1 MiB = 1,048,576 B",
+scope:"AC12는 새 인덱스 기능을 끈 0.16입니다. ‘추가 검증’은 인덱스 모델을 고정한 뒤 확보한 Sakila와 Lahman입니다. 용량 한도는 실측한 파일에만 적용됩니다.",
+sizeAxis:"압축 크기 (MB)",speedAxis:"복원 속도 (MiB/s)",same:"동일"
+},
+en:{
+title:"Archive size and restore speed",selection:"Selected method",inputs:"Public inputs",mode:"Measurement",reference:"Compare against",files:"Files",memory:"Memory",archive:"Archive size",restore:"Restore speed",
+sets:{all:"All four databases",holdout:"Two holdout cases",sqlite:"Chinook + Northwind",sakila:"Sakila",lahman:"Lahman 2022"},
+context:"Original",times:"9 trials per method",ref:"vs",trade:"Measured results",direction:"Smaller archives are on the left. Faster restores are higher. Shading shows what fits.",
+cap:"Archive size limit",reset:"Match the selected archive size",fits:"Fastest within the limit",space:"Space left",count:"methods fit.",best:"For equal speeds, the smaller archive wins.",
+compare:"Compare methods",click:"Choose a name to update the comparison above.",method:"Method",fitsHead:"Fits",yes:"Yes",no:"No",detail:"Restore times for all 9 rounds (ms)",roundNote:"Round totals sum the selected cases. Throughput above uses the sum of individual case medians.",
+noteFiles:"File timings include ACA verification and file creation or an external TAR command. Names, lengths and SHA-256 matched the original files after each run.",
+noteMemory:"Preloaded, single-thread decoding includes SHA-256. External codecs decode the complete TAR.",
+hardware:"Windows 11 · Ryzen 7 7800X3D · Python 3.15 · Zstd 1.5.7 · 1 MB = 1,000,000 B · 1 MiB = 1,048,576 B",
+scope:"AC12 uses 0.16 with the new index model disabled. Sakila and Lahman were acquired after freezing the model. The size limit applies to these measured archives only.",
+sizeAxis:"Archive size (MB)",speedAxis:"Restore speed (MiB/s)",same:"Equal"
+}};
+let lang="ko",mode="files",dataset="all",base="xz9e",chosen="aca16";
+const fmt=(n,d=1)=>n.toLocaleString(lang==="ko"?"ko-KR":"en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const size=n=>fmt(n/1e6,n<1e6?3:2)+" MB";
+const exact=n=>fmt(n,0)+" B";
+const speed=n=>fmt(n,1)+" MiB/s";
+const current=()=>report[mode][dataset];
+function difference(a,b){
+ const delta=100*(a/b-1);
+ if(!delta)return labels[lang].same;
+ return (delta>0?"+":"−")+fmt(Math.abs(delta),Math.abs(delta)<.1?3:2)+"%";
+}
+function options(id,labels,value){
+ const el=$(id);
+ el.replaceChildren(...Object.entries(labels).map(([key,txt])=>new Option(txt,key,false,key===value)));
+}
+function badge(i){return '<span class="dot">'+(i+1)+'</span>';}
+function chart(){
+ const r=current(),t=labels[lang],list=Object.values(r);
+ const max=Math.max(...list.map(a=>a.size)),min=Math.min(...list.map(a=>a.size));
+ const w=Math.max(240,Math.round($("dots").getBoundingClientRect().width)),h=w>440?254:241,L=45,R=w-15,T=42,B=h-53;
+ const spread=Math.max(max-min,1),yTop=Math.max(...list.map(a=>a.speed))*1.10;
+ const x=v=>L+(R-L)*(.05+.9*(v-min)/spread),y=v=>B-(B-T)*v/yTop;
+ const cap=x(+$("limit").value);
+ const txt=(a,b,s,anchor="middle")=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+s+'</text>';
+ let content='<title id="alttext">'+t.trade+' · '+t.direction+'</title><rect fill="#e8f7ef" x="'+L+'" y="'+(T-7)+'" width="'+(cap-L)+'" height="'+(B-T+7)+'"/>';
+ content+=txt(L,T-18,t.speedAxis,"start")+txt((L+R)/2,h-4,t.sizeAxis);
+ for(let i=0;i<=4;i++){
+   const v=i*yTop/4;
+   content+='<path d="M'+L+' '+y(v)+' H'+R+'" stroke="#d7e4df"/>'+txt(L-6,y(v)+4,fmt(v,0),"end");
+ }
+ const stops=w<420?2:4;
+ for(let i=0;i<=stops;i++){
+   const v=min+spread*i/stops;
+   content+=txt(x(v),B+22,fmt(v/1e6,max<1e6?2:1));
+ }
+ content+='<path d="M'+cap+' '+(T-8)+' V'+B+'" stroke="#007265" stroke-dasharray="3 3"/>';
+ const placed=[],points=[];
+ methods.forEach((k,i)=>{
+   const a=r[k],cx=x(a.size),cy=y(a.speed),color=k===chosen?"#00685e":k===base?"#a84b1d":"#425969";
+   let px=cx,py=cy;
+   for(let trial=0;trial<600;trial++){
+     if(px>=L+2&&px<=R+1&&py>=T-3&&py<=B+2&&placed.every(([u,v])=>Math.hypot(u-px,v-py)>22))break;
+     const radius=23*(1+Math.floor(trial/36)),angle=trial*Math.PI/18;
+     px=cx+radius*Math.cos(angle);py=cy+radius*Math.sin(angle);
+   }
+   placed.push([px,py]);
+   content+='<circle cx="'+cx+'" cy="'+cy+'" fill="'+color+'" r="2.4"/><path d="M'+cx+' '+cy+' L'+px+' '+py+'" stroke="'+color+'"/>';
+   points.push('<g data-k="'+k+'" style="cursor:pointer"><title>'+names[k]+' · '+exact(a.size)+' · '+speed(a.speed)+'</title><circle cx="'+px+'" cy="'+py+'" fill="'+color+'" r="10"/><text x="'+px+'" y="'+(py+4)+'" text-anchor="middle" style="fill:white;font-size:11px;font-weight:700">'+(i+1)+'</text></g>');
+ });
+ $("dots").setAttribute("viewBox","0 0 "+w+" "+h);
+ $("dots").innerHTML=content+points.join("");
+ const inspect=k=>$("inspect").textContent=(methods.indexOf(k)+1)+" · "+names[k]+" · "+exact(r[k].size)+" · "+speed(r[k].speed);
+ inspect(chosen);
+ $("dots").querySelectorAll("g").forEach(e=>{
+   e.onpointerenter=()=>inspect(e.dataset.k);
+   e.onpointerleave=()=>inspect(chosen);
+   e.onclick=()=>selectMethod(e.dataset.k);
+ });
+}
+function budget(){
+ const t=labels[lang],r=current(),cap=+$("limit").value;
+ const fits=methods.filter(k=>r[k].size<=cap).sort((a,b)=>r[b].speed-r[a].speed||r[a].size-r[b].size);
+ const winner=fits[0],a=r[winner];
+ $("output").textContent=exact(cap);
+ $("limit").setAttribute("aria-valuetext",exact(cap));
+ $("winner").innerHTML='<span>'+t.fits+'</span><b>'+names[winner]+'</b>'+size(a.size)+' · '+speed(a.speed);
+ $("margin").textContent=t.space+" "+exact(cap-a.size)+" · "+fits.length+(lang==="ko"?"":" ")+t.count+" "+t.best;
+ document.querySelectorAll("[data-admit]").forEach(el=>{
+   const ok=r[el.dataset.admit].size<=cap;
+   el.textContent=ok?t.yes:t.no;el.className=ok?"admit":"hint";
+ });
+ chart();
+}
+function selectMethod(k){chosen=k;render(false);}
+function render(newCap){
+ const t=labels[lang],r=current(),a=r[chosen],b=r[base];
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ $("context").textContent=t.context+" "+exact(a.raw)+" · "+t.times;
+ options("dataset",t.sets,dataset);options("base",names,base);
+ for(const id of ["files","memory"])$(id).setAttribute("aria-pressed",mode===id);
+ $("selection").textContent=names[chosen];$("comparison").textContent=lang==="ko"?names[base]+" "+t.ref:t.ref+" "+names[base];
+ $("size").textContent=size(a.size);$("rate").textContent=speed(a.speed);
+ $("compareSize").textContent=exact(a.size)+" · "+difference(a.size,b.size);
+ $("compareRate").textContent=fmt(a.seconds*1000,2)+" ms · "+difference(a.speed,b.speed);
+ $("note").textContent=mode==="files"?t.noteFiles:t.noteMemory;
+ const list=Object.values(r),max=Math.max(...list.map(x=>x.size)),min=Math.min(...list.map(x=>x.size)),top=Math.max(...list.map(x=>x.speed));
+ if(newCap){
+   $("limit").min=min;$("limit").max=max;$("limit").value=a.size;
+ }
+ $("low").textContent=size(min);$("high").textContent=size(max);
+ const cell=(text,small,bar)=>'<div><div class="value"><span>'+text+'</span><small>'+small+'</small></div><div class="track"><i style="width:'+bar*100+'%"></i></div></div>';
+ let rows='<div class="row"><span>'+t.method+'</span><span>'+t.archive+' · MB</span><span>'+t.restore+' · MiB/s</span><div>'+t.fitsHead+'</div></div>';
+ let times='<thead><tr><th>'+t.method+'</th>'+a.rounds.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join("")+'</tr></thead><tbody>';
+ methods.forEach((k,i)=>{
+   const v=r[k];
+   rows+='<div class="row'+(chosen===k?' focus':base===k?' base':'')+'"><button data-method="'+k+'" type="button" aria-pressed="'+(k===chosen)+'">'+badge(i)+names[k]+'</button>'+cell(fmt(v.size/1e6,3),fmt(v.size/v.raw*100,1)+"%",v.size/max)+cell(fmt(v.speed),fmt(v.seconds*1000,2)+" ms",v.speed/top)+'<div data-admit="'+k+'"></div></div>';
+   times+='<tr><th scope="row">'+names[k]+'</th>'+v.rounds.map(s=>'<td>'+fmt(s*1e3,2)+'</td>').join("")+'</tr>';
+ });
+ $("rounds").innerHTML=times+"</tbody>";
+ $("rows").innerHTML=rows;
+ $("rows").querySelectorAll("button").forEach(e=>e.onclick=()=>{
+   selectMethod(e.dataset.method);
+   $("rows").querySelector('[data-method="'+chosen+'"]').focus({preventScroll:true});
+ });
+ budget();
+}
+$("lang").onchange=e=>{lang=e.target.value;render(false);};
+$("dataset").onchange=e=>{dataset=e.target.value;render(true);};
+$("base").onchange=e=>{base=e.target.value;render(false);};
+for(const id of ["files","memory"])$(id).onclick=()=>{mode=id;render(false);};
+$("limit").oninput=budget;
+$("reset").onclick=()=>{$("limit").value=current()[chosen].size;budget();};
+window.addEventListener("resize",chart);
+render(true);
+</script>
+</body>
+</html>

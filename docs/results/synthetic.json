@@ -1,0 +1,2089 @@
+{
+  "python": "3.15.0",
+  "os": "Windows",
+  "zstd": "1.5.7",
+  "aca": "0.2.0",
+  "native_kernels": true,
+  "repeats": 3,
+  "design_seed": 8119,
+  "evaluation_seed": 2027,
+  "results": [
+    {
+      "case": "arrays",
+      "method": "agent",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "plan_s": 1.9658416000020225,
+          "recipes": {
+            "numeric": "shuffle4"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 2.00346520000312,
+          "archive_bytes": 8390083,
+          "restore_s": 0.0543556000047829
+        },
+        {
+          "plan_s": 1.7513731000071857,
+          "recipes": {
+            "numeric": "shuffle8"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 1.7871291000046767,
+          "archive_bytes": 8390083,
+          "restore_s": 0.05305509999743663
+        },
+        {
+          "plan_s": 1.2217470000032336,
+          "recipes": {
+            "numeric": "shuffle4"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 1.2544380000035744,
+          "archive_bytes": 8390083,
+          "restore_s": 0.04722189999301918
+        }
+      ],
+      "median": {
+        "archive_bytes": 8390083,
+        "pack_s": 1.7871291000046767,
+        "restore_s": 0.05305509999743663
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "control",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "plan_s": 1.857170600007521,
+          "recipes": {
+            "numeric": "shuffle8"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 1.8954589000059059,
+          "archive_bytes": 8390083,
+          "restore_s": 0.05250069999601692
+        },
+        {
+          "plan_s": 1.7121658999967622,
+          "recipes": {
+            "numeric": "shuffle4"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 1.7481416999944486,
+          "archive_bytes": 8390083,
+          "restore_s": 0.05356110000866465
+        },
+        {
+          "plan_s": 1.2406830999971135,
+          "recipes": {
+            "numeric": "shuffle4"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 1.27100259999861,
+          "archive_bytes": 8390083,
+          "restore_s": 0.0430802000046242
+        }
+      ],
+      "median": {
+        "archive_bytes": 8390083,
+        "pack_s": 1.7481416999944486,
+        "restore_s": 0.05250069999601692
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "deflate",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "archive_bytes": 10589653,
+          "pack_s": 0.382,
+          "restore_s": 0.064
+        },
+        {
+          "archive_bytes": 10589653,
+          "pack_s": 0.365,
+          "restore_s": 0.068
+        },
+        {
+          "archive_bytes": 10589653,
+          "pack_s": 0.31,
+          "restore_s": 0.052
+        }
+      ],
+      "median": {
+        "archive_bytes": 10589653,
+        "pack_s": 0.365,
+        "restore_s": 0.064
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "legacy",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "archive_bytes": 8390083,
+          "pack_s": 1.575,
+          "restore_s": 0.085,
+          "plan_s": 1.54,
+          "recipes": {
+            "numeric": "shuffle4"
+          }
+        },
+        {
+          "archive_bytes": 8390083,
+          "pack_s": 1.469,
+          "restore_s": 0.081,
+          "plan_s": 1.43,
+          "recipes": {
+            "numeric": "shuffle8"
+          }
+        },
+        {
+          "archive_bytes": 8390083,
+          "pack_s": 1.28,
+          "restore_s": 0.08,
+          "plan_s": 1.245,
+          "recipes": {
+            "numeric": "shuffle4"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 8390083,
+        "pack_s": 1.469,
+        "restore_s": 0.081
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "long",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 0.32159300000057556,
+          "archive_bytes": 9646477,
+          "restore_s": 0.06203539999842178
+        },
+        {
+          "pack_s": 0.28521650000766385,
+          "archive_bytes": 9646477,
+          "restore_s": 0.052954200000385754
+        },
+        {
+          "pack_s": 0.21431710000615567,
+          "archive_bytes": 9646477,
+          "restore_s": 0.04063099999621045
+        }
+      ],
+      "median": {
+        "archive_bytes": 9646477,
+        "pack_s": 0.28521650000766385,
+        "restore_s": 0.052954200000385754
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "long12",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 1.5335640999983298,
+          "archive_bytes": 9668409,
+          "restore_s": 0.07618709999951534
+        },
+        {
+          "pack_s": 1.2326783000025898,
+          "archive_bytes": 9668409,
+          "restore_s": 0.056362300005275756
+        },
+        {
+          "pack_s": 0.6052494999894407,
+          "archive_bytes": 9668409,
+          "restore_s": 0.04025000000547152
+        }
+      ],
+      "median": {
+        "archive_bytes": 9668409,
+        "pack_s": 1.2326783000025898,
+        "restore_s": 0.056362300005275756
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "long19",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 9.523207899997942,
+          "archive_bytes": 10465946,
+          "restore_s": 0.04379659998812713
+        },
+        {
+          "pack_s": 8.967776499994216,
+          "archive_bytes": 10456208,
+          "restore_s": 0.03782899999350775
+        },
+        {
+          "pack_s": 5.155458499997621,
+          "archive_bytes": 10455901,
+          "restore_s": 0.032731700004660524
+        }
+      ],
+      "median": {
+        "archive_bytes": 10456208,
+        "pack_s": 8.967776499994216,
+        "restore_s": 0.03782899999350775
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "tar",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 0.27245940000284463,
+          "archive_bytes": 9646473,
+          "restore_s": 0.05386559999897145
+        },
+        {
+          "pack_s": 0.2576044000015827,
+          "archive_bytes": 9646473,
+          "restore_s": 0.049263900000369176
+        },
+        {
+          "pack_s": 0.19941770000150427,
+          "archive_bytes": 9646473,
+          "restore_s": 0.038006000002496876
+        }
+      ],
+      "median": {
+        "archive_bytes": 9646473,
+        "pack_s": 0.2576044000015827,
+        "restore_s": 0.049263900000369176
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "xz",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 8.821069900004659,
+          "archive_bytes": 8601280,
+          "restore_s": 0.483245800001896
+        },
+        {
+          "pack_s": 8.659470899990993,
+          "archive_bytes": 8595152,
+          "restore_s": 0.454603500009398
+        },
+        {
+          "pack_s": 4.479659199991147,
+          "archive_bytes": 8595156,
+          "restore_s": 0.3811608999967575
+        }
+      ],
+      "median": {
+        "archive_bytes": 8595156,
+        "pack_s": 8.659470899990993,
+        "restore_s": 0.454603500009398
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "arrays",
+      "method": "zip",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "archive_bytes": 9646429,
+          "pack_s": 0.297,
+          "restore_s": 0.054
+        },
+        {
+          "archive_bytes": 9646429,
+          "pack_s": 0.27,
+          "restore_s": 0.05
+        },
+        {
+          "archive_bytes": 9646429,
+          "pack_s": 0.211,
+          "restore_s": 0.036
+        }
+      ],
+      "median": {
+        "archive_bytes": 9646429,
+        "pack_s": 0.27,
+        "restore_s": 0.05
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "agent",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "plan_s": 0.8571461999963503,
+          "recipes": {
+            "numeric": "store"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.8965214999916498,
+          "archive_bytes": 16778297,
+          "restore_s": 0.05129270000907127
+        },
+        {
+          "plan_s": 0.8434213000000454,
+          "recipes": {
+            "numeric": "store"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.8790662999963388,
+          "archive_bytes": 16778297,
+          "restore_s": 0.04683550000481773
+        },
+        {
+          "plan_s": 0.584233800007496,
+          "recipes": {
+            "numeric": "store"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.6162784000043757,
+          "archive_bytes": 16778297,
+          "restore_s": 0.04028489999473095
+        }
+      ],
+      "median": {
+        "archive_bytes": 16778297,
+        "pack_s": 0.8790662999963388,
+        "restore_s": 0.04683550000481773
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "control",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "plan_s": 0.8699946999986423,
+          "recipes": {
+            "numeric": "store"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.9186196000082418,
+          "archive_bytes": 16778297,
+          "restore_s": 0.049842100008390844
+        },
+        {
+          "plan_s": 0.7884874999872409,
+          "recipes": {
+            "numeric": "store"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.8190678999962984,
+          "archive_bytes": 16778297,
+          "restore_s": 0.046603099995991215
+        },
+        {
+          "plan_s": 0.5869089000043459,
+          "recipes": {
+            "numeric": "store"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.6442230000102427,
+          "archive_bytes": 16778297,
+          "restore_s": 0.04378190000716131
+        }
+      ],
+      "median": {
+        "archive_bytes": 16778297,
+        "pack_s": 0.8190678999962984,
+        "restore_s": 0.046603099995991215
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "deflate",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "archive_bytes": 16782874,
+          "pack_s": 0.395,
+          "restore_s": 0.031
+        },
+        {
+          "archive_bytes": 16782874,
+          "pack_s": 0.389,
+          "restore_s": 0.035
+        },
+        {
+          "archive_bytes": 16782874,
+          "pack_s": 0.328,
+          "restore_s": 0.024
+        }
+      ],
+      "median": {
+        "archive_bytes": 16782874,
+        "pack_s": 0.389,
+        "restore_s": 0.031
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "legacy",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "archive_bytes": 16778297,
+          "pack_s": 0.682,
+          "restore_s": 0.057,
+          "plan_s": 0.645,
+          "recipes": {
+            "numeric": "store"
+          }
+        },
+        {
+          "archive_bytes": 16778297,
+          "pack_s": 0.683,
+          "restore_s": 0.053,
+          "plan_s": 0.652,
+          "recipes": {
+            "numeric": "store"
+          }
+        },
+        {
+          "archive_bytes": 16778297,
+          "pack_s": 0.614,
+          "restore_s": 0.047,
+          "plan_s": 0.584,
+          "recipes": {
+            "numeric": "store"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 16778297,
+        "pack_s": 0.682,
+        "restore_s": 0.053
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "long",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 0.06268269999418408,
+          "archive_bytes": 16782241,
+          "restore_s": 0.04152349999640137
+        },
+        {
+          "pack_s": 0.06964200000220444,
+          "archive_bytes": 16782241,
+          "restore_s": 0.04492190000019036
+        },
+        {
+          "pack_s": 0.05002609999792185,
+          "archive_bytes": 16782241,
+          "restore_s": 0.03090640000300482
+        }
+      ],
+      "median": {
+        "archive_bytes": 16782241,
+        "pack_s": 0.06268269999418408,
+        "restore_s": 0.04152349999640137
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "long12",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 0.08989559998735785,
+          "archive_bytes": 16782241,
+          "restore_s": 0.03957710000395309
+        },
+        {
+          "pack_s": 0.08802870000363328,
+          "archive_bytes": 16782241,
+          "restore_s": 0.03727679999428801
+        },
+        {
+          "pack_s": 0.0627266000083182,
+          "archive_bytes": 16782241,
+          "restore_s": 0.03409780000220053
+        }
+      ],
+      "median": {
+        "archive_bytes": 16782241,
+        "pack_s": 0.08802870000363328,
+        "restore_s": 0.03727679999428801
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "long19",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 4.8345993000111775,
+          "archive_bytes": 16778184,
+          "restore_s": 0.03570429999672342
+        },
+        {
+          "pack_s": 4.8228368000127375,
+          "archive_bytes": 16778181,
+          "restore_s": 0.03843659999256488
+        },
+        {
+          "pack_s": 2.4711499999975786,
+          "archive_bytes": 16778172,
+          "restore_s": 0.031175700001767837
+        }
+      ],
+      "median": {
+        "archive_bytes": 16778181,
+        "pack_s": 4.8228368000127375,
+        "restore_s": 0.03570429999672342
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "tar",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 0.04216409999935422,
+          "archive_bytes": 16782242,
+          "restore_s": 0.04273489999468438
+        },
+        {
+          "pack_s": 0.04061929999443237,
+          "archive_bytes": 16782242,
+          "restore_s": 0.03529309999430552
+        },
+        {
+          "pack_s": 0.03272189998824615,
+          "archive_bytes": 16782242,
+          "restore_s": 0.027246300000115298
+        }
+      ],
+      "median": {
+        "archive_bytes": 16782242,
+        "pack_s": 0.04061929999443237,
+        "restore_s": 0.03529309999430552
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "xz",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "pack_s": 5.54101040000387,
+          "archive_bytes": 16782400,
+          "restore_s": 0.05896510000457056
+        },
+        {
+          "pack_s": 5.31629439999233,
+          "archive_bytes": 16782400,
+          "restore_s": 0.04619600001024082
+        },
+        {
+          "pack_s": 2.9387941000022693,
+          "archive_bytes": 16782400,
+          "restore_s": 0.04302300000563264
+        }
+      ],
+      "median": {
+        "archive_bytes": 16782400,
+        "pack_s": 5.31629439999233,
+        "restore_s": 0.04619600001024082
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "independent",
+      "method": "zip",
+      "input_bytes": 16777216,
+      "runs": [
+        {
+          "archive_bytes": 16778154,
+          "pack_s": 0.027,
+          "restore_s": 0.033
+        },
+        {
+          "archive_bytes": 16778154,
+          "pack_s": 0.037,
+          "restore_s": 0.036
+        },
+        {
+          "archive_bytes": 16778154,
+          "pack_s": 0.019,
+          "restore_s": 0.026
+        }
+      ],
+      "median": {
+        "archive_bytes": 16778154,
+        "pack_s": 0.027,
+        "restore_s": 0.033
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "agent",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "plan_s": 0.826571800003876,
+          "recipes": {
+            "numeric": "rule-1"
+          },
+          "program_bytes": 66,
+          "program_blocks": 6,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.9438905999995768,
+          "archive_bytes": 1226206,
+          "restore_s": 0.04466559999855235
+        },
+        {
+          "plan_s": 0.7014130999887129,
+          "recipes": {
+            "numeric": "rule-1"
+          },
+          "program_bytes": 66,
+          "program_blocks": 6,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.8176744999946095,
+          "archive_bytes": 1226206,
+          "restore_s": 0.03756099999009166
+        },
+        {
+          "plan_s": 0.5340519000019412,
+          "recipes": {
+            "numeric": "rule-1"
+          },
+          "program_bytes": 66,
+          "program_blocks": 6,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.6468619000079343,
+          "archive_bytes": 1226206,
+          "restore_s": 0.029781199991703033
+        }
+      ],
+      "median": {
+        "archive_bytes": 1226206,
+        "pack_s": 0.8176744999946095,
+        "restore_s": 0.03756099999009166
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "control",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "plan_s": 0.4572972000023583,
+          "recipes": {
+            "numeric": "shuffle4"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.48412929999176413,
+          "archive_bytes": 3861028,
+          "restore_s": 0.02951819999725558
+        },
+        {
+          "plan_s": 0.35643070000514854,
+          "recipes": {
+            "numeric": "shuffle4"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.37684830000216607,
+          "archive_bytes": 3861028,
+          "restore_s": 0.025802799995290115
+        },
+        {
+          "plan_s": 0.2666555000032531,
+          "recipes": {
+            "numeric": "shuffle4"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 0,
+          "pack_s": 0.28554060000169557,
+          "archive_bytes": 3861028,
+          "restore_s": 0.023749100000713952
+        }
+      ],
+      "median": {
+        "archive_bytes": 3861028,
+        "pack_s": 0.37684830000216607,
+        "restore_s": 0.025802799995290115
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "deflate",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "archive_bytes": 6236990,
+          "pack_s": 0.17,
+          "restore_s": 0.033
+        },
+        {
+          "archive_bytes": 6236990,
+          "pack_s": 0.154,
+          "restore_s": 0.027
+        },
+        {
+          "archive_bytes": 6236990,
+          "pack_s": 0.133,
+          "restore_s": 0.024
+        }
+      ],
+      "median": {
+        "archive_bytes": 6236990,
+        "pack_s": 0.154,
+        "restore_s": 0.027
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "legacy",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "archive_bytes": 3861028,
+          "pack_s": 0.329,
+          "restore_s": 0.045,
+          "plan_s": 0.306,
+          "recipes": {
+            "numeric": "shuffle4"
+          }
+        },
+        {
+          "archive_bytes": 3861028,
+          "pack_s": 0.416,
+          "restore_s": 0.049,
+          "plan_s": 0.395,
+          "recipes": {
+            "numeric": "shuffle4"
+          }
+        },
+        {
+          "archive_bytes": 3861028,
+          "pack_s": 0.289,
+          "restore_s": 0.04,
+          "plan_s": 0.271,
+          "recipes": {
+            "numeric": "shuffle4"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 3861028,
+        "pack_s": 0.329,
+        "restore_s": 0.045
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "long",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "pack_s": 0.027834900000016205,
+          "archive_bytes": 6292583,
+          "restore_s": 0.01691019999270793
+        },
+        {
+          "pack_s": 0.027911600001971237,
+          "archive_bytes": 6292583,
+          "restore_s": 0.014361199995619245
+        },
+        {
+          "pack_s": 0.020868999999947846,
+          "archive_bytes": 6292583,
+          "restore_s": 0.011740699992515147
+        }
+      ],
+      "median": {
+        "archive_bytes": 6292583,
+        "pack_s": 0.027834900000016205,
+        "restore_s": 0.014361199995619245
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "long12",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "pack_s": 0.04212349999579601,
+          "archive_bytes": 6292583,
+          "restore_s": 0.017645600004470907
+        },
+        {
+          "pack_s": 0.03770950000034645,
+          "archive_bytes": 6292583,
+          "restore_s": 0.01722860000154469
+        },
+        {
+          "pack_s": 0.027436900010798126,
+          "archive_bytes": 6292583,
+          "restore_s": 0.013378200004808605
+        }
+      ],
+      "median": {
+        "archive_bytes": 6292583,
+        "pack_s": 0.03770950000034645,
+        "restore_s": 0.01722860000154469
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "long19",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "pack_s": 1.2111204999964684,
+          "archive_bytes": 6222510,
+          "restore_s": 0.016167500012670644
+        },
+        {
+          "pack_s": 1.2622799000091618,
+          "archive_bytes": 6222527,
+          "restore_s": 0.01673990000563208
+        },
+        {
+          "pack_s": 0.46823300000687595,
+          "archive_bytes": 6222524,
+          "restore_s": 0.01479529999778606
+        }
+      ],
+      "median": {
+        "archive_bytes": 6222524,
+        "pack_s": 1.2111204999964684,
+        "restore_s": 0.016167500012670644
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "tar",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "pack_s": 0.019437499999185093,
+          "archive_bytes": 6292584,
+          "restore_s": 0.016985599999316037
+        },
+        {
+          "pack_s": 0.019492999999783933,
+          "archive_bytes": 6292584,
+          "restore_s": 0.013822100008837879
+        },
+        {
+          "pack_s": 0.013394699999480508,
+          "archive_bytes": 6292584,
+          "restore_s": 0.011886299995239824
+        }
+      ],
+      "median": {
+        "archive_bytes": 6292584,
+        "pack_s": 0.019437499999185093,
+        "restore_s": 0.013822100008837879
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "xz",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "pack_s": 1.568298500002129,
+          "archive_bytes": 5188700,
+          "restore_s": 0.23967380000976846
+        },
+        {
+          "pack_s": 1.4466769999999087,
+          "archive_bytes": 5178860,
+          "restore_s": 0.23213960000430234
+        },
+        {
+          "pack_s": 0.656878499998129,
+          "archive_bytes": 5188232,
+          "restore_s": 0.20133789999817964
+        }
+      ],
+      "median": {
+        "archive_bytes": 5188232,
+        "pack_s": 1.4466769999999087,
+        "restore_s": 0.23213960000430234
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "motion",
+      "method": "zip",
+      "input_bytes": 6291456,
+      "runs": [
+        {
+          "archive_bytes": 6291739,
+          "pack_s": 0.014,
+          "restore_s": 0.015
+        },
+        {
+          "archive_bytes": 6291739,
+          "pack_s": 0.013,
+          "restore_s": 0.015
+        },
+        {
+          "archive_bytes": 6291739,
+          "pack_s": 0.009,
+          "restore_s": 0.015
+        }
+      ],
+      "median": {
+        "archive_bytes": 6291739,
+        "pack_s": 0.013,
+        "restore_s": 0.015
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "agent",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "plan_s": 1.2313767000014195,
+          "recipes": {
+            "database": "rule-1",
+            "numeric": "rule-1",
+            "text": "zstd-6"
+          },
+          "program_bytes": 54,
+          "program_blocks": 13,
+          "delta_blocks": 12,
+          "references": 6,
+          "pack_s": 1.2720504000026267,
+          "archive_bytes": 4209186,
+          "restore_s": 0.05903409999154974
+        },
+        {
+          "plan_s": 1.2129639000049792,
+          "recipes": {
+            "database": "rule-1",
+            "numeric": "rule-1",
+            "text": "zstd-6"
+          },
+          "program_bytes": 54,
+          "program_blocks": 13,
+          "delta_blocks": 12,
+          "references": 6,
+          "pack_s": 1.257448899996234,
+          "archive_bytes": 4209186,
+          "restore_s": 0.05889050000405405
+        },
+        {
+          "plan_s": 1.030450699996436,
+          "recipes": {
+            "database": "rule-1",
+            "numeric": "rule-1",
+            "text": "zstd-6"
+          },
+          "program_bytes": 54,
+          "program_blocks": 13,
+          "delta_blocks": 12,
+          "references": 6,
+          "pack_s": 1.0679606000048807,
+          "archive_bytes": 4209186,
+          "restore_s": 0.049458199995569885
+        }
+      ],
+      "median": {
+        "archive_bytes": 4209186,
+        "pack_s": 1.257448899996234,
+        "restore_s": 0.05889050000405405
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "control",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "plan_s": 1.1867577999946661,
+          "recipes": {
+            "database": "store",
+            "numeric": "shuffle8",
+            "text": "zstd-6"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 6,
+          "pack_s": 1.226086499998928,
+          "archive_bytes": 16779263,
+          "restore_s": 0.05497009999817237
+        },
+        {
+          "plan_s": 1.1195317000092473,
+          "recipes": {
+            "database": "store",
+            "numeric": "shuffle4",
+            "text": "zstd-6"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 6,
+          "pack_s": 1.1603601000097115,
+          "archive_bytes": 16779263,
+          "restore_s": 0.053542399997240864
+        },
+        {
+          "plan_s": 0.7920888000080595,
+          "recipes": {
+            "database": "store",
+            "numeric": "shuffle4",
+            "text": "zstd-6"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 0,
+          "references": 6,
+          "pack_s": 0.8269473000109429,
+          "archive_bytes": 16779263,
+          "restore_s": 0.04812560000573285
+        }
+      ],
+      "median": {
+        "archive_bytes": 16779263,
+        "pack_s": 1.1603601000097115,
+        "restore_s": 0.053542399997240864
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "deflate",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "archive_bytes": 16804040,
+          "pack_s": 0.418,
+          "restore_s": 0.033
+        },
+        {
+          "archive_bytes": 16804040,
+          "pack_s": 0.401,
+          "restore_s": 0.033
+        },
+        {
+          "archive_bytes": 16804040,
+          "pack_s": 0.354,
+          "restore_s": 0.029
+        }
+      ],
+      "median": {
+        "archive_bytes": 16804040,
+        "pack_s": 0.401,
+        "restore_s": 0.033
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "legacy",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "archive_bytes": 16779263,
+          "pack_s": 0.959,
+          "restore_s": 0.071,
+          "plan_s": 0.918,
+          "recipes": {
+            "database": "store",
+            "numeric": "shuffle4",
+            "text": "zstd-6"
+          }
+        },
+        {
+          "archive_bytes": 16779263,
+          "pack_s": 0.987,
+          "restore_s": 0.071,
+          "plan_s": 0.943,
+          "recipes": {
+            "database": "store",
+            "numeric": "shuffle8",
+            "text": "zstd-6"
+          }
+        },
+        {
+          "archive_bytes": 16779263,
+          "pack_s": 0.823,
+          "restore_s": 0.062,
+          "plan_s": 0.787,
+          "recipes": {
+            "database": "store",
+            "numeric": "shuffle8",
+            "text": "zstd-6"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 16779263,
+        "pack_s": 0.959,
+        "restore_s": 0.071
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "long",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "pack_s": 0.06685030000517145,
+          "archive_bytes": 4211296,
+          "restore_s": 0.05037560001073871
+        },
+        {
+          "pack_s": 0.05843999999342486,
+          "archive_bytes": 4211295,
+          "restore_s": 0.04358919999503996
+        },
+        {
+          "pack_s": 0.044319099994027056,
+          "archive_bytes": 4211300,
+          "restore_s": 0.042149499990046024
+        }
+      ],
+      "median": {
+        "archive_bytes": 4211296,
+        "pack_s": 0.05843999999342486,
+        "restore_s": 0.04358919999503996
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "long12",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "pack_s": 0.0783411000011256,
+          "archive_bytes": 4210497,
+          "restore_s": 0.04165369999827817
+        },
+        {
+          "pack_s": 0.06993409999995492,
+          "archive_bytes": 4210496,
+          "restore_s": 0.045765300004859455
+        },
+        {
+          "pack_s": 0.0557451999920886,
+          "archive_bytes": 4210500,
+          "restore_s": 0.04122060000372585
+        }
+      ],
+      "median": {
+        "archive_bytes": 4210497,
+        "pack_s": 0.06993409999995492,
+        "restore_s": 0.04165369999827817
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "long19",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "pack_s": 0.8280907000007574,
+          "archive_bytes": 4208969,
+          "restore_s": 0.04980439999781083
+        },
+        {
+          "pack_s": 0.9005681999988155,
+          "archive_bytes": 4208967,
+          "restore_s": 0.047395099987625144
+        },
+        {
+          "pack_s": 0.5160973000020022,
+          "archive_bytes": 4208968,
+          "restore_s": 0.040174299996579066
+        }
+      ],
+      "median": {
+        "archive_bytes": 4208968,
+        "pack_s": 0.8280907000007574,
+        "restore_s": 0.047395099987625144
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "tar",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "pack_s": 0.06136269999842625,
+          "archive_bytes": 16784931,
+          "restore_s": 0.04666049999650568
+        },
+        {
+          "pack_s": 0.06134800000290852,
+          "archive_bytes": 16784932,
+          "restore_s": 0.04654879998997785
+        },
+        {
+          "pack_s": 0.04865630000131205,
+          "archive_bytes": 16784926,
+          "restore_s": 0.037798899997142144
+        }
+      ],
+      "median": {
+        "archive_bytes": 16784931,
+        "pack_s": 0.06134800000290852,
+        "restore_s": 0.04654879998997785
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "xz",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "pack_s": 2.6681062999996357,
+          "archive_bytes": 4211324,
+          "restore_s": 0.04746940000040922
+        },
+        {
+          "pack_s": 2.547054199996637,
+          "archive_bytes": 4211324,
+          "restore_s": 0.048729899994214065
+        },
+        {
+          "pack_s": 1.5398484000033932,
+          "archive_bytes": 4211324,
+          "restore_s": 0.039924700002302416
+        }
+      ],
+      "median": {
+        "archive_bytes": 4211324,
+        "pack_s": 2.547054199996637,
+        "restore_s": 0.04746940000040922
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "shifted",
+      "method": "zip",
+      "input_bytes": 21954566,
+      "runs": [
+        {
+          "archive_bytes": 16780720,
+          "pack_s": 0.04,
+          "restore_s": 0.038
+        },
+        {
+          "archive_bytes": 16780720,
+          "pack_s": 0.04,
+          "restore_s": 0.038
+        },
+        {
+          "archive_bytes": 16780720,
+          "pack_s": 0.031,
+          "restore_s": 0.033
+        }
+      ],
+      "median": {
+        "archive_bytes": 16780720,
+        "pack_s": 0.04,
+        "restore_s": 0.038
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "agent",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "plan_s": 1.221928900005878,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "rule-1",
+            "text": "zstd-6"
+          },
+          "program_bytes": 6,
+          "program_blocks": 1,
+          "delta_blocks": 3,
+          "references": 15,
+          "pack_s": 1.2627071000024443,
+          "archive_bytes": 4208047,
+          "restore_s": 0.04431660000409465
+        },
+        {
+          "plan_s": 1.1805159999930765,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "rule-1",
+            "text": "zstd-6"
+          },
+          "program_bytes": 6,
+          "program_blocks": 1,
+          "delta_blocks": 3,
+          "references": 15,
+          "pack_s": 1.2197104999941075,
+          "archive_bytes": 4208047,
+          "restore_s": 0.041130300000077114
+        },
+        {
+          "plan_s": 1.2840849999920465,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "rule-1",
+            "text": "zstd-6"
+          },
+          "program_bytes": 6,
+          "program_blocks": 1,
+          "delta_blocks": 3,
+          "references": 15,
+          "pack_s": 1.3238044999889098,
+          "archive_bytes": 4208047,
+          "restore_s": 0.04102070000953972
+        }
+      ],
+      "median": {
+        "archive_bytes": 4208047,
+        "pack_s": 1.2627071000024443,
+        "restore_s": 0.041130300000077114
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "control",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "plan_s": 1.1903557000041474,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "shuffle8",
+            "text": "zstd-6"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 15,
+          "pack_s": 1.2299071000015829,
+          "archive_bytes": 4208352,
+          "restore_s": 0.038170400002854876
+        },
+        {
+          "plan_s": 1.1313818999915384,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "shuffle4",
+            "text": "zstd-6"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 15,
+          "pack_s": 1.1745625999901677,
+          "archive_bytes": 4208352,
+          "restore_s": 0.036234900006093085
+        },
+        {
+          "plan_s": 1.1790001999906963,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "shuffle8",
+            "text": "zstd-6"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 15,
+          "pack_s": 1.2210641999990912,
+          "archive_bytes": 4208352,
+          "restore_s": 0.037926000004517846
+        }
+      ],
+      "median": {
+        "archive_bytes": 4208352,
+        "pack_s": 1.2210641999990912,
+        "restore_s": 0.037926000004517846
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "deflate",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "archive_bytes": 16804082,
+          "pack_s": 0.418,
+          "restore_s": 0.034
+        },
+        {
+          "archive_bytes": 16804082,
+          "pack_s": 0.4,
+          "restore_s": 0.036
+        },
+        {
+          "archive_bytes": 16804082,
+          "pack_s": 0.418,
+          "restore_s": 0.034
+        }
+      ],
+      "median": {
+        "archive_bytes": 16804082,
+        "pack_s": 0.418,
+        "restore_s": 0.034
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "legacy",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "archive_bytes": 4208352,
+          "pack_s": 1.02,
+          "restore_s": 0.07,
+          "plan_s": 0.984,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "shuffle8",
+            "text": "zstd-6"
+          }
+        },
+        {
+          "archive_bytes": 4208352,
+          "pack_s": 0.997,
+          "restore_s": 0.062,
+          "plan_s": 0.96,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "shuffle8",
+            "text": "zstd-6"
+          }
+        },
+        {
+          "archive_bytes": 4208352,
+          "pack_s": 1.027,
+          "restore_s": 0.071,
+          "plan_s": 0.989,
+          "recipes": {
+            "database": "snapshot",
+            "numeric": "shuffle4",
+            "text": "zstd-6"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 4208352,
+        "pack_s": 1.02,
+        "restore_s": 0.07
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "long",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "pack_s": 0.05583199999819044,
+          "archive_bytes": 4211241,
+          "restore_s": 0.051308699999935925
+        },
+        {
+          "pack_s": 0.06062720000045374,
+          "archive_bytes": 4211235,
+          "restore_s": 0.04724729999725241
+        },
+        {
+          "pack_s": 0.05315819999668747,
+          "archive_bytes": 4211241,
+          "restore_s": 0.0433303000027081
+        }
+      ],
+      "median": {
+        "archive_bytes": 4211241,
+        "pack_s": 0.05583199999819044,
+        "restore_s": 0.04724729999725241
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "long12",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "pack_s": 0.07395869999891147,
+          "archive_bytes": 4212429,
+          "restore_s": 0.05034940000041388
+        },
+        {
+          "pack_s": 0.07213450000563171,
+          "archive_bytes": 4212423,
+          "restore_s": 0.04736609999963548
+        },
+        {
+          "pack_s": 0.07924820001062471,
+          "archive_bytes": 4212429,
+          "restore_s": 0.04774300000281073
+        }
+      ],
+      "median": {
+        "archive_bytes": 4212429,
+        "pack_s": 0.07395869999891147,
+        "restore_s": 0.04774300000281073
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "long19",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "pack_s": 0.8383434999996098,
+          "archive_bytes": 4208888,
+          "restore_s": 0.04927740000130143
+        },
+        {
+          "pack_s": 0.7960576000041328,
+          "archive_bytes": 4208893,
+          "restore_s": 0.04577100000460632
+        },
+        {
+          "pack_s": 0.9512945000024047,
+          "archive_bytes": 4208891,
+          "restore_s": 0.05073370000172872
+        }
+      ],
+      "median": {
+        "archive_bytes": 4208891,
+        "pack_s": 0.8383434999996098,
+        "restore_s": 0.04927740000130143
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "tar",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "pack_s": 0.06239619999541901,
+          "archive_bytes": 16787449,
+          "restore_s": 0.04762250000203494
+        },
+        {
+          "pack_s": 0.05552059999899939,
+          "archive_bytes": 16787447,
+          "restore_s": 0.04484109999611974
+        },
+        {
+          "pack_s": 0.05516830000851769,
+          "archive_bytes": 16787448,
+          "restore_s": 0.0476864999945974
+        }
+      ],
+      "median": {
+        "archive_bytes": 16787448,
+        "pack_s": 0.05552059999899939,
+        "restore_s": 0.04762250000203494
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "xz",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "pack_s": 2.404329400000279,
+          "archive_bytes": 4211280,
+          "restore_s": 0.051393100002314895
+        },
+        {
+          "pack_s": 2.7014337000000523,
+          "archive_bytes": 4211276,
+          "restore_s": 0.04956440000387374
+        },
+        {
+          "pack_s": 2.630918000009842,
+          "archive_bytes": 4211272,
+          "restore_s": 0.049189400000614114
+        }
+      ],
+      "median": {
+        "archive_bytes": 4211276,
+        "pack_s": 2.630918000009842,
+        "restore_s": 0.04956440000387374
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "snapshots",
+      "method": "zip",
+      "input_bytes": 21954560,
+      "runs": [
+        {
+          "archive_bytes": 16780762,
+          "pack_s": 0.043,
+          "restore_s": 0.037
+        },
+        {
+          "archive_bytes": 16780762,
+          "pack_s": 0.035,
+          "restore_s": 0.036
+        },
+        {
+          "archive_bytes": 16780762,
+          "pack_s": 0.039,
+          "restore_s": 0.036
+        }
+      ],
+      "median": {
+        "archive_bytes": 16780762,
+        "pack_s": 0.039,
+        "restore_s": 0.036
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "agent",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "plan_s": 1.8160978999949293,
+          "recipes": {
+            "database": "snapshot"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 9,
+          "pack_s": 1.908679400003166,
+          "archive_bytes": 3057043,
+          "restore_s": 0.032013000003644265
+        },
+        {
+          "plan_s": 1.762997500001802,
+          "recipes": {
+            "database": "snapshot"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 9,
+          "pack_s": 1.8667378999962239,
+          "archive_bytes": 3057043,
+          "restore_s": 0.03962149999279063
+        },
+        {
+          "plan_s": 1.3036875999969197,
+          "recipes": {
+            "database": "snapshot"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 9,
+          "pack_s": 1.3793050999956904,
+          "archive_bytes": 3057043,
+          "restore_s": 0.025108200003160164
+        }
+      ],
+      "median": {
+        "archive_bytes": 3057043,
+        "pack_s": 1.8667378999962239,
+        "restore_s": 0.032013000003644265
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "control",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "plan_s": 1.8797753999970155,
+          "recipes": {
+            "database": "snapshot"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 9,
+          "pack_s": 1.9796889999997802,
+          "archive_bytes": 3057043,
+          "restore_s": 0.03004969999892637
+        },
+        {
+          "plan_s": 1.9206565999920713,
+          "recipes": {
+            "database": "snapshot"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 9,
+          "pack_s": 2.0111478000035277,
+          "archive_bytes": 3057043,
+          "restore_s": 0.030689999999594875
+        },
+        {
+          "plan_s": 1.2996858999977121,
+          "recipes": {
+            "database": "snapshot"
+          },
+          "program_bytes": 0,
+          "program_blocks": 0,
+          "delta_blocks": 3,
+          "references": 9,
+          "pack_s": 1.3844625999918208,
+          "archive_bytes": 3057043,
+          "restore_s": 0.023981000005733222
+        }
+      ],
+      "median": {
+        "archive_bytes": 3057043,
+        "pack_s": 1.9796889999997802,
+        "restore_s": 0.03004969999892637
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "deflate",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "archive_bytes": 12412324,
+          "pack_s": 0.324,
+          "restore_s": 0.05
+        },
+        {
+          "archive_bytes": 12412324,
+          "pack_s": 0.324,
+          "restore_s": 0.05
+        },
+        {
+          "archive_bytes": 12412324,
+          "pack_s": 0.276,
+          "restore_s": 0.041
+        }
+      ],
+      "median": {
+        "archive_bytes": 12412324,
+        "pack_s": 0.324,
+        "restore_s": 0.05
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "legacy",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "archive_bytes": 3057043,
+          "pack_s": 1.667,
+          "restore_s": 0.074,
+          "plan_s": 1.58,
+          "recipes": {
+            "database": "snapshot"
+          }
+        },
+        {
+          "archive_bytes": 3057043,
+          "pack_s": 1.637,
+          "restore_s": 0.059,
+          "plan_s": 1.555,
+          "recipes": {
+            "database": "snapshot"
+          }
+        },
+        {
+          "archive_bytes": 3057043,
+          "pack_s": 1.395,
+          "restore_s": 0.053,
+          "plan_s": 1.326,
+          "recipes": {
+            "database": "snapshot"
+          }
+        }
+      ],
+      "median": {
+        "archive_bytes": 3057043,
+        "pack_s": 1.637,
+        "restore_s": 0.059
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "long",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "pack_s": 0.09867180000583176,
+          "archive_bytes": 3045758,
+          "restore_s": 0.037546000006841496
+        },
+        {
+          "pack_s": 0.08268209999368992,
+          "archive_bytes": 3045758,
+          "restore_s": 0.023211000006995164
+        },
+        {
+          "pack_s": 0.060611900000367314,
+          "archive_bytes": 3045758,
+          "restore_s": 0.01909709999745246
+        }
+      ],
+      "median": {
+        "archive_bytes": 3045758,
+        "pack_s": 0.08268209999368992,
+        "restore_s": 0.023211000006995164
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "long12",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "pack_s": 0.16645259999495465,
+          "archive_bytes": 3045830,
+          "restore_s": 0.028089200000977144
+        },
+        {
+          "pack_s": 0.14841930000693537,
+          "archive_bytes": 3045830,
+          "restore_s": 0.02309679999598302
+        },
+        {
+          "pack_s": 0.09061639998981263,
+          "archive_bytes": 3045830,
+          "restore_s": 0.018933200000901707
+        }
+      ],
+      "median": {
+        "archive_bytes": 3045830,
+        "pack_s": 0.14841930000693537,
+        "restore_s": 0.02309679999598302
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "long19",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "pack_s": 0.7323475000011967,
+          "archive_bytes": 3027360,
+          "restore_s": 0.03502180000941735
+        },
+        {
+          "pack_s": 0.6177580999938073,
+          "archive_bytes": 3027358,
+          "restore_s": 0.024527300003683195
+        },
+        {
+          "pack_s": 0.35448329999053385,
+          "archive_bytes": 3027298,
+          "restore_s": 0.020796500000869855
+        }
+      ],
+      "median": {
+        "archive_bytes": 3027358,
+        "pack_s": 0.6177580999938073,
+        "restore_s": 0.024527300003683195
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "tar",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "pack_s": 0.23895949999860022,
+          "archive_bytes": 12168741,
+          "restore_s": 0.02788670000154525
+        },
+        {
+          "pack_s": 0.21894340000289958,
+          "archive_bytes": 12168741,
+          "restore_s": 0.025786300000618212
+        },
+        {
+          "pack_s": 0.1639015999971889,
+          "archive_bytes": 12168741,
+          "restore_s": 0.019991699999081902
+        }
+      ],
+      "median": {
+        "archive_bytes": 12168741,
+        "pack_s": 0.21894340000289958,
+        "restore_s": 0.025786300000618212
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "xz",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "pack_s": 2.080560100002913,
+          "archive_bytes": 3047044,
+          "restore_s": 0.1446511000103783
+        },
+        {
+          "pack_s": 1.941224099995452,
+          "archive_bytes": 3045508,
+          "restore_s": 0.14684570000099484
+        },
+        {
+          "pack_s": 0.7824893000070006,
+          "archive_bytes": 3042928,
+          "restore_s": 0.12350539999897592
+        }
+      ],
+      "median": {
+        "archive_bytes": 3045508,
+        "pack_s": 1.941224099995452,
+        "restore_s": 0.1446511000103783
+      },
+      "all_restores_matched": true
+    },
+    {
+      "case": "sqlite",
+      "method": "zip",
+      "input_bytes": 13500416,
+      "runs": [
+        {
+          "archive_bytes": 12179626,
+          "pack_s": 0.236,
+          "restore_s": 0.028
+        },
+        {
+          "archive_bytes": 12179626,
+          "pack_s": 0.251,
+          "restore_s": 0.025
+        },
+        {
+          "archive_bytes": 12179626,
+          "pack_s": 0.161,
+          "restore_s": 0.02
+        }
+      ],
+      "median": {
+        "archive_bytes": 12179626,
+        "pack_s": 0.236,
+        "restore_s": 0.025
+      },
+      "all_restores_matched": true
+    }
+  ],
+  "sample_mib": 32
+}

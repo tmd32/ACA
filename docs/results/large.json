@@ -1,0 +1,23 @@
+{
+  "archive_bytes": 19835465,
+  "references": 0,
+  "program_blocks": 96,
+  "native_kernels": true,
+  "input_bytes": 100663296,
+  "serial": {
+    "seconds": [
+      0.7243,
+      0.7075,
+      0.7484
+    ],
+    "median_mib_s": 132.5
+  },
+  "parallel": {
+    "seconds": [
+      0.3268,
+      0.32,
+      0.3103
+    ],
+    "median_mib_s": 300.0
+  }
+}

@@ -1,0 +1,4644 @@
+{
+  "version": "0.8.0",
+  "machine": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "AMD Ryzen 7 7800X3D",
+    "ram_gib": 64,
+    "python": "3.15.0",
+    "zstd": "1.5.7",
+    "tar": "bsdtar 3.8.9 - libarchive 3.8.9 zlib/1.2.13.1-motley liblzma/5.8.3 bz2lib/1.0.8 libzstd/1.5.7 cng/2.0 libb2/bundled"
+  },
+  "sources": {
+    "enwik9.zip": {
+      "sha256": "99cdb5ac84392252d3f0912ccedd195bc95bd80cbef3b0cdf2eee4ad9a3b7a51",
+      "url": "https://mattmahoney.net/dc/enwik9.zip",
+      "input_bytes": 322592222
+    },
+    "silesia.zip": {
+      "sha256": "0626e25f45c0ffb5dc801f13b7c82a3b75743ba07e3a71835a41e3d9f63c77af",
+      "url": "https://sun.aei.polsl.pl/~sdeor/corpus/silesia.zip",
+      "input_bytes": 68182744
+    },
+    "Chinook.sqlite": {
+      "sha256": "7651ba378ac2fcd0dfc3c66fb101f7a7eed3ba39a612ec642b96e20702061f15",
+      "url": "https://raw.githubusercontent.com/lerocha/chinook-database/master/ChinookDatabase/DataSources/Chinook_Sqlite.sqlite",
+      "input_bytes": 1007616
+    },
+    "northwind.sqlite": {
+      "sha256": "2f4f5c68dfcd33ba27373eae48c7a4869800c68095ee0f9f0da494f83382a877",
+      "url": "https://raw.githubusercontent.com/jpwhite3/northwind-SQLite3/main/dist/northwind.db",
+      "input_bytes": 24702976
+    },
+    "cpython.tar.xz": {
+      "sha256": "d984bcc57cd67caab26f7def42e523b1c015bbc5dc07836cf4f0b63fa159eb56",
+      "url": "https://www.python.org/ftp/python/3.13.2/Python-3.13.2.tar.xz",
+      "input_bytes": 22621108
+    },
+    "cldr.tgz": {
+      "sha256": "aa4ec9fe41f43452bc2eaeb28e81535a6a6e3f803f5774f5d41398c644c66873",
+      "url": "https://registry.npmjs.org/cldr-numbers-full/-/cldr-numbers-full-46.1.0.tgz",
+      "input_bytes": 2976547
+    }
+  },
+  "inputs": {
+    "enwik9": {
+      "case": "enwik9",
+      "files": 1,
+      "total": 1000000000,
+      "sources": {
+        "enwik9.zip": "99cdb5ac84392252d3f0912ccedd195bc95bd80cbef3b0cdf2eee4ad9a3b7a51"
+      },
+      "tar_bytes": 1000007680,
+      "manifest_hash": "52dc0ae84a0785592d1a0ca87e90708ab73349795d54b60224123d0d7a0581ec"
+    },
+    "silesia": {
+      "case": "silesia",
+      "files": 12,
+      "total": 211938580,
+      "sources": {
+        "silesia.zip": "0626e25f45c0ffb5dc801f13b7c82a3b75743ba07e3a71835a41e3d9f63c77af"
+      },
+      "tar_bytes": 211957760,
+      "manifest_hash": "98e77be0091085e17ce118386388fcba12efb88ee7b68931f7986df7fc143074"
+    },
+    "sqlite": {
+      "case": "sqlite",
+      "files": 2,
+      "total": 25710592,
+      "sources": {
+        "Chinook.sqlite": "7651ba378ac2fcd0dfc3c66fb101f7a7eed3ba39a612ec642b96e20702061f15",
+        "northwind.sqlite": "2f4f5c68dfcd33ba27373eae48c7a4869800c68095ee0f9f0da494f83382a877"
+      },
+      "tar_bytes": 25712640,
+      "manifest_hash": "2ed5fa86e6a73d72759690858e88a317bda74e6b93a575e465d2a292e62b11fd"
+    },
+    "cpython": {
+      "case": "cpython",
+      "files": 959,
+      "total": 26921242,
+      "sources": {
+        "cpython.tar.xz": "d984bcc57cd67caab26f7def42e523b1c015bbc5dc07836cf4f0b63fa159eb56"
+      },
+      "tar_bytes": 27658240,
+      "manifest_hash": "95ed35427b98d876cc304ca6d2daee08c335562fc7b1b044c426635553006ce7"
+    },
+    "cldr": {
+      "case": "cldr",
+      "files": 1450,
+      "total": 32692659,
+      "sources": {
+        "cldr.tgz": "aa4ec9fe41f43452bc2eaeb28e81535a6a6e3f803f5774f5d41398c644c66873"
+      },
+      "tar_bytes": 33761280,
+      "manifest_hash": "4baa4294f7cd0808f0c20c6d6499b950a763a8dfda40c8abef451f1adf3a23d0"
+    }
+  },
+  "recipes": {
+    "enwik9": {
+      "families": {
+        "binary": {
+          "split": "blocks",
+          "train_bytes": 393216,
+          "holdout_bytes": 393216,
+          "generations": [
+            {
+              "tried": 8,
+              "best_bytes": 130409,
+              "leader": null,
+              "trial_bytes": [
+                130425,
+                130425,
+                130425,
+                130425,
+                130425,
+                130425,
+                130425,
+                130425
+              ]
+            },
+            {
+              "tried": 8,
+              "best_bytes": 130409,
+              "leader": null,
+              "trial_bytes": [
+                130425,
+                130425,
+                130425,
+                130425,
+                130425,
+                130425,
+                130425,
+                130425
+              ]
+            },
+            {
+              "tried": 2,
+              "best_bytes": 130409,
+              "leader": null,
+              "trial_bytes": [
+                130425,
+                130425
+              ]
+            }
+          ],
+          "accepted": false,
+          "train_raw": 130409,
+          "evaluated": 18,
+          "reason": "no training gain"
+        }
+      },
+      "programs": {}
+    },
+    "silesia": {
+      "families": {
+        "binary": {
+          "split": "files",
+          "train_bytes": 393216,
+          "holdout_bytes": 393216,
+          "generations": [
+            {
+              "tried": 8,
+              "best_bytes": 145703,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "regions",
+                    "kib": 64,
+                    "widths": [
+                      2,
+                      4,
+                      8,
+                      16
+                    ],
+                    "delta": true
+                  }
+                ]
+              },
+              "trial_bytes": [
+                146646,
+                147145,
+                145703,
+                147147,
+                154543,
+                152119,
+                166127,
+                155178
+              ]
+            },
+            {
+              "tried": 8,
+              "best_bytes": 145703,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "regions",
+                    "kib": 64,
+                    "widths": [
+                      2,
+                      4,
+                      8,
+                      16
+                    ],
+                    "delta": true
+                  }
+                ]
+              },
+              "trial_bytes": [
+                147139,
+                146415,
+                148995,
+                148692,
+                150317,
+                149859,
+                152110,
+                150995
+              ]
+            },
+            {
+              "tried": 8,
+              "best_bytes": 145703,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "regions",
+                    "kib": 64,
+                    "widths": [
+                      2,
+                      4,
+                      8,
+                      16
+                    ],
+                    "delta": true
+                  }
+                ]
+              },
+              "trial_bytes": [
+                147868,
+                149198,
+                149859,
+                150995,
+                147141,
+                154543,
+                153833,
+                154543
+              ]
+            }
+          ],
+          "accepted": false,
+          "train_raw": 154530,
+          "evaluated": 24,
+          "holdout_raw": 110047,
+          "holdout_candidate": 110046,
+          "reason": "no holdout gain"
+        }
+      },
+      "programs": {}
+    },
+    "sqlite": {
+      "families": {
+        "ext.sqlite": {
+          "split": "files",
+          "train_bytes": 303104,
+          "holdout_bytes": 393216,
+          "generations": [
+            {
+              "tried": 8,
+              "best_bytes": 136172,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "sqlite",
+                    "page_size": 4096
+                  }
+                ]
+              },
+              "trial_bytes": [
+                136172,
+                139250,
+                136265,
+                139663,
+                140152,
+                141185,
+                136499,
+                136795
+              ]
+            },
+            {
+              "tried": 8,
+              "best_bytes": 136172,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "sqlite",
+                    "page_size": 4096,
+                    "json": {
+                      "op": "json",
+                      "values": "varying",
+                      "columns": 64
+                    }
+                  }
+                ]
+              },
+              "trial_bytes": [
+                136172,
+                136814,
+                141062,
+                136936,
+                137334,
+                137488,
+                137718,
+                137963
+              ]
+            },
+            {
+              "tried": 4,
+              "best_bytes": 136172,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "sqlite",
+                    "page_size": 4096,
+                    "json": {
+                      "op": "json",
+                      "values": "varying",
+                      "columns": 64
+                    }
+                  }
+                ]
+              },
+              "trial_bytes": [
+                137962,
+                138605,
+                138290,
+                139272
+              ]
+            }
+          ],
+          "accepted": true,
+          "train_raw": 136247,
+          "evaluated": 20,
+          "holdout_raw": 127274,
+          "holdout_candidate": 122129
+        }
+      },
+      "programs": {
+        "ext.sqlite": {
+          "level": 12,
+          "ops": [
+            {
+              "op": "sqlite",
+              "page_size": 4096,
+              "json": {
+                "op": "json",
+                "values": "varying",
+                "columns": 64
+              }
+            }
+          ]
+        }
+      }
+    },
+    "cpython": {
+      "families": {
+        "binary": {
+          "split": "files",
+          "train_bytes": 337976,
+          "holdout_bytes": 297474,
+          "generations": [
+            {
+              "tried": 8,
+              "best_bytes": 55432,
+              "leader": null,
+              "trial_bytes": [
+                55463,
+                55463,
+                55463,
+                55463,
+                55463,
+                55463,
+                55463,
+                55463
+              ]
+            },
+            {
+              "tried": 8,
+              "best_bytes": 55432,
+              "leader": null,
+              "trial_bytes": [
+                55463,
+                55463,
+                55463,
+                55463,
+                55463,
+                55463,
+                55463,
+                55463
+              ]
+            },
+            {
+              "tried": 4,
+              "best_bytes": 55432,
+              "leader": null,
+              "trial_bytes": [
+                55463,
+                55463,
+                55463,
+                55463
+              ]
+            }
+          ],
+          "accepted": false,
+          "train_raw": 55432,
+          "evaluated": 20,
+          "reason": "no training gain"
+        },
+        "ext.h": {
+          "split": "files",
+          "train_bytes": 234436,
+          "holdout_bytes": 301316,
+          "generations": [
+            {
+              "tried": 8,
+              "best_bytes": 44134,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "lanes",
+                    "width": 3
+                  }
+                ]
+              },
+              "trial_bytes": [
+                48034,
+                44673,
+                48034,
+                48034,
+                44666,
+                48034,
+                44134,
+                48034
+              ]
+            },
+            {
+              "tried": 8,
+              "best_bytes": 44134,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "lanes",
+                    "width": 3
+                  }
+                ]
+              },
+              "trial_bytes": [
+                48034,
+                47772,
+                48034,
+                48034,
+                47734,
+                48034,
+                48034,
+                48034
+              ]
+            },
+            {
+              "tried": 3,
+              "best_bytes": 44134,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "lanes",
+                    "width": 3
+                  }
+                ]
+              },
+              "trial_bytes": [
+                48034,
+                48034,
+                48034
+              ]
+            }
+          ],
+          "accepted": false,
+          "train_raw": 47956,
+          "evaluated": 19,
+          "holdout_raw": 26098,
+          "holdout_candidate": 26143,
+          "reason": "no holdout gain"
+        }
+      },
+      "programs": {}
+    },
+    "cldr": {
+      "families": {
+        "ext.json": {
+          "split": "files",
+          "train_bytes": 393216,
+          "holdout_bytes": 393216,
+          "generations": [
+            {
+              "tried": 8,
+              "best_bytes": 28921,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "json",
+                    "values": "varying",
+                    "min_count": 2,
+                    "columns": 64
+                  }
+                ]
+              },
+              "trial_bytes": [
+                29196,
+                28921,
+                29155,
+                34994,
+                34994,
+                34994,
+                34994,
+                34994
+              ]
+            },
+            {
+              "tried": 8,
+              "best_bytes": 28921,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "json",
+                    "values": "varying",
+                    "min_count": 2,
+                    "columns": 128
+                  }
+                ]
+              },
+              "trial_bytes": [
+                34994,
+                29196,
+                29196,
+                29143,
+                28921,
+                34994,
+                29206,
+                29206
+              ]
+            },
+            {
+              "tried": 8,
+              "best_bytes": 28921,
+              "leader": {
+                "level": 12,
+                "ops": [
+                  {
+                    "op": "json",
+                    "values": "varying",
+                    "min_count": 2,
+                    "columns": 128
+                  }
+                ]
+              },
+              "trial_bytes": [
+                34994,
+                29196,
+                34994,
+                34994,
+                34994,
+                34994,
+                34994,
+                34994
+              ]
+            }
+          ],
+          "accepted": true,
+          "train_raw": 34915,
+          "evaluated": 24,
+          "holdout_raw": 35621,
+          "holdout_candidate": 28733
+        }
+      },
+      "programs": {
+        "ext.json": {
+          "level": 12,
+          "ops": [
+            {
+              "op": "json",
+              "values": "varying",
+              "min_count": 2,
+              "columns": 128
+            }
+          ]
+        }
+      }
+    }
+  },
+  "packing": {
+    "enwik9": {
+      "zstd22": {
+        "case": "enwik9",
+        "key": "zstd22",
+        "archive_bytes": 213674948
+      },
+      "long19": {
+        "case": "enwik9",
+        "key": "long19",
+        "archive_bytes": 229572820
+      },
+      "zstd19": {
+        "case": "enwik9",
+        "key": "zstd19",
+        "archive_bytes": 235273643
+      },
+      "zstd6": {
+        "case": "enwik9",
+        "key": "zstd6",
+        "archive_bytes": 285805577
+      },
+      "xz9e": {
+        "case": "enwik9",
+        "key": "xz9e",
+        "archive_bytes": 211773576
+      },
+      "xz6": {
+        "case": "enwik9",
+        "key": "xz6",
+        "archive_bytes": 230153820
+      },
+      "zip": {
+        "case": "enwik9",
+        "key": "zip",
+        "archive_bytes": 326334658
+      },
+      "zipzstd": {
+        "case": "enwik9",
+        "key": "zipzstd",
+        "archive_bytes": 285899977
+      },
+      "aca7": {
+        "files": 1,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 1000000000,
+        "archive_bytes": 222466544,
+        "solid_groups": 8,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 8
+        },
+        "unique_bytes": 1000000000,
+        "extents": 954,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "enwik9",
+        "key": "aca7"
+      },
+      "aca8": {
+        "files": 1,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 1000000000,
+        "archive_bytes": 226235124,
+        "solid_groups": 15,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 15
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 0,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 1000000000,
+        "extents": 954,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "enwik9",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 1,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 1000000000,
+        "archive_bytes": 219999963,
+        "solid_groups": 15,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 15
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 0,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 1000000000,
+        "extents": 954,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "enwik9",
+        "key": "deep8"
+      }
+    },
+    "silesia": {
+      "zstd22": {
+        "case": "silesia",
+        "key": "zstd22",
+        "archive_bytes": 52283216
+      },
+      "long19": {
+        "case": "silesia",
+        "key": "long19",
+        "archive_bytes": 52594643
+      },
+      "zstd19": {
+        "case": "silesia",
+        "key": "zstd19",
+        "archive_bytes": 52841761
+      },
+      "zstd6": {
+        "case": "silesia",
+        "key": "zstd6",
+        "archive_bytes": 61231477
+      },
+      "xz9e": {
+        "case": "silesia",
+        "key": "xz9e",
+        "archive_bytes": 48408536
+      },
+      "xz6": {
+        "case": "silesia",
+        "key": "xz6",
+        "archive_bytes": 49213116
+      },
+      "zip": {
+        "case": "silesia",
+        "key": "zip",
+        "archive_bytes": 68851948
+      },
+      "zipzstd": {
+        "case": "silesia",
+        "key": "zipzstd",
+        "archive_bytes": 61405942
+      },
+      "aca7": {
+        "files": 12,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 211938580,
+        "archive_bytes": 52250666,
+        "solid_groups": 2,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 2
+        },
+        "unique_bytes": 211938580,
+        "extents": 207,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "silesia",
+        "key": "aca7"
+      },
+      "aca8": {
+        "files": 12,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 211938580,
+        "archive_bytes": 52335793,
+        "solid_groups": 4,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 4
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 211938580,
+        "extents": 207,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "silesia",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 12,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 211938580,
+        "archive_bytes": 48471383,
+        "solid_groups": 4,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 4
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 211938580,
+        "extents": 207,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "silesia",
+        "key": "deep8"
+      }
+    },
+    "sqlite": {
+      "zstd22": {
+        "case": "sqlite",
+        "key": "zstd22",
+        "archive_bytes": 8068196
+      },
+      "long19": {
+        "case": "sqlite",
+        "key": "long19",
+        "archive_bytes": 8076876
+      },
+      "zstd19": {
+        "case": "sqlite",
+        "key": "zstd19",
+        "archive_bytes": 8089649
+      },
+      "zstd6": {
+        "case": "sqlite",
+        "key": "zstd6",
+        "archive_bytes": 9652692
+      },
+      "xz9e": {
+        "case": "sqlite",
+        "key": "xz9e",
+        "archive_bytes": 5758284
+      },
+      "xz6": {
+        "case": "sqlite",
+        "key": "xz6",
+        "archive_bytes": 5764728
+      },
+      "zip": {
+        "case": "sqlite",
+        "key": "zip",
+        "archive_bytes": 11714684
+      },
+      "zipzstd": {
+        "case": "sqlite",
+        "key": "zipzstd",
+        "archive_bytes": 9830021
+      },
+      "aca7": {
+        "files": 2,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 25710592,
+        "archive_bytes": 8063000,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 1
+        },
+        "unique_bytes": 25710592,
+        "extents": 25,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "sqlite",
+        "key": "aca7"
+      },
+      "aca8": {
+        "files": 2,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 25710592,
+        "archive_bytes": 7435535,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_zstd": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 25710592,
+        "extents": 25,
+        "program_blocks": 25,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "sqlite",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 2,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 25710592,
+        "archive_bytes": 5307985,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_lzma2": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 25710592,
+        "extents": 25,
+        "program_blocks": 25,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "sqlite",
+        "key": "deep8"
+      },
+      "no_evolve": {
+        "files": 2,
+        "directories": 1,
+        "skipped_links": 0,
+        "logical_bytes": 25710592,
+        "archive_bytes": 8063000,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 25710592,
+        "extents": 25,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "sqlite",
+        "key": "no_evolve"
+      }
+    },
+    "cpython": {
+      "zstd22": {
+        "case": "cpython",
+        "key": "zstd22",
+        "archive_bytes": 3557316
+      },
+      "long19": {
+        "case": "cpython",
+        "key": "long19",
+        "archive_bytes": 3590016
+      },
+      "zstd19": {
+        "case": "cpython",
+        "key": "zstd19",
+        "archive_bytes": 3625394
+      },
+      "zstd6": {
+        "case": "cpython",
+        "key": "zstd6",
+        "archive_bytes": 4542724
+      },
+      "xz9e": {
+        "case": "cpython",
+        "key": "xz9e",
+        "archive_bytes": 3429892
+      },
+      "xz6": {
+        "case": "cpython",
+        "key": "xz6",
+        "archive_bytes": 3531432
+      },
+      "zip": {
+        "case": "cpython",
+        "key": "zip",
+        "archive_bytes": 5674894
+      },
+      "zipzstd": {
+        "case": "cpython",
+        "key": "zipzstd",
+        "archive_bytes": 5600666
+      },
+      "aca7": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 3667869,
+        "solid_groups": 2,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 2
+        },
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "aca7"
+      },
+      "aca8": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 3667869,
+        "solid_groups": 2,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 2
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 2,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 3534076,
+        "solid_groups": 2,
+        "long_range": true,
+        "solid_methods": {
+          "lzma2": 2
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 2,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "deep8"
+      },
+      "file_plain": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 4939022,
+        "solid_groups": 958,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 958
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 0,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "file_plain"
+      },
+      "file_dict": {
+        "files": 959,
+        "directories": 57,
+        "skipped_links": 0,
+        "logical_bytes": 26921242,
+        "archive_bytes": 4472605,
+        "solid_groups": 958,
+        "long_range": true,
+        "solid_methods": {
+          "dict_zstd": 950,
+          "zstd": 8
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 2,
+        "dictionary_count": 2,
+        "dictionary_groups": 950,
+        "dictionary_bytes": 87752,
+        "dictionary_saved_bytes": 466417,
+        "unique_bytes": 26919926,
+        "extents": 961,
+        "program_blocks": 0,
+        "references": 1,
+        "exact_shared_bytes": 1316,
+        "chunk_references": 0,
+        "chunk_shared_bytes": 0,
+        "case": "cpython",
+        "key": "file_dict"
+      }
+    },
+    "cldr": {
+      "zstd22": {
+        "case": "cldr",
+        "key": "zstd22",
+        "archive_bytes": 573075
+      },
+      "long19": {
+        "case": "cldr",
+        "key": "long19",
+        "archive_bytes": 582958
+      },
+      "zstd19": {
+        "case": "cldr",
+        "key": "zstd19",
+        "archive_bytes": 618671
+      },
+      "zstd6": {
+        "case": "cldr",
+        "key": "zstd6",
+        "archive_bytes": 802835
+      },
+      "xz9e": {
+        "case": "cldr",
+        "key": "xz9e",
+        "archive_bytes": 539856
+      },
+      "xz6": {
+        "case": "cldr",
+        "key": "xz6",
+        "archive_bytes": 623208
+      },
+      "zip": {
+        "case": "cldr",
+        "key": "zip",
+        "archive_bytes": 4228667
+      },
+      "zipzstd": {
+        "case": "cldr",
+        "key": "zipzstd",
+        "archive_bytes": 4175404
+      },
+      "aca7": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 574459,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 1
+        },
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "aca7"
+      },
+      "aca8": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 518252,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_zstd": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 29,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "aca8"
+      },
+      "deep8": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 480089,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "mapped_lzma2": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 29,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "deep8"
+      },
+      "file_plain": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 3161780,
+        "solid_groups": 1450,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 967,
+          "mapped_zstd": 483
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 0,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 483,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "file_plain"
+      },
+      "file_dict": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 2704671,
+        "solid_groups": 1450,
+        "long_range": true,
+        "solid_methods": {
+          "dict_zstd": 1080,
+          "dict_mapped": 370
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 1,
+        "dictionary_groups": 1450,
+        "dictionary_bytes": 18186,
+        "dictionary_saved_bytes": 457109,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 370,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "file_dict"
+      },
+      "no_evolve": {
+        "files": 1450,
+        "directories": 727,
+        "skipped_links": 0,
+        "logical_bytes": 32692659,
+        "archive_bytes": 574459,
+        "solid_groups": 1,
+        "long_range": true,
+        "solid_methods": {
+          "zstd": 1
+        },
+        "group_mib": 64,
+        "dictionaries_tried": 1,
+        "dictionary_count": 0,
+        "dictionary_groups": 0,
+        "dictionary_bytes": 0,
+        "dictionary_saved_bytes": 0,
+        "unique_bytes": 29663822,
+        "extents": 1518,
+        "program_blocks": 0,
+        "references": 0,
+        "exact_shared_bytes": 0,
+        "chunk_references": 68,
+        "chunk_shared_bytes": 3028837,
+        "case": "cldr",
+        "key": "no_evolve"
+      }
+    }
+  },
+  "totals": {
+    "aca8": {
+      "case": "ALL",
+      "key": "aca8",
+      "label": "ACA 0.8",
+      "bytes_in": 1297263073,
+      "archive_bytes": 290192573,
+      "stored_pct": 22.3696009729863,
+      "restore_s": 2.9854493999882834,
+      "mib_s": 414.39874155870854
+    },
+    "deep8": {
+      "case": "ALL",
+      "key": "deep8",
+      "label": "ACA 0.8 Deep",
+      "bytes_in": 1297263073,
+      "archive_bytes": 277793496,
+      "stored_pct": 21.413813572723193,
+      "restore_s": 6.261176900006831,
+      "mib_s": 197.59327904327324
+    },
+    "aca7": {
+      "case": "ALL",
+      "key": "aca7",
+      "label": "ACA 0.7",
+      "bytes_in": 1297263073,
+      "archive_bytes": 287022538,
+      "stored_pct": 22.125237661798455,
+      "restore_s": 2.9694403000030434,
+      "mib_s": 416.63288342287206
+    },
+    "zstd6": {
+      "case": "ALL",
+      "key": "zstd6",
+      "label": "TAR + Zstd 6",
+      "bytes_in": 1297263073,
+      "archive_bytes": 362035305,
+      "stored_pct": 27.90762433118298,
+      "restore_s": 2.9228583999793045,
+      "mib_s": 423.2728052618307
+    },
+    "zstd19": {
+      "case": "ALL",
+      "key": "zstd19",
+      "label": "TAR + Zstd 19",
+      "bytes_in": 1297263073,
+      "archive_bytes": 300449118,
+      "stored_pct": 23.16023050784858,
+      "restore_s": 2.8671094000019366,
+      "mib_s": 431.50305821658236
+    },
+    "long19": {
+      "case": "ALL",
+      "key": "long19",
+      "label": "TAR + Zstd 19 LDM",
+      "bytes_in": 1297263073,
+      "archive_bytes": 294417313,
+      "stored_pct": 22.695266606112668,
+      "restore_s": 2.8662629000027664,
+      "mib_s": 431.63049500489024
+    },
+    "zstd22": {
+      "case": "ALL",
+      "key": "zstd22",
+      "label": "TAR + Zstd 22",
+      "bytes_in": 1297263073,
+      "archive_bytes": 278156751,
+      "stored_pct": 21.44181521769101,
+      "restore_s": 3.0552112000004854,
+      "mib_s": 404.9364817535854
+    },
+    "xz6": {
+      "case": "ALL",
+      "key": "xz6",
+      "label": "TAR + XZ 6",
+      "bytes_in": 1297263073,
+      "archive_bytes": 289286304,
+      "stored_pct": 22.299740894574896,
+      "restore_s": 10.970842999988236,
+      "mib_s": 112.76858800583263
+    },
+    "xz9e": {
+      "case": "ALL",
+      "key": "xz9e",
+      "label": "TAR + XZ 9e",
+      "bytes_in": 1297263073,
+      "archive_bytes": 269910144,
+      "stored_pct": 20.806122491085507,
+      "restore_s": 11.471957600006135,
+      "mib_s": 107.84266447617314
+    },
+    "zip": {
+      "case": "ALL",
+      "key": "zip",
+      "label": "ZIP Deflate 6",
+      "bytes_in": 1297263073,
+      "archive_bytes": 416804851,
+      "stored_pct": 32.12955488173369,
+      "restore_s": 3.168838700003107,
+      "mib_s": 390.4163611549976
+    },
+    "zipzstd": {
+      "case": "ALL",
+      "key": "zipzstd",
+      "label": "ZIP Zstd 6",
+      "bytes_in": 1297263073,
+      "archive_bytes": 366912010,
+      "stored_pct": 28.283546925566423,
+      "restore_s": 3.733109999986482,
+      "mib_s": 331.40370210007904
+    }
+  },
+  "summary": {
+    "enwik9": {
+      "zstd22": {
+        "case": "enwik9",
+        "key": "zstd22",
+        "label": "TAR + Zstd 22",
+        "bytes_in": 1000000000,
+        "archive_bytes": 213674948,
+        "stored_pct": 21.3674948,
+        "restore_s": 1.4505821999919135,
+        "mib_s": 657.4424506322815,
+        "min_s": 1.4133399999991525,
+        "max_s": 1.4645037000009324
+      },
+      "long19": {
+        "case": "enwik9",
+        "key": "long19",
+        "label": "TAR + Zstd 19 LDM",
+        "bytes_in": 1000000000,
+        "archive_bytes": 229572820,
+        "stored_pct": 22.957282,
+        "restore_s": 1.2684819999994943,
+        "mib_s": 751.8232946203653,
+        "min_s": 1.2320074000017485,
+        "max_s": 1.2693596999888541
+      },
+      "zstd19": {
+        "case": "enwik9",
+        "key": "zstd19",
+        "label": "TAR + Zstd 19",
+        "bytes_in": 1000000000,
+        "archive_bytes": 235273643,
+        "stored_pct": 23.5273643,
+        "restore_s": 1.3055178999929922,
+        "mib_s": 730.4950138265965,
+        "min_s": 1.2780153999920003,
+        "max_s": 1.3200221000006422
+      },
+      "zstd6": {
+        "case": "enwik9",
+        "key": "zstd6",
+        "label": "TAR + Zstd 6",
+        "bytes_in": 1000000000,
+        "archive_bytes": 285805577,
+        "stored_pct": 28.5805577,
+        "restore_s": 1.3545250999886775,
+        "mib_s": 704.0654443496261,
+        "min_s": 1.3492818999948213,
+        "max_s": 1.415311799995834
+      },
+      "xz9e": {
+        "case": "enwik9",
+        "key": "xz9e",
+        "label": "TAR + XZ 9e",
+        "bytes_in": 1000000000,
+        "archive_bytes": 211773576,
+        "stored_pct": 21.1773576,
+        "restore_s": 8.16762259999814,
+        "mib_s": 116.76277946614076,
+        "min_s": 8.046606700008851,
+        "max_s": 8.189535600002273
+      },
+      "xz6": {
+        "case": "enwik9",
+        "key": "xz6",
+        "label": "TAR + XZ 6",
+        "bytes_in": 1000000000,
+        "archive_bytes": 230153820,
+        "stored_pct": 23.015382,
+        "restore_s": 7.697245199989993,
+        "mib_s": 123.89813389438208,
+        "min_s": 7.669129800007795,
+        "max_s": 7.750951399997575
+      },
+      "zip": {
+        "case": "enwik9",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 1000000000,
+        "archive_bytes": 326334658,
+        "stored_pct": 32.6334658,
+        "restore_s": 1.5647934000007808,
+        "mib_s": 609.4570161184052,
+        "min_s": 1.5470388999965508,
+        "max_s": 1.6231637000018964
+      },
+      "zipzstd": {
+        "case": "enwik9",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 1000000000,
+        "archive_bytes": 285899977,
+        "stored_pct": 28.5899977,
+        "restore_s": 1.8954744999937247,
+        "mib_s": 503.13223227714604,
+        "min_s": 1.3711595000058878,
+        "max_s": 1.91351840000425
+      },
+      "aca7": {
+        "case": "enwik9",
+        "key": "aca7",
+        "label": "ACA 0.7",
+        "bytes_in": 1000000000,
+        "archive_bytes": 222466544,
+        "stored_pct": 22.2466544,
+        "restore_s": 1.223167400006787,
+        "mib_s": 779.6760413995324,
+        "min_s": 1.2217454999918118,
+        "max_s": 1.652095299999928,
+        "peak_mib": 1283.45703125
+      },
+      "aca7_new": {
+        "case": "enwik9",
+        "key": "aca7_new",
+        "label": "ACA 0.7 → 0.8",
+        "bytes_in": 1000000000,
+        "archive_bytes": 222466544,
+        "stored_pct": 22.2466544,
+        "restore_s": 3.009113600011915,
+        "mib_s": 316.92865181376794,
+        "min_s": 2.9862151999986963,
+        "max_s": 3.063707900000736,
+        "peak_mib": 413.53515625
+      },
+      "aca8": {
+        "case": "enwik9",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 1000000000,
+        "archive_bytes": 226235124,
+        "stored_pct": 22.6235124,
+        "restore_s": 1.5341725000034785,
+        "mib_s": 621.6213081671635,
+        "min_s": 1.3393343999923673,
+        "max_s": 1.5348252999974648,
+        "peak_mib": 509.92578125
+      },
+      "deep8": {
+        "case": "enwik9",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 1000000000,
+        "archive_bytes": 219999963,
+        "stored_pct": 21.9999963,
+        "restore_s": 3.9830294999992475,
+        "mib_s": 239.43440951326878,
+        "min_s": 3.9791448000032688,
+        "max_s": 3.994351599991205,
+        "peak_mib": 506.4453125
+      },
+      "aca8_one": {
+        "case": "enwik9",
+        "key": "aca8_one",
+        "label": "ACA 0.8 / 1 MiB",
+        "bytes_in": 1000000000,
+        "archive_bytes": 226235124,
+        "stored_pct": 22.6235124,
+        "restore_s": 5.401103900003363,
+        "mib_s": 176.57025935117747,
+        "min_s": 5.301300499995705,
+        "max_s": 5.423507899991819,
+        "peak_mib": 188.87109375
+      },
+      "aca8_full": {
+        "case": "enwik9",
+        "key": "aca8_full",
+        "label": "ACA 0.8 / 0 MiB",
+        "bytes_in": 1000000000,
+        "archive_bytes": 226235124,
+        "stored_pct": 22.6235124,
+        "restore_s": 1.3713728000002448,
+        "mib_s": 695.4158026220731,
+        "min_s": 1.313328599993838,
+        "max_s": 1.7008414000010816,
+        "peak_mib": 669.38671875
+      }
+    },
+    "silesia": {
+      "zstd22": {
+        "case": "silesia",
+        "key": "zstd22",
+        "label": "TAR + Zstd 22",
+        "bytes_in": 211938580,
+        "archive_bytes": 52283216,
+        "stored_pct": 24.669041379818626,
+        "restore_s": 0.289145799994003,
+        "mib_s": 699.0258215952068,
+        "min_s": 0.2841143999976339,
+        "max_s": 0.2899042999924859
+      },
+      "long19": {
+        "case": "silesia",
+        "key": "long19",
+        "label": "TAR + Zstd 19 LDM",
+        "bytes_in": 211938580,
+        "archive_bytes": 52594643,
+        "stored_pct": 24.8159834797421,
+        "restore_s": 0.295107600002666,
+        "mib_s": 684.9040160259694,
+        "min_s": 0.29172389999439474,
+        "max_s": 0.30484399999841116
+      },
+      "zstd19": {
+        "case": "silesia",
+        "key": "zstd19",
+        "label": "TAR + Zstd 19",
+        "bytes_in": 211938580,
+        "archive_bytes": 52841761,
+        "stored_pct": 24.932582354755798,
+        "restore_s": 0.2692772000009427,
+        "mib_s": 750.6033945722243,
+        "min_s": 0.268540099990787,
+        "max_s": 0.27130759999272414
+      },
+      "zstd6": {
+        "case": "silesia",
+        "key": "zstd6",
+        "label": "TAR + Zstd 6",
+        "bytes_in": 211938580,
+        "archive_bytes": 61231477,
+        "stored_pct": 28.891142424375968,
+        "restore_s": 0.2668880999990506,
+        "mib_s": 757.3225647840062,
+        "min_s": 0.2613244999956805,
+        "max_s": 0.27418970000871923
+      },
+      "xz9e": {
+        "case": "silesia",
+        "key": "xz9e",
+        "label": "TAR + XZ 9e",
+        "bytes_in": 211938580,
+        "archive_bytes": 48408536,
+        "stored_pct": 22.840832471369772,
+        "restore_s": 1.6990004000108456,
+        "mib_s": 118.96429241589412,
+        "min_s": 1.6985219000052894,
+        "max_s": 1.7175120000028983
+      },
+      "xz6": {
+        "case": "silesia",
+        "key": "xz6",
+        "label": "TAR + XZ 6",
+        "bytes_in": 211938580,
+        "archive_bytes": 49213116,
+        "stored_pct": 23.2204613242195,
+        "restore_s": 1.6837761999922805,
+        "mib_s": 120.03993191169823,
+        "min_s": 1.6619721000024583,
+        "max_s": 1.7089550999953644
+      },
+      "zip": {
+        "case": "silesia",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 211938580,
+        "archive_bytes": 68851948,
+        "stored_pct": 32.48674592422012,
+        "restore_s": 0.3146363999985624,
+        "mib_s": 642.3935069258828,
+        "min_s": 0.31266429999959655,
+        "max_s": 0.31672850000904873
+      },
+      "zipzstd": {
+        "case": "silesia",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 211938580,
+        "archive_bytes": 61405942,
+        "stored_pct": 28.973461084810513,
+        "restore_s": 0.3740507000038633,
+        "mib_s": 540.3555731870673,
+        "min_s": 0.3733080000092741,
+        "max_s": 0.3829486999893561
+      },
+      "aca7": {
+        "case": "silesia",
+        "key": "aca7",
+        "label": "ACA 0.7",
+        "bytes_in": 211938580,
+        "archive_bytes": 52250666,
+        "stored_pct": 24.65368315669568,
+        "restore_s": 0.3662683000002289,
+        "mib_s": 551.8369468542186,
+        "min_s": 0.34943940000084694,
+        "max_s": 0.36909429999650456,
+        "peak_mib": 479.69140625
+      },
+      "aca7_new": {
+        "case": "silesia",
+        "key": "aca7_new",
+        "label": "ACA 0.7 → 0.8",
+        "bytes_in": 211938580,
+        "archive_bytes": 52250666,
+        "stored_pct": 24.65368315669568,
+        "restore_s": 0.3513964000012493,
+        "mib_s": 575.1919496070328,
+        "min_s": 0.3420654000074137,
+        "max_s": 0.36633309999888297,
+        "peak_mib": 483.21484375
+      },
+      "aca8": {
+        "case": "silesia",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 211938580,
+        "archive_bytes": 52335793,
+        "stored_pct": 24.693849038716785,
+        "restore_s": 0.23198949999641627,
+        "mib_s": 871.2479677085973,
+        "min_s": 0.23039060000155587,
+        "max_s": 0.23261859999911394,
+        "peak_mib": 491.0078125
+      },
+      "deep8": {
+        "case": "silesia",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 211938580,
+        "archive_bytes": 48471383,
+        "stored_pct": 22.870485873784755,
+        "restore_s": 0.8779004000098212,
+        "mib_s": 230.2315620306702,
+        "min_s": 0.8723124999960419,
+        "max_s": 0.8868539999966742,
+        "peak_mib": 437.515625
+      },
+      "aca8_one": {
+        "case": "silesia",
+        "key": "aca8_one",
+        "label": "ACA 0.8 / 1 MiB",
+        "bytes_in": 211938580,
+        "archive_bytes": 52335793,
+        "stored_pct": 24.693849038716785,
+        "restore_s": 0.5598104999953648,
+        "mib_s": 361.0514279444292,
+        "min_s": 0.5583476000028895,
+        "max_s": 0.5746960999967996,
+        "peak_mib": 189.83203125
+      },
+      "aca8_full": {
+        "case": "silesia",
+        "key": "aca8_full",
+        "label": "ACA 0.8 / 0 MiB",
+        "bytes_in": 211938580,
+        "archive_bytes": 52335793,
+        "stored_pct": 24.693849038716785,
+        "restore_s": 0.22831500000029337,
+        "mib_s": 885.2698263423412,
+        "min_s": 0.22405009999056347,
+        "max_s": 0.22952920000534505,
+        "peak_mib": 492.796875
+      }
+    },
+    "sqlite": {
+      "zstd22": {
+        "case": "sqlite",
+        "key": "zstd22",
+        "label": "TAR + Zstd 22",
+        "bytes_in": 25710592,
+        "archive_bytes": 8068196,
+        "stored_pct": 31.380825459017046,
+        "restore_s": 0.06358190000173636,
+        "mib_s": 385.6369697874772,
+        "min_s": 0.059593099998892285,
+        "max_s": 0.0642875999910757
+      },
+      "long19": {
+        "case": "sqlite",
+        "key": "long19",
+        "label": "TAR + Zstd 19 LDM",
+        "bytes_in": 25710592,
+        "archive_bytes": 8076876,
+        "stored_pct": 31.41458586406723,
+        "restore_s": 0.06185209999966901,
+        "mib_s": 396.4219686984147,
+        "min_s": 0.05988130001060199,
+        "max_s": 0.07176479999907315
+      },
+      "zstd19": {
+        "case": "sqlite",
+        "key": "zstd19",
+        "label": "TAR + Zstd 19",
+        "bytes_in": 25710592,
+        "archive_bytes": 8089649,
+        "stored_pct": 31.464265778088656,
+        "restore_s": 0.05796010000631213,
+        "mib_s": 423.04156216655434,
+        "min_s": 0.05678559999796562,
+        "max_s": 0.06506700000318233
+      },
+      "zstd6": {
+        "case": "sqlite",
+        "key": "zstd6",
+        "label": "TAR + Zstd 6",
+        "bytes_in": 25710592,
+        "archive_bytes": 9652692,
+        "stored_pct": 37.54363960191971,
+        "restore_s": 0.05013259999395814,
+        "mib_s": 489.0935489672396,
+        "min_s": 0.049990300001809373,
+        "max_s": 0.053446600009920076
+      },
+      "xz9e": {
+        "case": "sqlite",
+        "key": "xz9e",
+        "label": "TAR + XZ 9e",
+        "bytes_in": 25710592,
+        "archive_bytes": 5758284,
+        "stored_pct": 22.39654380575912,
+        "restore_s": 0.2484925999888219,
+        "mib_s": 98.67308423310384,
+        "min_s": 0.24539339999319054,
+        "max_s": 0.25165479999850504
+      },
+      "xz6": {
+        "case": "sqlite",
+        "key": "xz6",
+        "label": "TAR + XZ 6",
+        "bytes_in": 25710592,
+        "archive_bytes": 5764728,
+        "stored_pct": 22.421607406006054,
+        "restore_s": 0.24896369999623857,
+        "mib_s": 98.48637070532953,
+        "min_s": 0.24371749999409076,
+        "max_s": 0.25199099999736063
+      },
+      "zip": {
+        "case": "sqlite",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 25710592,
+        "archive_bytes": 11714684,
+        "stored_pct": 45.56364940955074,
+        "restore_s": 0.055912100011482835,
+        "mib_s": 438.53711888776047,
+        "min_s": 0.05577949999133125,
+        "max_s": 0.05605670000659302
+      },
+      "zipzstd": {
+        "case": "sqlite",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 25710592,
+        "archive_bytes": 9830021,
+        "stored_pct": 38.23335145297315,
+        "restore_s": 0.058129299999563955,
+        "mib_s": 421.81019296953394,
+        "min_s": 0.05673350000870414,
+        "max_s": 0.059613800010993145
+      },
+      "aca7": {
+        "case": "sqlite",
+        "key": "aca7",
+        "label": "ACA 0.7",
+        "bytes_in": 25710592,
+        "archive_bytes": 8063000,
+        "stored_pct": 31.360615889357973,
+        "restore_s": 0.09109560000069905,
+        "mib_s": 269.1626296968442,
+        "min_s": 0.08816050000314135,
+        "max_s": 0.09335540000756737
+      },
+      "aca7_new": {
+        "case": "sqlite",
+        "key": "aca7_new",
+        "label": "ACA 0.7 → 0.8",
+        "bytes_in": 25710592,
+        "archive_bytes": 8063000,
+        "stored_pct": 31.360615889357973,
+        "restore_s": 0.08944340000743978,
+        "mib_s": 274.1346063316075,
+        "min_s": 0.08910759999707807,
+        "max_s": 0.0987641999963671
+      },
+      "aca8": {
+        "case": "sqlite",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 25710592,
+        "archive_bytes": 7435535,
+        "stored_pct": 28.920123659540785,
+        "restore_s": 0.09808490000432357,
+        "mib_s": 249.9827317856182,
+        "min_s": 0.09483959998760838,
+        "max_s": 0.09936120000202209
+      },
+      "deep8": {
+        "case": "sqlite",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 25710592,
+        "archive_bytes": 5307985,
+        "stored_pct": 20.64512944703879,
+        "restore_s": 0.33250540000153705,
+        "mib_s": 73.74175351704561,
+        "min_s": 0.260722099992563,
+        "max_s": 0.3355619000067236
+      },
+      "no_evolve": {
+        "case": "sqlite",
+        "key": "no_evolve",
+        "label": "ACA without search",
+        "bytes_in": 25710592,
+        "archive_bytes": 8063000,
+        "stored_pct": 31.360615889357973,
+        "restore_s": 0.09417070000199601,
+        "mib_s": 260.373250379155,
+        "min_s": 0.0857181000028504,
+        "max_s": 0.09797950000211131
+      }
+    },
+    "cpython": {
+      "zstd22": {
+        "case": "cpython",
+        "key": "zstd22",
+        "label": "TAR + Zstd 22",
+        "bytes_in": 26921242,
+        "archive_bytes": 3557316,
+        "stored_pct": 13.213788576321999,
+        "restore_s": 0.4038695000053849,
+        "mib_s": 63.57027965918423,
+        "min_s": 0.3948624999902677,
+        "max_s": 0.4543142999900738
+      },
+      "long19": {
+        "case": "cpython",
+        "key": "long19",
+        "label": "TAR + Zstd 19 LDM",
+        "bytes_in": 26921242,
+        "archive_bytes": 3590016,
+        "stored_pct": 13.335253997568167,
+        "restore_s": 0.3913674999930663,
+        "mib_s": 65.60099410812622,
+        "min_s": 0.3897029000072507,
+        "max_s": 0.4143430999974953
+      },
+      "zstd19": {
+        "case": "cpython",
+        "key": "zstd19",
+        "label": "TAR + Zstd 19",
+        "bytes_in": 26921242,
+        "archive_bytes": 3625394,
+        "stored_pct": 13.46666695392434,
+        "restore_s": 0.40739860000030603,
+        "mib_s": 63.019600610159046,
+        "min_s": 0.39498170001024846,
+        "max_s": 0.4520522999955574
+      },
+      "zstd6": {
+        "case": "cpython",
+        "key": "zstd6",
+        "label": "TAR + Zstd 6",
+        "bytes_in": 26921242,
+        "archive_bytes": 4542724,
+        "stored_pct": 16.874124901072545,
+        "restore_s": 0.398860400004196,
+        "mib_s": 64.36862887588524,
+        "min_s": 0.3858187000005273,
+        "max_s": 0.4040772000007564
+      },
+      "xz9e": {
+        "case": "cpython",
+        "key": "xz9e",
+        "label": "TAR + XZ 9e",
+        "bytes_in": 26921242,
+        "archive_bytes": 3429892,
+        "stored_pct": 12.740467174582808,
+        "restore_s": 0.5053271000069799,
+        "mib_s": 50.806887382059266,
+        "min_s": 0.5006730000022799,
+        "max_s": 0.5443749999976717
+      },
+      "xz6": {
+        "case": "cpython",
+        "key": "xz6",
+        "label": "TAR + XZ 6",
+        "bytes_in": 26921242,
+        "archive_bytes": 3531432,
+        "stored_pct": 13.11764145205485,
+        "restore_s": 0.49980580000556074,
+        "mib_s": 51.36814550945904,
+        "min_s": 0.4926307999994606,
+        "max_s": 0.5025066999951378
+      },
+      "zip": {
+        "case": "cpython",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 26921242,
+        "archive_bytes": 5674894,
+        "stored_pct": 21.07961438034694,
+        "restore_s": 0.39754309999989346,
+        "mib_s": 64.58192095690784,
+        "min_s": 0.3909811999910744,
+        "max_s": 0.4059427999891341
+      },
+      "zipzstd": {
+        "case": "cpython",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 26921242,
+        "archive_bytes": 5600666,
+        "stored_pct": 20.803891588657017,
+        "restore_s": 0.5182039999926928,
+        "mib_s": 49.544382253937165,
+        "min_s": 0.4835713999927975,
+        "max_s": 0.5988511000032304
+      },
+      "aca7": {
+        "case": "cpython",
+        "key": "aca7",
+        "label": "ACA 0.7",
+        "bytes_in": 26921242,
+        "archive_bytes": 3667869,
+        "stored_pct": 13.624441992683696,
+        "restore_s": 0.43478769999637734,
+        "mib_s": 59.049731768794615,
+        "min_s": 0.43229969999811146,
+        "max_s": 0.4359444000001531
+      },
+      "aca7_new": {
+        "case": "cpython",
+        "key": "aca7_new",
+        "label": "ACA 0.7 → 0.8",
+        "bytes_in": 26921242,
+        "archive_bytes": 3667869,
+        "stored_pct": 13.624441992683696,
+        "restore_s": 0.2693689000006998,
+        "mib_s": 95.31203142267177,
+        "min_s": 0.2398683999927016,
+        "max_s": 0.27779320000263397
+      },
+      "aca8": {
+        "case": "cpython",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 26921242,
+        "archive_bytes": 3667869,
+        "stored_pct": 13.624441992683696,
+        "restore_s": 0.2944239999924321,
+        "mib_s": 87.20110134301945,
+        "min_s": 0.2860823000082746,
+        "max_s": 0.33101239999814425
+      },
+      "deep8": {
+        "case": "cpython",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 26921242,
+        "archive_bytes": 3534076,
+        "stored_pct": 13.127462692843071,
+        "restore_s": 0.3202504999935627,
+        "mib_s": 80.16879618196786,
+        "min_s": 0.31636140000773594,
+        "max_s": 0.3209370999975363
+      },
+      "file_plain": {
+        "case": "cpython",
+        "key": "file_plain",
+        "label": "ACA file frames",
+        "bytes_in": 26921242,
+        "archive_bytes": 4939022,
+        "stored_pct": 18.346189228565308,
+        "restore_s": 0.2533089999924414,
+        "mib_s": 101.35485538185902,
+        "min_s": 0.24180360000173096,
+        "max_s": 0.2603039999958128
+      },
+      "file_dict": {
+        "case": "cpython",
+        "key": "file_dict",
+        "label": "ACA file frames + dict",
+        "bytes_in": 26921242,
+        "archive_bytes": 4472605,
+        "stored_pct": 16.613665149624225,
+        "restore_s": 0.256290600009379,
+        "mib_s": 100.17572653939582,
+        "min_s": 0.248222900001565,
+        "max_s": 0.2580548000114504
+      }
+    },
+    "cldr": {
+      "zstd22": {
+        "case": "cldr",
+        "key": "zstd22",
+        "label": "TAR + Zstd 22",
+        "bytes_in": 32692659,
+        "archive_bytes": 573075,
+        "stored_pct": 1.7529164574836205,
+        "restore_s": 0.8480318000074476,
+        "mib_s": 36.765306705543146,
+        "min_s": 0.8158848000020953,
+        "max_s": 0.850882200000342
+      },
+      "long19": {
+        "case": "cldr",
+        "key": "long19",
+        "label": "TAR + Zstd 19 LDM",
+        "bytes_in": 32692659,
+        "archive_bytes": 582958,
+        "stored_pct": 1.7831464855764714,
+        "restore_s": 0.8494537000078708,
+        "mib_s": 36.703765282367655,
+        "min_s": 0.8155727999983355,
+        "max_s": 0.8839654000039445
+      },
+      "zstd19": {
+        "case": "cldr",
+        "key": "zstd19",
+        "label": "TAR + Zstd 19",
+        "bytes_in": 32692659,
+        "archive_bytes": 618671,
+        "stored_pct": 1.8923850764173082,
+        "restore_s": 0.8269556000013836,
+        "mib_s": 37.70232552180005,
+        "min_s": 0.8129778000002261,
+        "max_s": 1.2620831999956863
+      },
+      "zstd6": {
+        "case": "cldr",
+        "key": "zstd6",
+        "label": "TAR + Zstd 6",
+        "bytes_in": 32692659,
+        "archive_bytes": 802835,
+        "stored_pct": 2.4557041995268722,
+        "restore_s": 0.8524521999934223,
+        "mib_s": 36.57465981502331,
+        "min_s": 0.8523624000081327,
+        "max_s": 0.8725083000026643
+      },
+      "xz9e": {
+        "case": "cldr",
+        "key": "xz9e",
+        "label": "TAR + XZ 9e",
+        "bytes_in": 32692659,
+        "archive_bytes": 539856,
+        "stored_pct": 1.6513064905488415,
+        "restore_s": 0.851514900001348,
+        "mib_s": 36.61491915558762,
+        "min_s": 0.8301494999905117,
+        "max_s": 0.8876976000028662
+      },
+      "xz6": {
+        "case": "cldr",
+        "key": "xz6",
+        "label": "TAR + XZ 6",
+        "bytes_in": 32692659,
+        "archive_bytes": 623208,
+        "stored_pct": 1.9062628096417609,
+        "restore_s": 0.8410521000041626,
+        "mib_s": 37.07041362024223,
+        "min_s": 0.8383205999998609,
+        "max_s": 0.9047616999887396
+      },
+      "zip": {
+        "case": "cldr",
+        "key": "zip",
+        "label": "ZIP Deflate 6",
+        "bytes_in": 32692659,
+        "archive_bytes": 4228667,
+        "stored_pct": 12.934607123880625,
+        "restore_s": 0.8359536999923876,
+        "mib_s": 37.296502454156915,
+        "min_s": 0.8031653000070946,
+        "max_s": 0.8959974000026705
+      },
+      "zipzstd": {
+        "case": "cldr",
+        "key": "zipzstd",
+        "label": "ZIP Zstd 6",
+        "bytes_in": 32692659,
+        "archive_bytes": 4175404,
+        "stored_pct": 12.771686756956662,
+        "restore_s": 0.887251499996637,
+        "mib_s": 35.14014822566748,
+        "min_s": 0.8739482999953907,
+        "max_s": 0.9114623999921605
+      },
+      "aca7": {
+        "case": "cldr",
+        "key": "aca7",
+        "label": "ACA 0.7",
+        "bytes_in": 32692659,
+        "archive_bytes": 574459,
+        "stored_pct": 1.7571498237570704,
+        "restore_s": 0.8541212999989511,
+        "mib_s": 36.50318663562883,
+        "min_s": 0.8532571000105236,
+        "max_s": 0.8900545000069542
+      },
+      "aca7_new": {
+        "case": "cldr",
+        "key": "aca7_new",
+        "label": "ACA 0.7 → 0.8",
+        "bytes_in": 32692659,
+        "archive_bytes": 574459,
+        "stored_pct": 1.7571498237570704,
+        "restore_s": 0.7871188999997685,
+        "mib_s": 39.610469553376,
+        "min_s": 0.7462227999931201,
+        "max_s": 1.014116100006504
+      },
+      "aca8": {
+        "case": "cldr",
+        "key": "aca8",
+        "label": "ACA 0.8",
+        "bytes_in": 32692659,
+        "archive_bytes": 518252,
+        "stored_pct": 1.5852243771300463,
+        "restore_s": 0.826778499991633,
+        "mib_s": 37.71040154484322,
+        "min_s": 0.8049793999962276,
+        "max_s": 1.2574943999934476
+      },
+      "deep8": {
+        "case": "cldr",
+        "key": "deep8",
+        "label": "ACA 0.8 Deep",
+        "bytes_in": 32692659,
+        "archive_bytes": 480089,
+        "stored_pct": 1.4684917491721918,
+        "restore_s": 0.7474911000026623,
+        "mib_s": 41.71039524512946,
+        "min_s": 0.6760042000096291,
+        "max_s": 0.7656547000078717
+      },
+      "file_plain": {
+        "case": "cldr",
+        "key": "file_plain",
+        "label": "ACA file frames",
+        "bytes_in": 32692659,
+        "archive_bytes": 3161780,
+        "stored_pct": 9.671223132997532,
+        "restore_s": 0.6041049999912502,
+        "mib_s": 51.61048033666203,
+        "min_s": 0.525880800007144,
+        "max_s": 0.6129254999978002
+      },
+      "file_dict": {
+        "case": "cldr",
+        "key": "file_dict",
+        "label": "ACA file frames + dict",
+        "bytes_in": 32692659,
+        "archive_bytes": 2704671,
+        "stored_pct": 8.273022393192306,
+        "restore_s": 0.6030008999950951,
+        "mib_s": 51.704979583913136,
+        "min_s": 0.5565409999981057,
+        "max_s": 0.6477681999967899
+      },
+      "no_evolve": {
+        "case": "cldr",
+        "key": "no_evolve",
+        "label": "ACA without search",
+        "bytes_in": 32692659,
+        "archive_bytes": 574459,
+        "stored_pct": 1.7571498237570704,
+        "restore_s": 0.7628510999929858,
+        "mib_s": 40.870556814579295,
+        "min_s": 0.7429617999878246,
+        "max_s": 0.777778000003309
+      }
+    }
+  },
+  "restore_runs": [
+    {
+      "case": "silesia",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 52841761,
+      "restore_s": 0.2692772000009427,
+      "mib_s": 750.6033945722243,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 285899977,
+      "restore_s": 1.3711595000058878,
+      "mib_s": 695.5239827329751,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 480089,
+      "restore_s": 0.6760042000096291,
+      "mib_s": 46.12123596700069,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106086136
+    },
+    {
+      "case": "cldr",
+      "key": "aca7_new",
+      "iteration": 1,
+      "archive_bytes": 574459,
+      "restore_s": 1.014116100006504,
+      "mib_s": 30.744161564073064,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 63586954
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 8089649,
+      "restore_s": 0.05678559999796562,
+      "mib_s": 431.79135645090355,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 61405942,
+      "restore_s": 0.3733080000092741,
+      "mib_s": 541.4306159969517,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 9652692,
+      "restore_s": 0.053446600009920076,
+      "mib_s": 458.76690463844284,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca7",
+      "iteration": 1,
+      "archive_bytes": 574459,
+      "restore_s": 0.8900545000069542,
+      "mib_s": 35.02948327668029,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca7",
+      "iteration": 1,
+      "archive_bytes": 52250666,
+      "restore_s": 0.36909429999650456,
+      "mib_s": 547.6117631822693,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "file_plain",
+      "iteration": 1,
+      "archive_bytes": 3161780,
+      "restore_s": 0.6129254999978002,
+      "mib_s": 50.86776324926853,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39426624
+    },
+    {
+      "case": "cldr",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 802835,
+      "restore_s": 0.8725083000026643,
+      "mib_s": 35.733928517622616,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 5674894,
+      "restore_s": 0.3909811999910744,
+      "mib_s": 65.66580966487221,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 285805577,
+      "restore_s": 1.3545250999886775,
+      "mib_s": 704.0654443496261,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 68851948,
+      "restore_s": 0.31672850000904873,
+      "mib_s": 638.1502782220005,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 52283216,
+      "restore_s": 0.289145799994003,
+      "mib_s": 699.0258215952068,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca7_new",
+      "iteration": 1,
+      "archive_bytes": 8063000,
+      "restore_s": 0.08944340000743978,
+      "mib_s": 274.1346063316075,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 70692458
+    },
+    {
+      "case": "sqlite",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 5758284,
+      "restore_s": 0.2484925999888219,
+      "mib_s": 98.67308423310384,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca7_new",
+      "iteration": 1,
+      "archive_bytes": 222466544,
+      "restore_s": 2.9862151999986963,
+      "mib_s": 319.358871526294,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483935870
+    },
+    {
+      "case": "silesia",
+      "key": "aca7_new",
+      "iteration": 1,
+      "archive_bytes": 52250666,
+      "restore_s": 0.36633309999888297,
+      "mib_s": 551.7393334160294,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534061523
+    },
+    {
+      "case": "cldr",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 623208,
+      "restore_s": 0.8383205999998609,
+      "mib_s": 37.19120014864577,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 229572820,
+      "restore_s": 1.2693596999888541,
+      "mib_s": 751.3034456778673,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "file_plain",
+      "iteration": 1,
+      "archive_bytes": 4939022,
+      "restore_s": 0.24180360000173096,
+      "mib_s": 106.17748065361077,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 18085036
+    },
+    {
+      "case": "cldr",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 539856,
+      "restore_s": 0.8876976000028662,
+      "mib_s": 35.1224890359363,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.2944239999924321,
+      "mib_s": 87.20110134301945,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "cpython",
+      "key": "file_dict",
+      "iteration": 1,
+      "archive_bytes": 4472605,
+      "restore_s": 0.248222900001565,
+      "mib_s": 103.43162158284089,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 18237462
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 226235124,
+      "restore_s": 1.3393343999923673,
+      "mib_s": 712.0509384450104,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 5307985,
+      "restore_s": 0.260722099992563,
+      "mib_s": 94.04469836158657,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111823580
+    },
+    {
+      "case": "cpython",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 4542724,
+      "restore_s": 0.3858187000005273,
+      "mib_s": 66.54446003037732,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca7_new",
+      "iteration": 1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.2398683999927016,
+      "mib_s": 107.03409478671807,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_full",
+      "iteration": 1,
+      "archive_bytes": 226235124,
+      "restore_s": 1.7008414000010816,
+      "mib_s": 560.7073748355629,
+      "verified": true,
+      "memory_mib": 0,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 685949198
+    },
+    {
+      "case": "cldr",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 4175404,
+      "restore_s": 0.9114623999921605,
+      "mib_s": 34.20673109894144,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 8076876,
+      "restore_s": 0.07176479999907315,
+      "mib_s": 341.66515130421425,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 5600666,
+      "restore_s": 0.5988511000032304,
+      "mib_s": 42.872254991297055,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 518252,
+      "restore_s": 1.2574943999934476,
+      "mib_s": 24.793867251806525,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129093640
+    },
+    {
+      "case": "sqlite",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 11714684,
+      "restore_s": 0.055912100011482835,
+      "mib_s": 438.53711888776047,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 213674948,
+      "restore_s": 1.4505821999919135,
+      "mib_s": 657.4424506322815,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_one",
+      "iteration": 1,
+      "archive_bytes": 52335793,
+      "restore_s": 0.5746960999967996,
+      "mib_s": 351.69958592504264,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 173370160
+    },
+    {
+      "case": "enwik9",
+      "key": "aca7",
+      "iteration": 1,
+      "archive_bytes": 222466544,
+      "restore_s": 1.223167400006787,
+      "mib_s": 779.6760413995324,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 219999963,
+      "restore_s": 3.994351599991205,
+      "mib_s": 238.75572606286082,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 510073168
+    },
+    {
+      "case": "cpython",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 3531432,
+      "restore_s": 0.4926307999994606,
+      "mib_s": 52.11630507305946,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_full",
+      "iteration": 1,
+      "archive_bytes": 52335793,
+      "restore_s": 0.22952920000534505,
+      "mib_s": 880.5867854586892,
+      "verified": true,
+      "memory_mib": 0,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 541129834
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 235273643,
+      "restore_s": 1.3200221000006422,
+      "mib_s": 722.468446858417,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 3590016,
+      "restore_s": 0.3913674999930663,
+      "mib_s": 65.60099410812622,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 211773576,
+      "restore_s": 8.189535600002273,
+      "mib_s": 116.45035359587243,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8868539999966742,
+      "mib_s": 227.90716442883416,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102
+    },
+    {
+      "case": "cpython",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 3429892,
+      "restore_s": 0.5053271000069799,
+      "mib_s": 50.806887382059266,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 573075,
+      "restore_s": 0.8158848000020953,
+      "mib_s": 38.21391111005814,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 4228667,
+      "restore_s": 0.8959974000026705,
+      "mib_s": 34.7971425176398,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd6",
+      "iteration": 1,
+      "archive_bytes": 61231477,
+      "restore_s": 0.2613244999956805,
+      "mib_s": 773.445966241023,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 5764728,
+      "restore_s": 0.25199099999736063,
+      "mib_s": 97.30320229792659,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "no_evolve",
+      "iteration": 1,
+      "archive_bytes": 574459,
+      "restore_s": 0.7628510999929858,
+      "mib_s": 40.870556814579295,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 63586954
+    },
+    {
+      "case": "sqlite",
+      "key": "zipzstd",
+      "iteration": 1,
+      "archive_bytes": 9830021,
+      "restore_s": 0.05673350000870414,
+      "mib_s": 432.18788275424885,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 3625394,
+      "restore_s": 0.4520522999955574,
+      "mib_s": 56.79452811413534,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 230153820,
+      "restore_s": 7.697245199989993,
+      "mib_s": 123.89813389438208,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca7",
+      "iteration": 1,
+      "archive_bytes": 3667869,
+      "restore_s": 0.43478769999637734,
+      "mib_s": 59.049731768794615,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "xz6",
+      "iteration": 1,
+      "archive_bytes": 49213116,
+      "restore_s": 1.7089550999953644,
+      "mib_s": 118.27132286983993,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd19",
+      "iteration": 1,
+      "archive_bytes": 618671,
+      "restore_s": 0.8269556000013836,
+      "mib_s": 37.70232552180005,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 52335793,
+      "restore_s": 0.23198949999641627,
+      "mib_s": 871.2479677085973,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496926058
+    },
+    {
+      "case": "cldr",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 582958,
+      "restore_s": 0.8839654000039445,
+      "mib_s": 35.270780081650834,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep8",
+      "iteration": 1,
+      "archive_bytes": 3534076,
+      "restore_s": 0.3202504999935627,
+      "mib_s": 80.16879618196786,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172365964
+    },
+    {
+      "case": "cpython",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 3557316,
+      "restore_s": 0.3948624999902677,
+      "mib_s": 65.02034774583564,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "no_evolve",
+      "iteration": 1,
+      "archive_bytes": 8063000,
+      "restore_s": 0.09797950000211131,
+      "mib_s": 250.25164702281234,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 70692458
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8",
+      "iteration": 1,
+      "archive_bytes": 7435535,
+      "restore_s": 0.09808490000432357,
+      "mib_s": 249.9827317856182,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127150168
+    },
+    {
+      "case": "enwik9",
+      "key": "zip",
+      "iteration": 1,
+      "archive_bytes": 326334658,
+      "restore_s": 1.6231637000018964,
+      "mib_s": 587.5404411798612,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "long19",
+      "iteration": 1,
+      "archive_bytes": 52594643,
+      "restore_s": 0.295107600002666,
+      "mib_s": 684.9040160259694,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "file_dict",
+      "iteration": 1,
+      "archive_bytes": 2704671,
+      "restore_s": 0.6477681999967899,
+      "mib_s": 48.131645276014076,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39425736
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd22",
+      "iteration": 1,
+      "archive_bytes": 8068196,
+      "restore_s": 0.06358190000173636,
+      "mib_s": 385.6369697874772,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca7",
+      "iteration": 1,
+      "archive_bytes": 8063000,
+      "restore_s": 0.08816050000314135,
+      "mib_s": 278.12377707846844,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_one",
+      "iteration": 1,
+      "archive_bytes": 226235124,
+      "restore_s": 5.401103900003363,
+      "mib_s": 176.57025935117747,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 171948096
+    },
+    {
+      "case": "silesia",
+      "key": "xz9e",
+      "iteration": 1,
+      "archive_bytes": 48408536,
+      "restore_s": 1.7175120000028983,
+      "mib_s": 117.68207756409868,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca7_new",
+      "iteration": 2,
+      "archive_bytes": 8063000,
+      "restore_s": 0.08910759999707807,
+      "mib_s": 275.16767650350835,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 70692458
+    },
+    {
+      "case": "enwik9",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 211773576,
+      "restore_s": 8.16762259999814,
+      "mib_s": 116.76277946614076,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 480089,
+      "restore_s": 0.7656547000078717,
+      "mib_s": 40.72090097926271,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106086136
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 219999963,
+      "restore_s": 3.9791448000032688,
+      "mib_s": 239.66816095897454,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 510073168
+    },
+    {
+      "case": "enwik9",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 285899977,
+      "restore_s": 1.91351840000425,
+      "mib_s": 498.38784743545284,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 213674948,
+      "restore_s": 1.4645037000009324,
+      "mib_s": 651.1928350919446,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 618671,
+      "restore_s": 0.8129778000002261,
+      "mib_s": 38.3505542504592,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 3429892,
+      "restore_s": 0.5006730000022799,
+      "mib_s": 51.27917235608933,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 235273643,
+      "restore_s": 1.3055178999929922,
+      "mib_s": 730.4950138265965,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 61231477,
+      "restore_s": 0.27418970000871923,
+      "mib_s": 737.1552629263022,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca7",
+      "iteration": 2,
+      "archive_bytes": 8063000,
+      "restore_s": 0.09109560000069905,
+      "mib_s": 269.1626296968442,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 7435535,
+      "restore_s": 0.09483959998760838,
+      "mib_s": 258.53684803820016,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127150168
+    },
+    {
+      "case": "sqlite",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 5758284,
+      "restore_s": 0.24539339999319054,
+      "mib_s": 99.91927757910521,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca7",
+      "iteration": 2,
+      "archive_bytes": 222466544,
+      "restore_s": 1.652095299999928,
+      "mib_s": 577.2513948839946,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 52841761,
+      "restore_s": 0.27130759999272414,
+      "mib_s": 744.9860616032568,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 49213116,
+      "restore_s": 1.6837761999922805,
+      "mib_s": 120.03993191169823,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 230153820,
+      "restore_s": 7.669129800007795,
+      "mib_s": 124.35235043293709,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 229572820,
+      "restore_s": 1.2684819999994943,
+      "mib_s": 751.8232946203653,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 3534076,
+      "restore_s": 0.31636140000773594,
+      "mib_s": 81.15432875353764,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172365964
+    },
+    {
+      "case": "sqlite",
+      "key": "no_evolve",
+      "iteration": 2,
+      "archive_bytes": 8063000,
+      "restore_s": 0.0857181000028504,
+      "mib_s": 286.04846875029483,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 70692458
+    },
+    {
+      "case": "cldr",
+      "key": "no_evolve",
+      "iteration": 2,
+      "archive_bytes": 574459,
+      "restore_s": 0.7429617999878246,
+      "mib_s": 41.964673316768874,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 63586954
+    },
+    {
+      "case": "silesia",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8723124999960419,
+      "mib_s": 231.70639008672745,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 9652692,
+      "restore_s": 0.05013259999395814,
+      "mib_s": 489.0935489672396,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca7",
+      "iteration": 2,
+      "archive_bytes": 52250666,
+      "restore_s": 0.34943940000084694,
+      "mib_s": 578.413253917908,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_one",
+      "iteration": 2,
+      "archive_bytes": 52335793,
+      "restore_s": 0.5583476000028895,
+      "mib_s": 361.99740161964576,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 173370160
+    },
+    {
+      "case": "cpython",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 3667869,
+      "restore_s": 0.33101239999814425,
+      "mib_s": 77.56234226059557,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "cldr",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 518252,
+      "restore_s": 0.8049793999962276,
+      "mib_s": 38.73161129772234,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129093640
+    },
+    {
+      "case": "sqlite",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 11714684,
+      "restore_s": 0.05577949999133125,
+      "mib_s": 439.5796171319321,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8",
+      "iteration": 2,
+      "archive_bytes": 5307985,
+      "restore_s": 0.3355619000067236,
+      "mib_s": 73.07006918696284,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111823580
+    },
+    {
+      "case": "cpython",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 3625394,
+      "restore_s": 0.40739860000030603,
+      "mib_s": 63.019600610159046,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_full",
+      "iteration": 2,
+      "archive_bytes": 52335793,
+      "restore_s": 0.22405009999056347,
+      "mib_s": 902.1213577236708,
+      "verified": true,
+      "memory_mib": 0,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 541129834
+    },
+    {
+      "case": "sqlite",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 8076876,
+      "restore_s": 0.06185209999966901,
+      "mib_s": 396.4219686984147,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca7_new",
+      "iteration": 2,
+      "archive_bytes": 3667869,
+      "restore_s": 0.2693689000006998,
+      "mib_s": 95.31203142267177,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 8068196,
+      "restore_s": 0.059593099998892285,
+      "mib_s": 411.44916526335714,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd19",
+      "iteration": 2,
+      "archive_bytes": 8089649,
+      "restore_s": 0.05796010000631213,
+      "mib_s": 423.04156216655434,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_one",
+      "iteration": 2,
+      "archive_bytes": 226235124,
+      "restore_s": 5.423507899991819,
+      "mib_s": 175.84086425091934,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 171948096
+    },
+    {
+      "case": "silesia",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 52283216,
+      "restore_s": 0.2841143999976339,
+      "mib_s": 711.4049143700375,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 3557316,
+      "restore_s": 0.4038695000053849,
+      "mib_s": 63.57027965918423,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 4175404,
+      "restore_s": 0.887251499996637,
+      "mib_s": 35.14014822566748,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 802835,
+      "restore_s": 0.8523624000081327,
+      "mib_s": 36.57851311018665,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 3590016,
+      "restore_s": 0.4143430999974953,
+      "mib_s": 61.96337542802674,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 5764728,
+      "restore_s": 0.24896369999623857,
+      "mib_s": 98.48637070532953,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 68851948,
+      "restore_s": 0.3146363999985624,
+      "mib_s": 642.3935069258828,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca7_new",
+      "iteration": 2,
+      "archive_bytes": 222466544,
+      "restore_s": 3.009113600011915,
+      "mib_s": 316.92865181376794,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483935870
+    },
+    {
+      "case": "cpython",
+      "key": "aca7",
+      "iteration": 2,
+      "archive_bytes": 3667869,
+      "restore_s": 0.43229969999811146,
+      "mib_s": 59.38957871418691,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 5600666,
+      "restore_s": 0.5182039999926928,
+      "mib_s": 49.544382253937165,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 9830021,
+      "restore_s": 0.059613800010993145,
+      "mib_s": 411.30629561407676,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "file_dict",
+      "iteration": 2,
+      "archive_bytes": 2704671,
+      "restore_s": 0.5565409999981057,
+      "mib_s": 56.02129802374625,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39425736
+    },
+    {
+      "case": "cpython",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 3531432,
+      "restore_s": 0.5025066999951378,
+      "mib_s": 51.09204924313576,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 48408536,
+      "restore_s": 1.6985219000052894,
+      "mib_s": 118.99780650516306,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 582958,
+      "restore_s": 0.8494537000078708,
+      "mib_s": 36.703765282367655,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 285805577,
+      "restore_s": 1.415311799995834,
+      "mib_s": 673.8263020269153,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "xz9e",
+      "iteration": 2,
+      "archive_bytes": 539856,
+      "restore_s": 0.8301494999905117,
+      "mib_s": 37.557270375617875,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd22",
+      "iteration": 2,
+      "archive_bytes": 573075,
+      "restore_s": 0.850882200000342,
+      "mib_s": 36.6421453208389,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 4228667,
+      "restore_s": 0.8031653000070946,
+      "mib_s": 38.8190939312894,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "file_plain",
+      "iteration": 2,
+      "archive_bytes": 3161780,
+      "restore_s": 0.6041049999912502,
+      "mib_s": 51.61048033666203,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39426624
+    },
+    {
+      "case": "cldr",
+      "key": "xz6",
+      "iteration": 2,
+      "archive_bytes": 623208,
+      "restore_s": 0.8410521000041626,
+      "mib_s": 37.07041362024223,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 5674894,
+      "restore_s": 0.39754309999989346,
+      "mib_s": 64.58192095690784,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zipzstd",
+      "iteration": 2,
+      "archive_bytes": 61405942,
+      "restore_s": 0.3740507000038633,
+      "mib_s": 540.3555731870673,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "long19",
+      "iteration": 2,
+      "archive_bytes": 52594643,
+      "restore_s": 0.29172389999439474,
+      "mib_s": 692.8482047768281,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_full",
+      "iteration": 2,
+      "archive_bytes": 226235124,
+      "restore_s": 1.313328599993838,
+      "mib_s": 726.1505737488123,
+      "verified": true,
+      "memory_mib": 0,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 685949198
+    },
+    {
+      "case": "cpython",
+      "key": "file_dict",
+      "iteration": 2,
+      "archive_bytes": 4472605,
+      "restore_s": 0.256290600009379,
+      "mib_s": 100.17572653939582,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 17489708
+    },
+    {
+      "case": "silesia",
+      "key": "aca7_new",
+      "iteration": 2,
+      "archive_bytes": 52250666,
+      "restore_s": 0.3420654000074137,
+      "mib_s": 590.8822710429956,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534061523
+    },
+    {
+      "case": "cpython",
+      "key": "zstd6",
+      "iteration": 2,
+      "archive_bytes": 4542724,
+      "restore_s": 0.398860400004196,
+      "mib_s": 64.36862887588524,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5348252999974648,
+      "mib_s": 621.3569169128403,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    },
+    {
+      "case": "cldr",
+      "key": "aca7",
+      "iteration": 2,
+      "archive_bytes": 574459,
+      "restore_s": 0.8541212999989511,
+      "mib_s": 36.50318663562883,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "file_plain",
+      "iteration": 2,
+      "archive_bytes": 4939022,
+      "restore_s": 0.2533089999924414,
+      "mib_s": 101.35485538185902,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 17489708
+    },
+    {
+      "case": "enwik9",
+      "key": "zip",
+      "iteration": 2,
+      "archive_bytes": 326334658,
+      "restore_s": 1.5470388999965508,
+      "mib_s": 616.4514133473801,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca7_new",
+      "iteration": 2,
+      "archive_bytes": 574459,
+      "restore_s": 0.7871188999997685,
+      "mib_s": 39.610469553376,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 63586954
+    },
+    {
+      "case": "silesia",
+      "key": "aca8",
+      "iteration": 2,
+      "archive_bytes": 52335793,
+      "restore_s": 0.23039060000155587,
+      "mib_s": 877.2943878797415,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496926058
+    },
+    {
+      "case": "sqlite",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 5764728,
+      "restore_s": 0.24371749999409076,
+      "mib_s": 100.606362902108,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 3534076,
+      "restore_s": 0.3209370999975363,
+      "mib_s": 79.99728626373927,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 172365964
+    },
+    {
+      "case": "silesia",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 68851948,
+      "restore_s": 0.31266429999959655,
+      "mib_s": 646.4453421828848,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "file_plain",
+      "iteration": 3,
+      "archive_bytes": 4939022,
+      "restore_s": 0.2603039999958128,
+      "mib_s": 98.6312045207535,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 18085036
+    },
+    {
+      "case": "enwik9",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 285899977,
+      "restore_s": 1.8954744999937247,
+      "mib_s": 503.13223227714604,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 8068196,
+      "restore_s": 0.0642875999910757,
+      "mib_s": 381.4037427653819,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 235273643,
+      "restore_s": 1.2780153999920003,
+      "mib_s": 746.2150428016904,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 52594643,
+      "restore_s": 0.30484399999841116,
+      "mib_s": 663.0288947877103,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 802835,
+      "restore_s": 0.8524521999934223,
+      "mib_s": 36.57465981502331,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 5758284,
+      "restore_s": 0.25165479999850504,
+      "mib_s": 97.43319519494824,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_one",
+      "iteration": 3,
+      "archive_bytes": 226235124,
+      "restore_s": 5.301300499995705,
+      "mib_s": 179.8944082507722,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 171948096
+    },
+    {
+      "case": "silesia",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 61405942,
+      "restore_s": 0.3829486999893561,
+      "mib_s": 527.8001476626744,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca7",
+      "iteration": 3,
+      "archive_bytes": 574459,
+      "restore_s": 0.8532571000105236,
+      "mib_s": 36.54015796990509,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "aca7_new",
+      "iteration": 3,
+      "archive_bytes": 574459,
+      "restore_s": 0.7462227999931201,
+      "mib_s": 41.78128733618845,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 63586954
+    },
+    {
+      "case": "silesia",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 61231477,
+      "restore_s": 0.2668880999990506,
+      "mib_s": 757.3225647840062,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 4175404,
+      "restore_s": 0.8739482999953907,
+      "mib_s": 35.67504991255441,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 618671,
+      "restore_s": 1.2620831999956863,
+      "mib_s": 24.70371939301165,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 5674894,
+      "restore_s": 0.4059427999891341,
+      "mib_s": 63.24560273478049,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "aca7",
+      "iteration": 3,
+      "archive_bytes": 8063000,
+      "restore_s": 0.09335540000756737,
+      "mib_s": 262.64716607729656,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 11714684,
+      "restore_s": 0.05605670000659302,
+      "mib_s": 437.40589879739935,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 48471383,
+      "restore_s": 0.8779004000098212,
+      "mib_s": 230.2315620306702,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102
+    },
+    {
+      "case": "silesia",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 49213116,
+      "restore_s": 1.6619721000024583,
+      "mib_s": 121.61478547161674,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 285805577,
+      "restore_s": 1.3492818999948213,
+      "mib_s": 706.8013855443479,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 5600666,
+      "restore_s": 0.4835713999927975,
+      "mib_s": 53.09267062018065,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca7",
+      "iteration": 3,
+      "archive_bytes": 222466544,
+      "restore_s": 1.2217454999918118,
+      "mib_s": 780.5834491820445,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 5307985,
+      "restore_s": 0.33250540000153705,
+      "mib_s": 73.74175351704561,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 111823580
+    },
+    {
+      "case": "enwik9",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 229572820,
+      "restore_s": 1.2320074000017485,
+      "mib_s": 774.0816462668134,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 480089,
+      "restore_s": 0.7474911000026623,
+      "mib_s": 41.71039524512946,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 106086136
+    },
+    {
+      "case": "cldr",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 518252,
+      "restore_s": 0.826778499991633,
+      "mib_s": 37.71040154484322,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 129093640
+    },
+    {
+      "case": "sqlite",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 7435535,
+      "restore_s": 0.09936120000202209,
+      "mib_s": 246.7716900510562,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 127150168
+    },
+    {
+      "case": "sqlite",
+      "key": "aca7_new",
+      "iteration": 3,
+      "archive_bytes": 8063000,
+      "restore_s": 0.0987641999963671,
+      "mib_s": 248.26335100068565,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 70692458
+    },
+    {
+      "case": "cpython",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 3667869,
+      "restore_s": 0.2860823000082746,
+      "mib_s": 89.74374528034286,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "cpython",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 4542724,
+      "restore_s": 0.4040772000007564,
+      "mib_s": 63.53760385666196,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca7_new",
+      "iteration": 3,
+      "archive_bytes": 52250666,
+      "restore_s": 0.3513964000012493,
+      "mib_s": 575.1919496070328,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534061523
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 8089649,
+      "restore_s": 0.06506700000318233,
+      "mib_s": 376.8351276192353,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 213674948,
+      "restore_s": 1.4133399999991525,
+      "mib_s": 674.7663806351068,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "aca7_new",
+      "iteration": 3,
+      "archive_bytes": 3667869,
+      "restore_s": 0.27779320000263397,
+      "mib_s": 92.42161817104879,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 67432900
+    },
+    {
+      "case": "cldr",
+      "key": "file_dict",
+      "iteration": 3,
+      "archive_bytes": 2704671,
+      "restore_s": 0.6030008999950951,
+      "mib_s": 51.704979583913136,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39425736
+    },
+    {
+      "case": "cpython",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 3531432,
+      "restore_s": 0.49980580000556074,
+      "mib_s": 51.36814550945904,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 3625394,
+      "restore_s": 0.39498170001024846,
+      "mib_s": 65.00072550320957,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "zipzstd",
+      "iteration": 3,
+      "archive_bytes": 9830021,
+      "restore_s": 0.058129299999563955,
+      "mib_s": 421.81019296953394,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5341725000034785,
+      "mib_s": 621.6213081671635,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526
+    },
+    {
+      "case": "sqlite",
+      "key": "no_evolve",
+      "iteration": 3,
+      "archive_bytes": 8063000,
+      "restore_s": 0.09417070000199601,
+      "mib_s": 260.373250379155,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 70692458
+    },
+    {
+      "case": "enwik9",
+      "key": "aca7_new",
+      "iteration": 3,
+      "archive_bytes": 222466544,
+      "restore_s": 3.063707900000736,
+      "mib_s": 311.28108407659255,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483935870
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_one",
+      "iteration": 3,
+      "archive_bytes": 52335793,
+      "restore_s": 0.5598104999953648,
+      "mib_s": 361.0514279444292,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 173370160
+    },
+    {
+      "case": "cpython",
+      "key": "aca7",
+      "iteration": 3,
+      "archive_bytes": 3667869,
+      "restore_s": 0.4359444000001531,
+      "mib_s": 58.89305393336446,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 3557316,
+      "restore_s": 0.4543142999900738,
+      "mib_s": 56.51175202215333,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_full",
+      "iteration": 3,
+      "archive_bytes": 52335793,
+      "restore_s": 0.22831500000029337,
+      "mib_s": 885.2698263423412,
+      "verified": true,
+      "memory_mib": 0,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 541129834
+    },
+    {
+      "case": "cldr",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 4228667,
+      "restore_s": 0.8359536999923876,
+      "mib_s": 37.296502454156915,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "zip",
+      "iteration": 3,
+      "archive_bytes": 326334658,
+      "restore_s": 1.5647934000007808,
+      "mib_s": 609.4570161184052,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 3429892,
+      "restore_s": 0.5443749999976717,
+      "mib_s": 47.16252043401522,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "zstd19",
+      "iteration": 3,
+      "archive_bytes": 52841761,
+      "restore_s": 0.268540099990787,
+      "mib_s": 752.6636819176936,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 230153820,
+      "restore_s": 7.750951399997575,
+      "mib_s": 123.03964599836716,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "xz6",
+      "iteration": 3,
+      "archive_bytes": 623208,
+      "restore_s": 0.9047616999887396,
+      "mib_s": 34.460067467174696,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8",
+      "iteration": 3,
+      "archive_bytes": 219999963,
+      "restore_s": 3.9830294999992475,
+      "mib_s": 239.43440951326878,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 510073168
+    },
+    {
+      "case": "sqlite",
+      "key": "zstd6",
+      "iteration": 3,
+      "archive_bytes": 9652692,
+      "restore_s": 0.049990300001809373,
+      "mib_s": 490.4857792234199,
+      "verified": true
+    },
+    {
+      "case": "sqlite",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 8076876,
+      "restore_s": 0.05988130001060199,
+      "mib_s": 409.4689201079271,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 582958,
+      "restore_s": 0.8155727999983355,
+      "mib_s": 38.22852996494153,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 211773576,
+      "restore_s": 8.046606700008851,
+      "mib_s": 118.51881817526895,
+      "verified": true
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_full",
+      "iteration": 3,
+      "archive_bytes": 226235124,
+      "restore_s": 1.3713728000002448,
+      "mib_s": 695.4158026220731,
+      "verified": true,
+      "memory_mib": 0,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 685949198
+    },
+    {
+      "case": "cldr",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 539856,
+      "restore_s": 0.851514900001348,
+      "mib_s": 36.61491915558762,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca7",
+      "iteration": 3,
+      "archive_bytes": 52250666,
+      "restore_s": 0.3662683000002289,
+      "mib_s": 551.8369468542186,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "file_plain",
+      "iteration": 3,
+      "archive_bytes": 3161780,
+      "restore_s": 0.525880800007144,
+      "mib_s": 59.2874834428336,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39426462
+    },
+    {
+      "case": "cldr",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 573075,
+      "restore_s": 0.8480318000074476,
+      "mib_s": 36.765306705543146,
+      "verified": true
+    },
+    {
+      "case": "silesia",
+      "key": "aca8",
+      "iteration": 3,
+      "archive_bytes": 52335793,
+      "restore_s": 0.23261859999911394,
+      "mib_s": 868.8917412553477,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496926058
+    },
+    {
+      "case": "cpython",
+      "key": "file_dict",
+      "iteration": 3,
+      "archive_bytes": 4472605,
+      "restore_s": 0.2580548000114504,
+      "mib_s": 99.49087193889831,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 18085026
+    },
+    {
+      "case": "silesia",
+      "key": "xz9e",
+      "iteration": 3,
+      "archive_bytes": 48408536,
+      "restore_s": 1.6990004000108456,
+      "mib_s": 118.96429241589412,
+      "verified": true
+    },
+    {
+      "case": "cpython",
+      "key": "long19",
+      "iteration": 3,
+      "archive_bytes": 3590016,
+      "restore_s": 0.3897029000072507,
+      "mib_s": 65.88120606923772,
+      "verified": true
+    },
+    {
+      "case": "cldr",
+      "key": "no_evolve",
+      "iteration": 3,
+      "archive_bytes": 574459,
+      "restore_s": 0.777778000003309,
+      "mib_s": 40.08618040519916,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 63586954
+    },
+    {
+      "case": "silesia",
+      "key": "zstd22",
+      "iteration": 3,
+      "archive_bytes": 52283216,
+      "restore_s": 0.2899042999924859,
+      "mib_s": 697.1969039674476,
+      "verified": true
+    }
+  ],
+  "isolated_peak_runs": [
+    {
+      "case": "enwik9",
+      "key": "aca7",
+      "iteration": 0,
+      "archive_bytes": 222466544,
+      "restore_s": 2.1648757999937516,
+      "mib_s": 440.52149153729863,
+      "verified": true,
+      "peak_working_set_bytes": 1345802240
+    },
+    {
+      "case": "enwik9",
+      "key": "aca7_new",
+      "iteration": 0,
+      "archive_bytes": 222466544,
+      "restore_s": 2.56421140000748,
+      "mib_s": 371.9171970000087,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 483935870,
+      "peak_working_set_bytes": 433623040
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8",
+      "iteration": 0,
+      "archive_bytes": 226235124,
+      "restore_s": 1.5295737999986159,
+      "mib_s": 623.4902274130957,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 515575526,
+      "peak_working_set_bytes": 534695936
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_full",
+      "iteration": 0,
+      "archive_bytes": 226235124,
+      "restore_s": 3.3457017000037013,
+      "mib_s": 285.0446339568154,
+      "verified": true,
+      "memory_mib": 0,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 685949198,
+      "peak_working_set_bytes": 701902848
+    },
+    {
+      "case": "enwik9",
+      "key": "aca8_one",
+      "iteration": 0,
+      "archive_bytes": 226235124,
+      "restore_s": 4.967511299997568,
+      "mib_s": 191.98231444520658,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 171948096,
+      "peak_working_set_bytes": 198045696
+    },
+    {
+      "case": "enwik9",
+      "key": "deep8",
+      "iteration": 0,
+      "archive_bytes": 219999963,
+      "restore_s": 3.6902795000059996,
+      "mib_s": 258.4287494767536,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 510073168,
+      "peak_working_set_bytes": 531046400
+    },
+    {
+      "case": "silesia",
+      "key": "aca7",
+      "iteration": 0,
+      "archive_bytes": 52250666,
+      "restore_s": 0.3042319999949541,
+      "mib_s": 664.362658776735,
+      "verified": true,
+      "peak_working_set_bytes": 502992896
+    },
+    {
+      "case": "silesia",
+      "key": "aca7_new",
+      "iteration": 0,
+      "archive_bytes": 52250666,
+      "restore_s": 0.30939460000081453,
+      "mib_s": 653.2770138880227,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 2,
+      "peak_estimated_workspace_bytes": 534061523,
+      "peak_working_set_bytes": 506687488
+    },
+    {
+      "case": "silesia",
+      "key": "aca8",
+      "iteration": 0,
+      "archive_bytes": 52335793,
+      "restore_s": 0.1988054999965243,
+      "mib_s": 1016.6739874155644,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 496926058,
+      "peak_working_set_bytes": 514859008
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_full",
+      "iteration": 0,
+      "archive_bytes": 52335793,
+      "restore_s": 0.19779750000452623,
+      "mib_s": 1021.855081065161,
+      "verified": true,
+      "memory_mib": 0,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 541129834,
+      "peak_working_set_bytes": 516734976
+    },
+    {
+      "case": "silesia",
+      "key": "aca8_one",
+      "iteration": 0,
+      "archive_bytes": 52335793,
+      "restore_s": 0.447054999996908,
+      "mib_s": 452.11524399237067,
+      "verified": true,
+      "memory_mib": 1,
+      "max_in_flight": 1,
+      "peak_estimated_workspace_bytes": 173370160,
+      "peak_working_set_bytes": 199053312
+    },
+    {
+      "case": "silesia",
+      "key": "deep8",
+      "iteration": 0,
+      "archive_bytes": 48471383,
+      "restore_s": 0.7539247999957297,
+      "mib_s": 268.09090296904435,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 3,
+      "peak_estimated_workspace_bytes": 489888102,
+      "peak_working_set_bytes": 458768384
+    }
+  ],
+  "retry_checks": [
+    {
+      "case": "cldr",
+      "key": "file_plain",
+      "iteration": -1,
+      "archive_bytes": 3161780,
+      "restore_s": 0.5407770000019809,
+      "mib_s": 57.65435516527779,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39426624
+    },
+    {
+      "case": "cldr",
+      "key": "file_plain",
+      "iteration": -2,
+      "archive_bytes": 3161780,
+      "restore_s": 0.6370115999889094,
+      "mib_s": 48.94439791028995,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39426624
+    },
+    {
+      "case": "cldr",
+      "key": "file_plain",
+      "iteration": -3,
+      "archive_bytes": 3161780,
+      "restore_s": 0.5911979999946197,
+      "mib_s": 52.737237310700266,
+      "verified": true,
+      "memory_mib": 512,
+      "max_in_flight": 4,
+      "peak_estimated_workspace_bytes": 39426624
+    }
+  ],
+  "interruption": "The runner exited after 202 recorded checks. Cause unavailable. The pending CLDR file_plain run and subsequent runs resumed. Three extra checks of that condition are excluded from the timed medians.",
+  "checks": "All relative files and directories, every file length and SHA-256 compared outside the timed interval",
+  "aggregation": "Sum of independent archive sizes and per-case median restore wall times. MiB is 1048576 bytes. Ratio is stored/input. No fsync."
+}

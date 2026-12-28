@@ -1,0 +1,58 @@
+{
+  "python": "3.15.0",
+  "seed": 7963,
+  "cases": {
+    "motion": {
+      "program_blocks": 6,
+      "program_bytes": 66,
+      "logical_bytes": 6291456,
+      "archive_bytes": 1227205,
+      "installed": {
+        "native": true,
+        "seconds": [
+          0.0312,
+          0.0257,
+          0.0256
+        ],
+        "median_mib_s": 233.5,
+        "all_restores_matched": true
+      },
+      "stdlib": {
+        "native": false,
+        "seconds": [
+          0.6392,
+          0.6567,
+          0.6464
+        ],
+        "median_mib_s": 9.3,
+        "all_restores_matched": true
+      }
+    },
+    "shifted": {
+      "program_blocks": 13,
+      "program_bytes": 54,
+      "logical_bytes": 21954566,
+      "archive_bytes": 4209186,
+      "installed": {
+        "native": true,
+        "seconds": [
+          0.0493,
+          0.0451,
+          0.0467
+        ],
+        "median_mib_s": 448.3,
+        "all_restores_matched": true
+      },
+      "stdlib": {
+        "native": false,
+        "seconds": [
+          0.1333,
+          0.1281,
+          0.1325
+        ],
+        "median_mib_s": 158.0,
+        "all_restores_matched": true
+      }
+    }
+  }
+}

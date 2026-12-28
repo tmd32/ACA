@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aca-compression-agent"
+version = "0.33.0"
+description = "Local, agent-guided lossless archiving with a standalone decoder and stdio MCP tools"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+dependencies = []
+keywords = ["compression", "archive", "zstd", "mcp", "deduplication"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.26,<2"]
+dev = ["build>=1.2", "hatchling>=1.27", "ruff>=0.12", "pyyaml>=6"]
+
+[project.scripts]
+aca = "aca.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aca"]
+
+[tool.hatch.build.targets.wheel.force-include]
+".agents/skills/aca" = "aca/skill"
+
+[tool.hatch.build.targets.sdist]
+include = ["/aca", "/.agents/skills/aca", "/tests", "/docs", "/examples", "/README*.md", "/LICENSE", "/CONTRIBUTING.md", "/SECURITY.md", "/native/*.c", "/native/*.h", "/native/*.py", "/native/LICENSE", "/native/pyproject.toml", "/pyproject.toml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

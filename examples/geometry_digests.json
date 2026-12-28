@@ -1,0 +1,37 @@
+{
+  "IORTestGrid": {
+    "name": "IORTestGrid.glb",
+    "size": 2628524,
+    "sha256": "863cf24d0e48892ec830a7c712e4eb8bf5c0fd6cc2ae2f34d213b216f0bd6c12"
+  },
+  "TransmissionOrderTest": {
+    "name": "TransmissionOrderTest.glb",
+    "size": 2312512,
+    "sha256": "d904b6cd6c83792fd4a4d9ad4f0366bde76a63e347541c465f2ad4c5baf22a21"
+  },
+  "ScatteringSkull": {
+    "name": "ScatteringSkull.glb",
+    "size": 8959408,
+    "sha256": "88a385136eb874ca1b598965e0d673c055e2860e135408a8cd40b586e46f0c3a"
+  },
+  "ToyCar": {
+    "name": "ToyCar.glb",
+    "size": 5422412,
+    "sha256": "01a60862de55cd4b9f3acfab0b0def86451800f9c42467fcd61052c16cb9838c"
+  },
+  "SheenChair": {
+    "name": "SheenChair.glb",
+    "size": 4125648,
+    "sha256": "f0af2a2b102d28d540236306ae19f8fb36842df76bd38cf76f063f9bd2853399"
+  },
+  "WaterBottle": {
+    "name": "WaterBottle.glb",
+    "size": 8966700,
+    "sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b"
+  },
+  "BarramundiFish": {
+    "name": "BarramundiFish.glb",
+    "size": 12488144,
+    "sha256": "ecc3bafb6b00f2c8b810863c388e3768a7b7ea0d0335e8cb8c574c266e571f4a"
+  }
+}

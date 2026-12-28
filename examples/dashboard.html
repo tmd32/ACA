@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>ACA 0.15 · 압축과 복원</title>
+<style>
+:root{--page:#f5f6f1;--ink:#102f34;--dim:#51696a;--hair:#dce3dd;--sea:#006954;--leaf:#bce98b;--navy:#0e3540;--blue:#24779f;--white:#fff;--warn:#9b4a1d}
+*{box-sizing:border-box}html{color:var(--ink);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:var(--page);font-variant-numeric:tabular-nums;word-break:keep-all}
+body{margin:0}button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ec9844;outline-offset:3px}main{width:min(1100px,94vw);margin:auto;padding-bottom:46px}
+nav,.split,.controls,.tabs,header h1,.legend{display:flex;align-items:center}nav,.split{justify-content:space-between;gap:12px}nav{padding:21px 0 25px;border-bottom:1px solid var(--hair)}
+.logo{font-size:21px;font-weight:850;letter-spacing:-1px;display:flex;gap:11px;align-items:center}
+.logo span,.meta{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1.1px;color:var(--dim)}
+.logo svg{width:32px;height:32px}.locale{border:1px solid #bdcac2;padding:5px 13px;border-radius:6px;font-size:13px;font-weight:600}
+h1,h2,h3,p{margin:0}header{padding:28px 0 22px}header h1{font-size:clamp(27px,3.6vw,42px);line-height:1.3;letter-spacing:-1.5px}header p{margin-top:8px;font-size:15px;color:var(--dim)}
+.controls{gap:14px;flex-wrap:wrap;padding-bottom:16px;align-items:flex-end}
+.selector{min-width:135px;flex:1;display:grid;gap:6px}.selector label,.sub,.caption{font-size:13px;color:var(--dim);font-weight:600}
+.tabs{gap:2px;background:#e3e9e3;border-radius:9px;padding:4px}.tabs button{padding:8px 16px;border-radius:6px;font-size:14px;font-weight:650;white-space:nowrap}.tabs button[aria-pressed=true]{background:white;color:var(--sea);box-shadow:0 2px 4px #16352912}
+select{height:46px;width:100%;font-weight:600;border:1px solid var(--hair);border-radius:8px;background:white;padding:0 10px;font-size:14px}select:disabled{color:var(--dim);opacity:1;background:#e9ede8;cursor:default}
+.hero{border-radius:16px;overflow:hidden;background:var(--navy);color:#fafff9;padding:23px 28px 18px}
+.hero .meta{color:#c1deda;letter-spacing:.3px}.hero .split{flex-wrap:wrap}.check{color:var(--leaf);font-size:13px;font-weight:650}
+.kpis{display:grid;grid-template-columns:1.1fr 1fr 1fr;padding:15px 0 19px;gap:22px}
+.kpis>div{display:grid;align-content:start;gap:1px;padding-right:15px;border-right:1px solid #ffffff29}.kpis>div:last-child{border:0;padding-right:0}
+.kpis span{font-size:14px;color:#c1deda}.kpis strong{font-size:clamp(24px,3.1vw,38px);line-height:1.45;letter-spacing:-1px;font-weight:700}
+.kpis small{font-size:13px;color:#d5e6de}.kpis b{font-weight:700;color:var(--leaf)}
+.hero p{border-top:1px solid #ffffff29;padding-top:14px;font-size:15px;letter-spacing:-.1px}.hero em{font-style:normal;color:var(--leaf);font-weight:650}
+.panel{padding:24px 28px;margin-top:18px;border-radius:15px;border:1px solid var(--hair);background:var(--white)}
+h2{font-size:20px;line-height:1.45;letter-spacing:-.5px}h3{font-size:15px}.legend{gap:13px;font-size:12px;color:var(--dim)}.legend span:before{content:"";display:inline-block;border-radius:3px;height:10px;width:10px;margin-right:5px;background:var(--sea)}.legend span+span:before{background:var(--blue)}
+.charts{margin-top:20px;display:grid;gap:0}.chartrow{display:grid;align-items:center;grid-template-columns:minmax(134px, .6fr) 1.15fr 1fr;gap:30px;padding:10px 13px;border-top:1px solid #e9eee9}
+.charts .heading{font-weight:600;font-size:13px;color:var(--dim);padding-top:0;border-top:0}.method{font-size:14px;font-weight:650}
+.value{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:14px}
+.track{height:12px;flex:1;background:#edf1ed;border-radius:3px;overflow:hidden}.track i{display:block;height:100%;background:#87b9a9;border-radius:3px}.rate i{background:#83b0c5}
+.selected{background:#f1f8ef}.selected .track i{background:var(--sea)}.selected .rate i{background:#088173}.selected .method{color:var(--sea)}
+.base .method{color:#1d688c}.base .track i{background:var(--blue)}.value strong{min-width:85px;text-align:right;font-weight:600}
+.range{display:block;font-size:11px;color:var(--dim)}.capsule{color:var(--sea);border:1px solid #b4dcc5;border-radius:6px;padding:2px 5px;font-size:10px;font-weight:700}
+.note{font-size:13px;color:var(--dim);margin-top:16px}.chartrow .axis{display:none}
+details summary{cursor:pointer;font-weight:680;font-size:16px}details .note{margin-top:11px}.raw{margin-top:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;white-space:nowrap}
+td,th{padding:7px 10px;border-bottom:1px solid var(--hair)}td:first-child,th:first-child{text-align:left;padding-left:0}
+th{font-weight:620;color:var(--dim)}tbody tr:hover{background:#f1f6f3}
+.stage{display:grid;grid-template-columns:165px 1fr 118px;align-items:center;gap:14px;margin-top:12px;font-size:13px}
+.stage .track{height:16px}.stage span:last-child{text-align:right}.stage:last-child i{background:var(--sea)}
+footer{padding:20px 4px 0;font-size:12px;color:var(--dim)}footer p{margin:5px 0}
+[hidden]{display:none!important}
+@media(max-width:840px){.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs button{flex:1}.panel,.hero{padding:20px}.chartrow{grid-template-columns:139px 1fr 1fr;gap:12px;padding:10px 7px}.kpis{gap:15px}.kpis>div{padding-right:9px}}
+@media(max-width:620px){main{width:92vw}.logo span{font-size:10px}.logo{gap:7px}.logo svg{width:27px;height:27px}nav{padding:14px 0}.locale{padding:4px 9px}header{padding:20px 0}header p{font-size:13px}.panel,.hero{padding:16px}.selector{min-width:0}.tabs button,select{font-size:12px}.tabs button{padding:9px 5px}.kpis{grid-template-columns:1fr 1fr;gap:14px}.kpis>div{border:0;padding:0}.kpis>div:first-child{grid-column:1/-1;border-bottom:1px solid #ffffff29;padding-bottom:10px}.kpis strong{font-size:23px}.kpis>div:first-child strong{font-size:28px}.kpis small,.kpis span,.hero p{font-size:12px}.chartrow{grid-template-columns:1fr;gap:4px;padding:10px 6px}.charts .heading,.legend{display:none}.chartrow .axis{display:block;color:var(--dim);font-size:11px;width:48px}.range{font-size:10px;float:right;margin-top:3px}.value strong{min-width:64px;font-size:12px}.charts{margin-top:10px}.stage{grid-template-columns:105px 1fr 86px;font-size:12px;gap:8px}h2{font-size:18px}.note{font-size:12px}}
+@media print{.controls,.locale{display:none}.panel,.hero{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<nav><div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0" y="0" width="32" height="32" rx="8" fill="#006954"/><path d="M7 10H25M7 16H21M7 22H16" stroke="#c8f49b" stroke-width="3.5" stroke-linecap="round"/></svg>ACA <span>0.15 / BENCHMARKS</span></div><button type="button" class="locale" id="locale">English</button></nav>
+<header><h1 id="title"></h1><p id="intro"></p></header>
+<div class="controls">
+<div class="selector"><span class="caption" id="suiteTitle"></span><div class="tabs" role="group" aria-labelledby="suiteTitle"><button id="tables" type="button"></button><button id="classic" type="button"></button></div></div>
+<div class="selector"><label for="cases" id="caseTitle"></label><select id="cases"></select></div>
+<div class="selector"><label for="mode" id="modeTitle"></label><select id="mode"></select></div>
+<div class="selector"><label for="base" id="baseTitle"></label><select id="base"></select></div>
+</div>
+<section class="hero" aria-live="polite"><div class="split"><div class="meta" id="current"></div><span class="check" id="check"></span></div>
+<div class="kpis" id="kpis"></div><p id="comp"></p></section>
+<section class="panel"><div class="split"><h2 id="compare"></h2><div class="legend"><span>ACA 0.15</span><span id="baseLabel"></span></div></div>
+<div class="charts" id="charts"></div><p class="note" id="context"></p></section>
+<details class="panel" id="roundPanel"><summary id="timeTitle"></summary><p class="note" id="roundNote"></p><div class="raw" id="roundData"></div></details>
+<section class="panel" id="stagePanel"><h2 id="stageTitle"></h2><p id="stageNote" class="note"></p><div id="steps"></div></section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="evidence">__ACA_REPORT__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data=JSON.parse($("evidence").textContent);
+const state={suite:"tables",case:"all",mode:"files",base:"xz9e",en:false};
+const t=(ko,en)=>state.en?en:ko;
+const methods={aca14:"ACA 0.14",aca15:"ACA 0.15",zstd6:"TAR + Zstd 6",zstd22:"TAR + Zstd 22",xz9e:"TAR + XZ 9e",deep15:"ACA 0.15 Deep"};
+const fmt=(v,p=1)=>v.toLocaleString("en-US",{minimumFractionDigits:p,maximumFractionDigits:p});
+const labels=()=>({
+  all:t("전체","All inputs"),development:t("개발용 2종","Development pair"),holdout:t("검증용 2종","Holdout pair"),
+  weather:t("기상 관측","GHCN 1890"),power:t("가정 전력","UCI Power"),air:t("대기질","UCI Air Quality"),
+  flights:t("항공편 JSON","Vega Flights"),excluding_enwik9:t("enwik9 제외","Without enwik9"),
+  enwik9:"enwik9",sqlite:"SQLite",silesia:"Silesia",cldr:"CLDR",cpython:"CPython"
+});
+function options(id,values,map,value){
+  const select=$(id);
+  select.replaceChildren(...values.map(k=>new Option(map[k],k,false,k===value)));
+  select.value=value;
+}
+function bar(value,max,rate=false){
+  return '<div class="track '+(rate?'rate':'')+'"><i style="width:'+Math.max(.3,value/max*100)+'%"></i></div>';
+}
+function size(v){return v>=1e6?fmt(v/1e6,2)+" MB":fmt(v/1e3,1)+" kB";}
+function render(){
+  const series=data[state.suite], section=series[state.mode], stats=section[state.case], keys=Object.keys(stats);
+  const a=stats.aca15,b=stats[state.base],base=methods[state.base],n=a.rounds.length;
+  const names=labels(),tab=state.suite==="tables",disk=state.mode==="files";
+  const modes={files:t("파일 복원","File restore"),memory:t("메모리 · 단일 스레드","Serial RAM")};
+  const title=t("무손실 압축과 복원 속도","Lossless size and restore speed");
+  document.documentElement.lang=state.en?"en":"ko";
+  document.title="ACA 0.15 · "+title;
+  const text={title,locale:t("English","한국어"),intro:t("같은 원본으로 만든 압축 파일의 크기와 복원 시간을 비교합니다.","Compare complete archives from identical inputs and inspect the repeated timings."),
+    suiteTitle:t("공개 자료","Public suite"),tables:t("표·JSON","Tables"),classic:t("기존 5종","Classic"),
+    caseTitle:t("데이터셋","Dataset"),modeTitle:t("복원 조건","Restore mode"),baseTitle:t("비교 기준","Reference"),
+    current:"ACA 0.15  /  "+$(tab?"tables":"classic").id.toUpperCase()+"  /  "+names[state.case]+"  /  "+modes[state.mode],
+    check:"✓ "+n+t("회 검증"," verified rounds"),compare:t("압축기별 비교","All methods"),baseLabel:base,
+    timeTitle:t("회차별 시간과 정확한 크기","Round times and exact sizes"),
+    roundNote:t("단위는 밀리초입니다. 여러 자료에서는 같은 회차의 시간을 합쳤습니다.","Times in milliseconds. For multiple inputs each column sums times from the same round."),
+    stageTitle:t("단계별 압축 크기","Size by transform"),stageNote:t("같은 묶음과 Zstd 22로 다시 압축한 결과입니다. 고정 헤더를 포함한 바이트 단위입니다.","Same cuts and Zstd 22 at every stage, in bytes including fixed archive overhead.")};
+  Object.entries(text).forEach(([id,value])=>$(id).textContent=value);
+  $("tables").setAttribute("aria-pressed",String(tab));$("classic").setAttribute("aria-pressed",String(!tab));
+  options("mode",Object.keys(series),modes,state.mode);$("mode").disabled=!tab;
+  options("cases",Object.keys(section),names,state.case);
+  options("base",keys.filter(k=>k!=="aca15"),methods,state.base);
+  const method=t("압축 방식","Method"),speed=t("복원 속도","Restore speed"),packed=t("압축 크기","Archive size");
+  const gain=(1-a.size/b.size)*100, ratio=a.speed/b.speed, wins=a.rounds.filter((s,i)=>s<b.rounds[i]).length;
+  const amount=gain===0?t("크기가 같습니다","the sizes match"):fmt(Math.abs(gain),Math.abs(gain)<1?2:1)+"% "+(gain>0?t("작습니다","smaller"):t("큽니다","larger"));
+  const kpi=(name,value,sub)=>'<div><span>'+name+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>';
+  $("kpis").innerHTML=kpi(t("원본 크기","Original size"),size(a.raw),fmt(a.raw,0)+t(" 바이트"," bytes"))
+    +kpi(packed,size(a.size),t("원본의 ","")+ "<b>"+fmt(100*a.size/a.raw,2)+"%</b>"+t(""," of original"))
+    +kpi(speed,fmt(a.speed,1)+' <span>MiB/s</span>',t("복원 시간 ","Time ")+fmt(a.seconds*1000,2)+" ms");
+  const ratioText=fmt(ratio,ratio>0.995&&ratio<1.005?4:2)+"×";
+  $("comp").innerHTML=t(
+    base+"와 비교하면 압축 파일은 <em>"+amount+"</em>. 복원 처리량은 <em>"+ratioText+"</em>이며 "+n+"회 중 "+wins+"회 더 빨랐습니다.",
+    "Compared with "+base+", "+(gain===0?amount:"the archive is <em>"+amount+"</em>")+". Throughput is <em>"+ratioText+"</em>. ACA restored faster in "+wins+" of "+n+" rounds.");
+  const maxSize=Math.max(...keys.map(k=>stats[k].size)),maxSpeed=Math.max(...keys.map(k=>stats[k].speed));
+  const label=k=>k=== "aca15"?"selected":k===state.base?"base":"";
+  const cell=(name,track,value)=>'<div class="value"><span class="axis">'+name+'</span>'+track+'<strong>'+value+'</strong></div>';
+  const order=["aca15","deep15","aca14","zstd6","zstd22","xz9e"].filter(k=>keys.includes(k));
+  $("charts").innerHTML='<div class="chartrow heading"><div>'+method+'</div><div>'+packed+t(" ↓  작을수록 좋음"," ↓  smaller is better")+'</div><div>'+speed+' ↑  MiB/s</div></div>'
+    +order.map(k=>'<div class="chartrow '+label(k)+'"><div class="method">'+methods[k]+'</div>'
+      +cell(t("크기 ↓","Size ↓"),bar(stats[k].size,maxSize),size(stats[k].size))
+      +cell("MiB/s ↑",bar(stats[k].speed,maxSpeed,true),fmt(stats[k].speed,2))+'</div>').join("");
+  $("context").textContent=disk
+    ?t("ACA는 최대 4개 작업 스레드로 파일을 복원했습니다. TAR 방식은 Windows에서 별도 프로세스를 시작하는 시간을 포함합니다. 작은 자료에서는 이 차이가 크게 나타납니다.",
+       "ACA restored files with up to four workers. The TAR measurements include Windows process startup, which matters most for small inputs.")
+    :t("미리 읽은 압축 데이터를 단일 스레드로 복원하고 SHA-256을 계산했습니다. 이 조건에는 디스크 입출력과 외부 프로그램 시작 시간이 포함되지 않습니다.",
+       "Each preloaded archive was decoded serially with SHA-256 verification. Timings exclude disk I/O and process startup.");
+  $("roundData").innerHTML='<table><thead><tr><th scope="col">'+method+'</th><th scope="col">'+t("바이트","Bytes")+'</th>'
+    +a.rounds.map((_,i)=>'<th scope="col">#'+(i+1)+'</th>').join("")+'</tr></thead><tbody>'
+    +order.map(k=>'<tr class="'+label(k)+'"><th scope="row">'+methods[k]+'</th><td>'+fmt(stats[k].size,0)+'</td>'
+      +stats[k].rounds.map(v=>'<td>'+fmt(v*1000,2)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+  const steps=data.study[state.case];
+  $("stagePanel").hidden=!steps;
+  if(steps){
+    const names=t(["원본 그대로","열 분리","열별 사전","숫자 차분","공통 배수","다른 열로 예측","행 분할","키별 이전 값","큰 값 별도 저장"],
+                  ["Plain","Separate columns","Local dictionaries","Numeric differences","Common factors","Related columns","Partition rows","Keyed history","Sparse outliers"]);
+    $("steps").innerHTML=steps.map((v,i)=>'<div class="stage"><span>'+names[i]+'</span>'+bar(v,Math.max(...steps))+'<span>'+fmt(v,0)+'</span></div>').join("");
+  }
+  $("foot").innerHTML='<p>'+t(
+    "각 자료의 복원 시간 중앙값을 합산하고 전체 원본 크기를 나눠 처리량을 구했습니다. 1 MB는 1,000,000바이트, 1 MiB는 1,048,576바이트입니다.",
+    "Throughput divides total input by the sum of per-dataset median times. 1 MB = 1,000,000 bytes. 1 MiB = 1,048,576 bytes.")+'</p><p>'+t(
+    "Windows에서 파일 복원 404회와 메모리 복원 216회를 확인했습니다. 전체 결과는 자료 구성과 시스템에 따라 달라집니다. 이 페이지는 인터넷 연결 없이 작동합니다.",
+    "Verified 404 file restores and 216 RAM restores on Windows. Results depend on the inputs and system. This page works offline.")+'</p>';
+}
+for(const key of ["tables","classic"]){
+  $(key).addEventListener("click",()=>{
+    if(state.suite===key)return;
+    state.suite=key;state.case="all";state.mode="files";
+    if(!(state.base in data[key].files.all))state.base="xz9e";
+    render();
+  });
+}
+for(const id of ["cases","mode","base"]){
+  $(id).addEventListener("change",e=>{state[id==="cases"?"case":id]=e.target.value;render();});
+}
+$("locale").addEventListener("click",()=>{state.en=!state.en;render();});
+render();
+</script>
+</body>
+</html>

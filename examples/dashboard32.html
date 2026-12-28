@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ACA 0.32 · 압축 크기와 복원 속도</title>
+<style>
+:root{--ink:#132e35;--soft:#51666b;--rule:#d8e2df;--paper:#f3f6f4;--panel:#fff;--teal:#087367;--pale:#e2f4ef;--coral:#ae4b31;--blue:#385eb2;--shade:#f6f9f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI","Malgun Gothic",sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,3vw,40px);letter-spacing:-.052em;line-height:1.22}
+h2{font-size:20px;letter-spacing:-.036em}
+small,.muted,.help{color:var(--soft);font-size:13px}
+button,input,select{font:inherit;font-size:14px;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2c8add;outline-offset:3px}
+button:hover{text-decoration:underline;text-underline-offset:4px}
+main,header{max-width:1152px;margin:auto;padding:0 24px}
+header,.flex{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+header{padding-top:26px;padding-bottom:20px}
+.brand{font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.brand span{font-weight:500;font-size:13px;border-left:1px solid #b6c5c2;padding:0 10px;color:var(--soft)}
+#lang{font-size:13px;font-weight:700;border-radius:20px;padding:5px 13px;border:1px solid #bdceca;background:#fff}
+.intro{margin:10px 0 23px}
+#lead{margin-top:9px;color:var(--soft);max-width:915px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:18px;overflow:hidden;margin-bottom:16px}
+.filters{display:grid;grid-template-columns:1.15fr 1.25fr 1.15fr 1fr;gap:14px;padding:19px 21px}
+label,.label{display:block;color:var(--soft);font-weight:620;font-size:13px}
+select,input,.switch{display:block;width:100%;background:var(--shade);border:1px solid var(--rule);border-radius:9px;margin-top:6px;padding:0 10px;height:41px;color:var(--ink);font-weight:600;min-width:0}
+.switch{display:flex;gap:3px;padding:3px}
+.switch button{display:block;flex:1;border-radius:6px;white-space:nowrap;font-size:13px;font-weight:600}
+.switch [aria-pressed="true"]{background:var(--ink);color:white}
+.floor{position:relative}.unit{position:absolute;right:13px;bottom:10px;font-size:12px;color:var(--soft);pointer-events:none}
+input{padding-right:57px}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;background:#163c40;color:white;margin-bottom:18px;border-radius:17px;overflow:hidden}
+.stat{padding:21px 24px;position:relative}
+.stat+.stat:before{content:"";position:absolute;left:0;top:23px;bottom:23px;width:1px;background:#426266}
+.stat small{color:#c1dad6;font-size:13px}
+.stat strong{display:block;font-size:clamp(21px,2.15vw,29px);letter-spacing:-.04em;line-height:1.2;margin:8px 0 6px}
+.stat:first-child strong{color:#93edcd}
+.stat span{display:block;font-size:13px;color:#e2eeec}
+.section{padding:20px 22px 15px}
+.section p{margin-top:5px}
+#sort,#against{margin:0;width:auto;height:36px;font-size:13px}
+#sorter,#ref{display:flex;align-items:center;gap:10px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:12px 18px;border-top:1px solid #e5ece9}
+th{padding-top:10px;padding-bottom:10px;font-size:12px;color:var(--soft);background:var(--shade);font-weight:650}
+th:first-child,td:first-child{text-align:left;padding-left:23px}
+th:last-child,td:last-child{padding-right:23px}
+th button{font-size:inherit;font-weight:inherit}
+#board th:first-child{width:24%}
+#board td:first-child button{font-weight:680;display:flex;align-items:center;gap:9px}
+.dot{background:var(--teal);border-radius:50%;display:inline-block;width:9px;height:9px;flex:none}
+.dot.past{background:#7f9497}
+.dot.other{background:#bb593c}
+.accepted{background:#f2faf7}
+.selected{background:var(--pale)}
+.selected td:first-child{box-shadow:inset 4px 0 var(--teal)}
+.below{color:#6d7d80}
+.star{color:#087367;font-size:12px;font-weight:750;background:#d0f2e5;border-radius:20px;padding:3px 7px;display:inline-block}
+.bytes{font-weight:630;min-width:126px}
+.bar{height:5px;background:#ebf0ee;border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:#61978d;border-radius:3px}
+.bar i.past{background:#9dafb1}.bar i.other{background:#c97c63}
+.rate{font-weight:700;min-width:103px}
+.speed{width:25%;min-width:170px}
+.track{height:22px;position:relative}
+.track:before{content:"";background:#d6e0de;position:absolute;left:0;right:0;top:10px;height:2px}
+.track i{position:absolute;top:8px;height:6px;width:6px;margin-left:-3px;border-radius:100%;background:#8ba89e}
+.track b{position:absolute;top:4px;width:4px;height:14px;margin-left:-2px;background:#006b5c;border-radius:3px}
+.track b.other{background:var(--coral)}.track b.past{background:#455d68}
+.low{color:var(--teal)}.high{color:var(--coral)}
+.foot{border-top:1px solid var(--rule);padding:14px 22px 17px;line-height:1.7}
+.details .section{background:#fdfefd}
+.details th:nth-child(1){width:24%}
+.details button{font-size:inherit;font-weight:630}
+#casebody button{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#casebody button:disabled{color:var(--ink);text-decoration:none;cursor:default}
+#totals{margin-top:6px;font-weight:630;color:var(--ink)}
+.info{padding:15px 4px 34px;font-size:13px;color:var(--soft)}
+.info div{margin-top:7px}.info h2{font-size:15px;color:var(--ink)}
+#legend{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:12px}
+#legend span{display:flex;align-items:center;gap:5px}
+@media(max-width:880px){
+.filters{grid-template-columns:1fr 1fr}.stat{padding:17px}.stat strong{font-size:20px}
+td,th{padding:11px 12px}.scroll{overscroll-behavior-x:contain}
+}
+@media(max-width:670px){
+main,header{padding-left:13px;padding-right:13px}
+header{padding-top:18px;padding-bottom:13px}.brand span{display:none}
+.filters{padding:14px;gap:12px}.stat{padding:15px 17px}.stats{grid-template-columns:1fr 1fr}
+.stat:first-child{grid-column:1/-1;border-bottom:1px solid #426266}.stat:nth-child(2):before{display:none}
+.stat strong{font-size:19px}.stat:first-child strong{font-size:23px}.stat small,.stat span{font-size:12px}
+.filters label{font-size:12px}select,input{font-size:13px;padding-left:7px}
+.switch button{font-size:12px}
+.section{padding:16px 15px 12px}
+h2{font-size:18px}.foot{padding:12px 15px}.section.flex{gap:10px}
+td,th{font-size:13px}th{font-size:12px}
+td:first-child,th:first-child{padding-left:15px}td:last-child,th:last-child{padding-right:15px}
+#board td:first-child button{font-size:13px}.speed{min-width:110px}
+}
+@media(max-width:365px){.filters,.stats{display:block}.filters>*+*{margin-top:10px}.stat+.stat:before{display:none}}
+@media print{body{background:white}main,header{padding:0}#lang,#sorter{display:none}tr,.stat{break-inside:avoid}.scroll{overflow:visible}th,td{font-size:10px;padding:6px 7px}.panel,.stats{break-inside:avoid}.stats{print-color-adjust:exact}}
+.filters{margin-bottom:0}
+.filters>*{min-width:0}
+.choice{display:flex;align-items:center;gap:13px 20px;flex-wrap:wrap;margin:16px 3px}
+#views{display:flex;gap:5px;flex-wrap:wrap}
+#views button{font-size:13px;background:#fff;border:1px solid #bbc9c7;border-radius:20px;padding:6px 13px;font-weight:650}
+#views button[aria-pressed="true"]{background:#deefeb;color:#095448;border-color:var(--teal)}
+#viewNote{flex:1;min-width:245px;color:#3b5558;font-size:13px}
+#summary{font-size:14px;font-weight:650;color:#24474c;padding:14px 21px;border-top:1px solid var(--rule);background:var(--shade)}
+#totals{font-weight:630}
+#usage,#introBar{max-width:735px}
+@media(max-width:670px){
+  #views button{padding:6px 9px;font-size:12px}
+  .choice{margin:14px 2px}
+  #summary{font-size:13px;padding:11px 14px}
+  .filters select{font-size:12px}
+}
+#choices{padding:18px 22px 20px}
+#limitNote{color:var(--soft);font-size:13px;margin-top:4px}
+#front{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(166px,100%),1fr));gap:9px;margin-top:14px}
+#front button{display:grid;grid-template-rows:auto 1fr auto;gap:5px;text-align:left;align-content:start;padding:12px 14px 13px;border:1px solid var(--rule);background:var(--shade);border-radius:12px;min-width:0}
+#front button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:var(--pale)}
+#front b{font-size:14px;color:var(--ink);font-weight:700}
+#front small{color:var(--soft);font-size:12px}
+#front strong{color:var(--teal);font-size:16px;font-weight:700;letter-spacing:-.02em}
+#front .meter{height:4px;background:#d4e5e3;border-radius:3px;overflow:hidden}
+#front .meter i{display:block;height:100%;background:var(--teal);border-radius:3px}
+#capacity[aria-pressed=true],#slow[aria-pressed=true]{color:white;background:#0a7264}
+#capacity,#slow,#resetFloor{border:1px solid var(--rule);padding:6px 12px;border-radius:8px;font-size:13px;color:var(--soft)}
+#resetFloor:disabled{opacity:.65;cursor:default}
+@media(max-width:600px){#choices{padding:16px 14px}#front{grid-template-columns:repeat(2,minmax(0,1fr))}#front button{padding:10px}#front strong{font-size:14px}#front b{font-size:13px}#choices .flex{gap:6px}#front small{font-size:11px}}
+#paired{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:4px 24px 0}
+#paired>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;color:var(--soft);font-size:13px}
+#paired strong{color:var(--ink);font-size:20px;font-weight:680;white-space:nowrap}
+#paired small{font-size:13px;color:var(--soft);font-weight:500}
+.compareTrack{grid-column:1/-1;height:5px;border-radius:6px;overflow:hidden;background:#dfebe9}
+.compareTrack i{display:block;height:100%;background:var(--teal);border-radius:6px}
+#pairNote{font-size:12px;color:var(--soft);padding:4px 24px 13px;margin:9px 0 0;line-height:1.6}
+.details table{min-width:890px}
+@media(max-width:730px){#paired{gap:12px;padding:0 14px}#paired>div{display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:12px}#paired span{min-height:2.8em}#pairNote{padding:5px 14px 12px}#paired strong{font-size:18px}}
+#scaling label{min-width:185px}#workerCase{margin-top:4px}#workerNote{max-width:675px}
+@media(max-width:700px){#scaling .flex{align-items:stretch;flex-direction:column}#scaling label{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a7264"/><g fill="#e0fff4"><rect x="7" y="7" width="18" height="4" rx="1.7"/><rect x="7" y="14" width="13" height="4" rx="1.7"/><rect x="7" y="21" width="8" height="4" rx="1.7"/></g></svg>
+    ACA 0.32 <span id="brand"></span>
+  </div>
+  <button id="lang" type="button">English</button>
+</header>
+<main>
+  <div class="intro"><h1 id="title"></h1><p id="lead"></p></div>
+  <section class="panel filters" id="filters">
+    <label><span id="suiteTitle"></span><select id="suite"></select></label>
+    <label><span id="caseTitle"></span><select id="case"></select></label>
+    <div><div class="label" id="modeTitle"></div><div class="switch" role="group" aria-labelledby="modeTitle"><button id="files" type="button"></button><button id="memory" type="button"></button></div></div>
+    <label class="floor"><span id="floorTitle"></span><input id="floor" type="number" min="0" value="0" step="any" inputmode="decimal"><span id="unit" class="unit">MiB/s</span></label>
+  </section>
+  <div class="choice">
+    <div id="views" role="group"></div>
+    <p id="viewNote"></p>
+  </div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <section id="choices" class="panel" aria-labelledby="limitTitle">
+    <div class="flex"><h2 id="limitTitle"></h2><div class="flex"><button type="button" id="capacity" aria-pressed="false"></button><button type="button" id="slow" aria-pressed="false"></button><button id="resetFloor" type="button"></button></div></div>
+    <p id="limitNote"></p>
+    <div role="group" aria-labelledby="limitTitle" id="front"></div>
+  </section>
+  <section class="panel">
+    <div class="section flex">
+      <div><h2 id="compareTitle"></h2><p id="subtitle" class="muted"></p></div>
+      <label id="sorter"><span id="sortTitle"></span><select id="sort"></select></label>
+    </div>
+    <div class="scroll" role="region" aria-labelledby="compareTitle" tabindex="0">
+      <table id="board"><thead id="head"></thead><tbody id="body"></tbody></table>
+    </div>
+    <div id="summary" aria-live="polite"></div>
+    <div class="foot help"><div id="introBar"></div><div id="legend"></div></div>
+  </section>
+  <section class="panel details">
+    <div class="section flex">
+      <div><h2 id="detailTitle"></h2><p id="detailNote" class="muted"></p></div>
+      <label id="ref"><span id="refTitle"></span><select id="against"></select></label>
+    </div>
+    <div id="paired" aria-live="polite"></div>
+    <p id="pairNote"></p>
+    <div class="scroll" role="region" aria-labelledby="detailTitle" tabindex="0">
+      <table><thead id="casehead"></thead><tbody id="casebody"></tbody></table>
+    </div>
+    <div class="foot help"><div id="usage"></div><div id="totals"></div></div>
+  </section>
+  <section class="panel details" id="together" aria-labelledby="groupTitle" hidden>
+    <div class="section"><h2 id="groupTitle"></h2><p id="groupNote" class="muted"></p></div>
+    <div class="scroll" role="region" aria-labelledby="groupTitle" tabindex="0">
+      <table><thead id="groupHead"></thead><tbody id="groupBody"></tbody></table>
+    </div>
+    <div class="foot help" id="groupTotal" aria-live="polite"></div>
+  </section>
+  <section class="panel details" id="scaling" aria-labelledby="workerTitle">
+    <div class="section flex">
+      <div><h2 id="workerTitle"></h2><p id="workerNote" class="muted"></p></div>
+      <label><span id="workerChoice"></span><select id="workerCase"></select></label>
+    </div>
+    <div class="scroll" role="region" aria-labelledby="workerTitle" tabindex="0">
+      <table><thead id="workerHead"></thead><tbody id="workerBody" aria-live="polite"></tbody></table>
+    </div>
+    <div class="foot help" id="workerTotal"></div>
+  </section>
+  <section class="info"><h2 id="aboutTitle"></h2><div id="scope"></div><div id="notes"></div><div id="environment"></div></section>
+</main>
+<script id="measurements" type="application/json">__AC32_DATA__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const db = JSON.parse(el("measurements").textContent);
+const settings = {ko:true,suite:"slices",group:"all",mode:"files",view:"direct",sort:"size",active:"deep32",against:"deep31",floor:0,worst:false,budget:false};
+const suites = {
+  slices:["두 번째 구간 · 파일 3개","Second slices · 3 separate files"],
+  volume:["두 번째 구간 · 한 폴더","Second slices · one folder"],
+  drums:["드럼 MIDI · 공개 분할 3개","Groove MIDI · 3 public splits"],
+  takes:["드럼 MIDI · 개별 파일 1,150개","Groove MIDI · 1,150 files"],
+  models:["3D · 정점 비중이 큰 모델 4개","3D · 4 geometry-heavy GLBs"],
+  textures:["3D · 이미지 비중이 큰 모델 3개","3D · 3 texture-heavy GLBs"],
+  gallery:["3D · 같은 모델 7개 묶음","3D · Same 7 GLBs in one folder"],
+  pitch:["기존 · 음높이","Earlier · Pitch"],
+  velocity:["기존 · 타건 세기","Earlier · Velocity"],
+  midi:["기존 · MIDI 원본","Earlier · MIDI bytes"],
+  generated:["합성 대조군 4종","4 synthetic controls"],
+  prefixes:["공개 파일 4개 · 개별","4 individual prefixes"],
+  bundle:["공개 파일 4개 · 묶음","Same 4 files bundled"],
+  texts:["기존 원문 10종","10 earlier texts"],
+
+  history:["버전 이력 6종","6 version histories"],
+  macro:["대용량·혼합 5종","5 mixed corpora"]
+};
+const views = {
+  direct:["단일 스트림","Direct streams"],
+  tar:["TAR 비교","TAR archives"],
+  same:["판독기 비교","Same archive"]
+};
+const captions = {
+  IORTestGrid:["IORTestGrid","IORTestGrid"],
+  TransmissionOrderTest:["TransmissionOrderTest","TransmissionOrderTest"],
+  ScatteringSkull:["ScatteringSkull","ScatteringSkull"],
+  ToyCar:["ToyCar","ToyCar"],
+  SheenChair:["SheenChair","SheenChair"],
+  WaterBottle:["WaterBottle","WaterBottle"],
+  BarramundiFish:["BarramundiFish","BarramundiFish"],
+  lateenglish:["영어 · 뒤쪽 50 MiB","English · second 50 MiB"],latesources:["소스 코드 · 뒤쪽 50 MiB","Code · second 50 MiB"],
+  latedblp:["DBLP XML · 뒤쪽 50 MiB","DBLP XML · second 50 MiB"],library:["세 구간 묶음","Three slices in one folder"],
+  drumtest:["드럼 · 평가","Groove · test"],drumvalidation:["드럼 · 검증","Groove · validation"],drumtrain:["드럼 · 학습","Groove · train"],
+  sessions:["연주 1,150개","1,150 performances"],
+  combined:["모델 7개 묶음","Seven GLBs"],
+  pitchtest:["음높이 · 평가","Pitch · test"],pitchvalidation:["음높이 · 검증","Pitch · validation"],pitchtrain:["음높이 · 학습","Pitch · train"],
+  velocitytest:["세기 · 평가","Velocity · test"],velocityvalidation:["세기 · 검증","Velocity · validation"],velocitytrain:["세기 · 학습","Velocity · train"],
+  miditest:["MIDI · 평가","MIDI · test"],midivalidation:["MIDI · 검증","MIDI · validation"],miditrain:["MIDI · 학습","MIDI · train"],
+  translated:["일정한 차이","Fixed offsets"],warped:["일부 값 변형","Perturbed offsets"],
+  noise64:["무작위 64종","64 symbols"],noise256:["무작위 256종","256 symbols"],
+  all:["전체","All cases"],excluding_enwik9:["enwik9 제외","Excluding enwik9"],
+  excluding_gzipzones:["gzip 배포본 제외","Excluding .tar.gz files"],
+  english:["영문","English"],sources:["소스 코드","Source code"],dblp:["DBLP XML","DBLP XML"],pitches:["음높이","Pitch values"],
+  collection:["파일 4개 묶음","Four-file bundle"],
+  kaist:["한국어 KAIST","Korean KAIST"],kgsd:["한국어 GSD","Korean GSD"],jgsd:["일본어 GSD","Japanese GSD"],zgsd:["중국어 GSD","Chinese GSD"],
+  rgsd:["러시아어 GSD","Russian GSD"],ewt:["영어 EWT","English EWT"],dgsd:["독일어 GSD","German GSD"],vtb:["베트남어 VTB","Vietnamese VTB"],
+  bible:["Bible","Bible"],world:["World","World"],
+
+  amalgamation:["SQLite C 소스","SQLite C sources"],cldrcore:["CLDR JSON","CLDR JSON"],
+  icudata:["ICU 리소스","ICU resources"],ucd:["유니코드 문자표","UnicodeData"],
+  zones:["시간대 원문","Time zone text"],gzipzones:["시간대 gzip 배포본","Time zone .tar.gz"],
+  enwik9:["enwik9","enwik9"],silesia:["Silesia","Silesia"],sqlite:["SQLite","SQLite"],
+  cpython:["CPython","CPython"],cldr:["CLDR","CLDR"]
+};
+
+const names = {
+  aca31:["0.31 기본","0.31 Balanced"],aca32:["0.32 기본","0.32 Balanced"],
+  fast31:["0.31 고속","0.31 Fast"],fast32:["0.32 고속","0.32 Fast"],
+  deep31:["0.31 최고 압축","0.31 Deep"],deep32:["0.32 최고 압축","0.32 Deep"],
+  pair31:["0.31 기본 + 구문·이동","0.31 Balanced + phrases & shifts"],pair32:["0.32 기본 + 구문·이동","0.32 Balanced + phrases & shifts"],
+  raw6:["Zstd 6","Zstd 6"],raw22:["Zstd 22","Zstd 22"],raw9e:["XZ 9e","XZ 9e"],
+  zstd6:["TAR + Zstd 6","TAR + Zstd 6"],zstd22:["TAR + Zstd 22","TAR + Zstd 22"],xz9e:["TAR + XZ 9e","TAR + XZ 9e"]
+};
+const say = (ko,en) => settings.ko ? ko : en;
+const label = key => say(...captions[key]);
+const method = key => settings.view==="same" ? "ACA 0."+key.slice(-2)+say(" 판독기"," reader") : say(...names[key]);
+const color = k => /^(aca|pair|fast|deep)/.test(k)?(k.endsWith("32")?"current":"past"):"other";
+const viewKeys = () => settings.suite==="macro"?["tar"]:db[settings.suite].methods.includes("raw9e")?Object.keys(views):["tar","same"];
+const methods = () => {
+  if(settings.view==="same")return ["aca31","aca32"];
+  const exclude=settings.view==="direct"?["zstd6","zstd22","xz9e"]:["raw6","raw22","raw9e"];
+  return db[settings.suite].methods.filter(k=>!exclude.includes(k));
+};
+const countsLabel = key => /^(aca|fast|pair|deep)/.test(key)?say("독립 그룹이 없습니다.","No independently stored groups."):say("자료마다 TAR 하나를 압축합니다.","Each TAR archive contains one case.");
+const columns = () => (settings.view==="same"?"same_":"")+settings.mode;
+const formatters = [0,1,2].map(d=>new Intl.NumberFormat("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}));
+const number = (x,d=0) => formatters[d].format(x);
+const bytes = x => number(x)+" B";
+const rate = x => number(x,2)+" MiB/s";
+const delta = (x,y) => (x===y?"0.00":(x>y?"+":"−")+number(100*Math.abs(x/y-1),2))+"%";
+const change = (x,y,lower) => '<span class="'+(x===y?"":((x<y)===lower?"low":"high"))+'">'+delta(x,y)+'</span>';
+const put = (id,t) => el(id).textContent=t;
+const options = (id,values,get,key) => {
+  el(id).innerHTML=values.map(k=>'<option value="'+k+'">'+get(k)+'</option>').join("");
+  el(id).value=key;
+};
+function selectCases(){
+  const doc=db[settings.suite],g=settings.group;
+  if(g==="all")return doc.cases;
+  if(g==="excluding_enwik9")return doc.cases.slice(1);
+  if(g==="excluding_gzipzones")return doc.cases.filter(c=>c!=="gzipzones");
+
+  return [g];
+}
+function metric(values,key){
+  const [n,b,t,times]=values;
+  const series=times.map(v=>n/1048576/v);
+  return {key,n,b,t,s:settings.worst?Math.min(...series):n/1048576/t,series};
+}
+function measure(group,key){
+  return metric(db[settings.suite][columns()][group][key],key);
+}
+
+function eligible(r){
+  return settings.budget ? !settings.floor||r.b<=settings.floor : r.s>=settings.floor;
+}
+function ranking(){
+  const items=methods().map(k=>measure(settings.group,k));
+  const bySize=(a,b)=>a.b-b.b || b.s-a.s;
+  const bySpeed=(a,b)=>b.s-a.s || a.b-b.b;
+  const best=items.filter(eligible).sort(settings.budget?bySpeed:bySize)[0];
+  const quickest=items.slice().sort(bySpeed)[0];
+  if(settings.sort==="size")items.sort(bySize);
+  if(settings.sort==="rate")items.sort(bySpeed);
+  return {items,best,quickest};
+}
+function labels(){
+  const same=settings.view==="same";
+  document.documentElement.lang=say("ko","en");
+  put("lang",say("English","한국어"));
+  put("brand",say("공개 벤치마크","Public benchmarks"));
+  put("title",say("압축 크기와 복원 속도","Archive size and restore speed"));
+  document.title="ACA 0.32 · "+el("title").textContent;
+  put("lead",say("ACA의 버전 번호는 복원에 쓴 판독기입니다. 같은 압축 설정끼리는 두 판독기가 바이트까지 같은 0.31 압축본을 읽습니다. 아래에서 작업자 수에 따른 속도도 비교해 보세요.","ACA version numbers identify the readers. Both read the exact same 0.31 archive for each profile. A separate table below compares worker counts."));
+  put("suiteTitle",say("자료 모음","Suite"));
+  put("caseTitle",say("평가 범위","Scope"));
+  put("modeTitle",say("복원 방식","Restore test"));
+  put("files",say("파일","Files"));
+  put("memory",say("메모리","Memory"));
+  put("floorTitle",settings.budget?say("압축 크기 상한","Size limit"):say("최소 복원 속도","Speed floor"));
+  put("unit",settings.budget?"B":"MiB/s");
+  el("floor").style.paddingRight=settings.budget?"28px":"57px";
+  el("floor").step=settings.budget?"1":"any";
+  el("floor").inputMode=settings.budget?"numeric":"decimal";
+  put("sortTitle",say("정렬","Sort by"));
+  put("refTitle",say("비교 대상","Reference"));
+  put("compareTitle",say(...views[settings.view]));
+  put("aboutTitle",say("측정 조건과 해석","How to read these results"));
+  options("suite",Object.keys(suites),k=>say(...suites[k]),settings.suite);
+  const groups=Object.keys(db[settings.suite][columns()]).filter(k=>!db[settings.suite].cases.includes(k));
+  el("views").setAttribute("aria-label",say("비교 방법","Comparison"));
+  el("views").innerHTML=viewKeys().map(k=>'<button type="button" data-view="'+k+'" aria-pressed="'+(settings.view===k)+'">'+say(...views[k])+'</button>').join("");
+  put("viewNote",same?
+    say("두 판독기가 바이트까지 같은 0.31 기본 압축본을 읽습니다.","Both readers open byte-identical 0.31 Balanced archives."):
+    settings.view==="direct"?say("Zstd와 XZ는 원본 파일만 압축합니다. 파일명과 검증용 해시 비용은 ACA만 부담합니다.","Zstd and XZ compress just the file. Only ACA pays for the filename and verification hash."):
+    say("Zstd와 XZ는 자료별 TAR를 압축합니다. 파일 복원 시간은 bsdtar 실행을 포함합니다.","Zstd and XZ compress one TAR per case. File restore timings include bsdtar startup."));
+  options("case",[...groups,...db[settings.suite].cases],label,settings.group);
+  const order={size:["작은 순","Size"],rate:["빠른 순","Speed"],preset:["설정별","Preset"]};
+  options("sort",Object.keys(order),k=>say(...order[k]),settings.sort);
+  options("against",methods(),method,settings.against);
+  el("head").innerHTML="<tr>"+[
+    say("방법","Method"),say("압축 크기","Archive bytes"),say("원본 대비","% of input"),
+    settings.worst?say("최저 MiB/s","Slowest MiB/s"):say("복원 MiB/s","MiB/s"),say("회차별 속도","Speed by round"),say("기준 통과","Qualifies")
+  ].map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr>";
+  el("casehead").innerHTML="<tr>"+[say("자료","Case"),say("압축 크기","Size"),say("크기 차이","Size change"),say("복원 MiB/s","MiB/s"),say("속도 차이","Speed change"),say("빠른 회차","Faster rounds"),say("동시 처리 / 전체","Pipelined / total")].map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr>";
+  const context={
+    slices:say("Pizza & Chili의 영어·소스 코드·DBLP XML에서 50 MiB부터 100 MiB까지 가져온 구간입니다. 0.31에서 측정한 구간을 다시 읽었습니다.","The second 50 MiB slices of English, source code and DBLP XML from Pizza & Chili were already evaluated in 0.31."),
+    volume:say("같은 세 구간을 한 폴더로 묶었습니다. 개별 압축과 입력 내용이 같으므로 두 결과를 합산하지 마세요.","One folder containing the same three slices. Count these bytes once across both layouts."),
+    drums:say("Groove MIDI Dataset 1.0.0의 원본 1,150개를 공식 분할별로 묶었습니다. 각 파일 앞에는 4바이트의 길이를 붙였습니다.","The three official Groove MIDI Dataset splits include all 1,150 performances. A four-byte length precedes each file."),
+    takes:say("같은 연주 1,150개를 개별 .mid 파일로 담았습니다. 분할별 스트림과 달리 길이 정보 4,600바이트가 없고, 파일 복원 속도에는 각 파일을 만드는 시간이 들어갑니다.","The same 1,150 takes as individual .mid files. The folder omits the 4,600 length bytes. File restoration includes creating all 1,150 files."),
+    models:say("공개 GLB 원본 네 개를 각각 압축했습니다. 대응하는 glTF의 .bin 크기가 GLB의 절반 이상인 모델입니다. 모든 바이트를 검사합니다.","Four complete GLBs archived separately. The companion .bin files are at least half as large as the GLB. Every byte is verified."),
+    textures:say("별도 glTF의 .bin 크기가 원본 GLB의 절반 미만인 세 모델입니다. 이미지까지 포함한 파일 전체로 비교합니다.","Three complete GLBs with companion .bin sizes below half the GLB size. Images are included in every comparison."),
+    gallery:say("앞의 모델 일곱 개를 원본 파일명으로 한 폴더에 담았습니다. 개별 압축 결과와 같은 입력이므로 용량을 중복 합산하지 않습니다.","The same seven GLBs in one folder under the original filenames. Count the individual and grouped experiments separately."),
+    pitch:say("IMSLP 공개 MIDI 1,113개에서 음을 시작할 때의 음높이를 한 바이트씩 모았습니다. 세 분할 이름은 출처의 분류이며 ACA는 이 자료로 학습하지 않았습니다.","One byte per positive note-on pitch in 1,113 IMSLP files. The partition names come from the source. ACA was not trained on this data."),
+    velocity:say("같은 음을 누르는 세기만 순서대로 모았습니다. 음높이와 원본 MIDI는 별도로 비교합니다.","Attack velocity in the same event order. Pitch values and original MIDI bytes are separate workloads."),
+    midi:say("모든 원본 MIDI 앞에 길이를 4바이트로 붙여 분할별로 연결했습니다. 이 결과에 두 분석 결과의 크기를 더하지 마세요.","Every original MIDI file, prefixed by its four-byte length, concatenated per partition. Do not add the two projections to the raw bytes."),
+    generated:say("일정한 차이로 반복되는 데이터와 일부 값이 변경된 데이터, 64종과 256종의 무작위 데이터를 각각 1 MiB씩 만들었습니다.","Four generated controls of 1 MiB each. Repeated profiles with offsets, a perturbed variant, and two uniform random alphabets."),
+    prefixes:say("Pizza & Chili의 영문·코드·XML·음높이 자료입니다. 0.27에서 사용한 50 MiB 파일 네 개를 개발 중에도 살펴봤습니다.","The same four 50 MiB Pizza & Chili prefixes used in 0.27 and during development."),
+    bundle:say("앞의 네 파일을 같은 폴더에 담았습니다. 두 모음의 내용이 같으므로 입력 크기를 합산하지 마세요.","The same four inputs in one folder. The bundle repeats the individual inputs, so count these bytes only once."),
+    texts:say("0.21에서 사용한 공개 원문 10종입니다. 짧은 다국어 자료에서 압축 크기와 복원 속도가 달라지는지 살펴볼 수 있습니다.","Ten public texts from 0.21, including eight Universal Dependencies corpora. Use these results to check shorter multilingual inputs."),
+
+    history:say("0.24에서 측정한 공개 파일 284개입니다. 원문과 미리 압축된 배포본이 함께 들어 있습니다.","The 284 public files from 0.24 cover both original text and compressed release packages."),
+
+    macro:say("기존 자료의 결과입니다. enwik9가 원본 바이트의 약 77%를 차지해 나머지 4개 결과도 따로 표시합니다.","These regression cases were also used during development. enwik9 is about 77% of the input by size. The other four are also available separately.")
+  };
+  put("scope",context[settings.suite]);
+  put("environment",say("테스트 환경은 Ryzen 7 7800X3D, 64 GiB, Windows 11, CPython 3.15.0입니다. 실제 프로젝트의 크기와 속도는 데이터와 저장장치에 따라 달라집니다.","Ryzen 7 7800X3D, 64 GiB, Windows 11, CPython 3.15.0. Results depend on hardware, storage and input structure."));
+  const legend=[["current","ACA 0.32"],["past","ACA 0.31"]];
+  if(!same)legend.push(["other",say("외부 압축기","Other codecs")]);
+  el("legend").innerHTML=legend.map(([c,t])=>'<span><i class="dot '+c+'"></i>'+t+'</span>').join("");
+}
+function chip(t,v,h){
+  return '<div class="stat"><small>'+t+'</small><strong>'+v+'</strong><span>'+h+'</span></div>';
+}
+function frontier(items){
+  const points=[];
+  // A higher speed floor can only move the answer toward a larger archive.
+  for(const r of items.slice().sort((a,b)=>a.b-b.b || b.s-a.s)){
+    const prev=points[points.length-1];
+    if(!prev||r.s>prev.s)points.push(r);
+  }
+  return points;
+}
+function choices(items,best){
+  const points=frontier(items);
+  const first=points[0], top=points[points.length-1].s;
+  put("capacity",say("용량 상한 사용","Limit bytes"));
+  el("capacity").setAttribute("aria-pressed",String(settings.budget));
+  put("limitTitle",settings.budget?say("용량에 따른 최고 속도","Fastest restore at each size"):say("속도에 따른 최소 크기","Smallest size at each speed"));
+  put("slow",settings.worst?say("최저 속도 적용 중","Using slowest round"):say("최저 속도로 비교","Use slowest round"));
+  el("slow").setAttribute("aria-pressed",String(settings.worst));
+  put("limitNote",settings.worst?say("각 방법의 가장 느린 회차로 정렬과 속도 기준을 적용합니다. 여러 자료는 같은 회차의 시간을 먼저 더했습니다. 향후 속도를 보장하지 않습니다.","Each method uses its slowest measured round for sorting and filtering. Across cases, sum times for each round first. This is no guarantee of future speed."):say("조건을 높일 때 선택이 달라지는 지점입니다. 하나를 누르면 해당 속도를 적용합니다. 크기 증가는 가장 작은 압축본 기준입니다.","These are the points where a higher speed floor changes the recommendation. Select one to apply its speed. Size increases are relative to the smallest archive."));
+  if(settings.budget){
+    const timing=settings.worst?say(" 각 방법의 가장 느린 회차를 적용합니다."," Each method uses its slowest round."):say(" 자료별 복원 시간 중앙값을 합산합니다."," Timings sum per-case medians.");
+    put("limitNote",say("허용할 압축 크기를 바이트로 입력하거나 아래 항목을 누르세요. 0은 제한이 없습니다.","Enter a byte limit or select a point below. Zero removes the limit.")+timing);
+  }
+  put("resetFloor",settings.budget?say("용량 조건 해제","Clear byte limit"):say("속도 조건 해제","Clear speed floor"));
+  el("resetFloor").disabled=!settings.floor;
+  el("front").innerHTML=points.map(r=>{
+    const extra=r.b===first.b?say("최소 크기","Smallest"):say("크기 ","Size ")+delta(r.b,first.b);
+    return '<button type="button" data-limit="'+r.key+'" aria-pressed="'+!!(best&&best.key===r.key)+'">'+
+       '<strong>'+rate(r.s)+'</strong><b>'+method(r.key)+'</b><small>'+bytes(r.b)+'<br>'+extra+'</small>'+
+       '<span class="meter" aria-hidden="true"><i style="width:'+100*r.s/top+'%"></i></span></button>';
+  }).join("");
+}
+el("front").onclick=e=>{
+  const button=e.target.closest("[data-limit]");
+  if(!button)return;
+  const items=frontier(ranking().items);
+  const i=items.findIndex(item=>item.key===button.dataset.limit);
+  if(i<0)return;
+  const r=items[i],lo=Math.floor(r.s*100)/100;
+  const floor=settings.budget?r.b:(i&&lo<=items[i-1].s?r.s:lo);
+  settings.active=r.key;
+  settings.floor=floor;
+  el("floor").value=String(floor);
+  render();
+  el("front").querySelector('[data-limit="'+r.key+'"]').focus({preventScroll:true});
+};
+el("resetFloor").onclick=()=>{
+  settings.floor=0;
+  el("floor").value="0";
+  render();
+  el("floor").focus({preventScroll:true});
+};
+
+function grouping(){
+  const scenes=settings.suite==="gallery";
+  const slices=settings.suite==="volume"||settings.suite==="slices"&&settings.group==="all";
+  const enabled=settings.view!=="direct" && (slices||settings.suite==="gallery"||settings.suite==="bundle"||settings.suite==="prefixes"&&settings.group==="all");
+  el("together").hidden=!enabled;
+  if(!enabled)return;
+  const same=settings.view==="same";
+  put("groupTitle",slices?say("세 구간을 함께 압축한 효과","Bundling the three slices"):scenes?say("모델 일곱 개를 함께 압축한 효과","Bundling the same seven models"):say("네 파일을 함께 압축한 효과","Bundling the same four inputs"));
+  put("groupNote",(slices?say("동일한 설정으로 세 파일을 각각 압축한 합계와 한 폴더로 압축한 결과를 비교합니다. 여러 번 복원하면 초기화 비용도 달라집니다.","Separate totals and the folder use one method. Repeated startup costs can affect speed."):scenes?say("두 모음에서 같은 방법으로 압축한 파일 일곱 개를 합산했습니다. 여러 번 복원하면 초기화 비용도 달라집니다.","Totals across both GLB sets use the same method for all seven individual archives. Repeated startup costs can affect speed."):say("같은 방법으로 만든 압축본 네 개의 합계와 폴더 한 개를 비교합니다. 한 번에 복원하면 초기화 비용도 달라집니다.","Compare the totals for four separate archives with one folder using the same method. Startup overhead also changes."))+(same?say(" 두 방식 모두 0.31 기본 압축본입니다."," Both layouts use 0.31 Balanced archives."):""));
+  el("groupHead").innerHTML="<tr>"+[say("방법","Method"),say("개별 합계 B","Separate B"),say("묶음 B","Grouped B"),say("크기 차이","Size change"),say("개별 MiB/s","Separate MiB/s"),say("묶음 MiB/s","Grouped MiB/s"),say("속도 차이","Speed change")].map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr>";
+  const separate=k=>{
+    if(!scenes)return metric(db[slices?"slices":"prefixes"][columns()].all[k],k);
+    const left=db.models[columns()].all[k],right=db.textures[columns()].all[k];
+    if(left[3].length!==right[3].length)throw Error("Mismatched measurement rounds");
+    return metric([left[0]+right[0],left[1]+right[1],left[2]+right[2],left[3].map((v,i)=>v+right[3][i])],k);
+  };
+  const combined=k=>metric(db[slices?"volume":scenes?"gallery":"bundle"][columns()].all[k],k);
+  el("groupBody").innerHTML=ranking().items.map(({key:k})=>{
+    const a=separate(k),b=combined(k);
+    if(a.n!==b.n)throw Error("Mismatched inputs");
+    return "<tr class='"+(settings.active===k?"selected":"")+"'><td>"+method(k)+"</td><td>"+number(a.b)+"</td><td>"+number(b.b)+"</td><td>"+change(b.b,a.b,true)+"</td><td>"+number(a.s,2)+"</td><td>"+number(b.s,2)+"</td><td>"+change(b.s,a.s,false)+"</td></tr>";
+  }).join("");
+  const a=separate(settings.active),b=combined(settings.active);
+  el("groupTotal").innerHTML="<div>"+method(settings.active)+" · "+bytes(a.b)+" → "+bytes(b.b)+" &nbsp;"+change(b.b,a.b,true)+"</div><div>"+rate(a.s)+" → "+rate(b.s)+" &nbsp;"+change(b.s,a.s,false)+"</div>";
+}
+
+function render(){
+  const {items,best,quickest}=ranking();
+  choices(items,best);
+  const group=settings.group, n=items[0].n;
+  const selected=selectCases();
+  const rounds=items[0].series.length;
+  const top=Math.max(...items.flatMap(r=>[r.s,...r.series]));
+  const longest=Math.max(...items.map(r=>r.b));
+  const maximum=Math.max(1,top);
+  for(const id of ["files","memory"])el(id).setAttribute("aria-pressed",String(id===settings.mode));
+  el("stats").innerHTML=[
+    chip(settings.budget?say("상한 안에서 가장 빠른 복원","Fastest within budget"):say("기준을 만족하는 최소 크기","Smallest meeting the floor"),best?method(best.key):say("해당 없음","No match"),best?bytes(best.b)+" · "+rate(best.s):settings.budget?say("압축 상한을 늘려 보세요.","Try a higher byte limit."):say("최소 속도를 낮춰 보세요.","Try a lower speed floor.")),
+    chip(say("가장 빠른 복원","Fastest restore"),rate(quickest.s),method(quickest.key)),
+    chip(say("원본 크기","Original size"),bytes(n),say(selected.length+"종 · 각 "+rounds+"회",selected.length+" case"+(selected.length===1?"":"s")+" · "+rounds+" rounds"))
+  ].join("");
+  put("subtitle",say("막대가 짧을수록 작고, 점이 오른쪽에 있을수록 빠릅니다.","Shorter bars mean smaller archives. Dots farther right mean faster restores."));
+  el("body").innerHTML=items.map(r=>{
+    const k=r.key, family=color(k);
+    const above=eligible(r), win=best && best.key===k;
+    const row=[win?"accepted":"",k===settings.active?"selected":"",above?"":"below"].join(" ");
+    const track=rate(Math.min(...r.series))+" – "+rate(Math.max(...r.series));
+    const detail=r.series.map(rate).join(" · ");
+    return '<tr class="'+row+'"><td><button type="button" data-method="'+k+'" aria-pressed="'+(k===settings.active)+'"><i class="dot '+family+'"></i>'+method(k)+'</button></td>'+
+      '<td class="bytes">'+number(r.b)+'<div class="bar"><i class="'+family+'" style="width:'+100*r.b/longest+'%"></i></div></td>'+
+      '<td>'+number(100*r.b/n,2)+'%</td><td class="rate">'+number(r.s,2)+'</td>'+
+      '<td class="speed"><div class="track" role="img" aria-label="'+track+'" title="'+detail+'">'+r.series.map(v=>'<i style="left:'+100*v/maximum+'%"></i>').join("")+'<b class="'+family+'" style="left:'+100*r.s/maximum+'%"></b></div></td>'+
+      '<td>'+(win?'<span class="star">'+(settings.budget?say("최속","Fastest"):say("최소","Smallest"))+'</span>':above?say("통과","Yes"):say("미달","No"))+'</td></tr>';
+  }).join("");
+  const bestLabel=settings.budget?say("속도가 같으면 더 작은 압축본을 고릅니다.","Ties on speed favor the smaller archive."):say("크기가 같으면 측정 속도가 높은 방법을 먼저 표시합니다.","Ties on size favor the faster measurement.");
+  put("introBar",(settings.worst?say("각 점은 회차별 속도이고 세로선은 가장 느린 회차입니다. ","Each dot marks a round. The tick marks the slowest round. "):say("막대는 선택 범위에서 가장 큰 압축 파일을 기준으로 합니다. 점은 회차별 속도이고 세로선은 자료별 복원 시간 중앙값을 합산한 속도입니다. ","Bars scale to the largest archive here. Each dot is one round. The tick uses total input divided by the sum of per-case median seconds. "))+bestLabel);
+  const same=settings.view==="same",direct=settings.view==="direct";
+  let note;
+  if(settings.mode==="files"){
+    note=say("ACA는 최대 4개 작업자와 512 MiB 메모리 목표로 복원합니다. ","ACA extracts with up to four workers and a 512 MiB target. ");
+    if(!same)note+=direct?say("단일 스트림은 한 프로세스 안에서 읽기, 복원, SHA-256 계산, 폴더 생성과 쓰기까지 측정합니다. ","Direct stream timings cover reading, decoding, SHA-256, directory creation and writing in one process. "):say("TAR 방식은 작은 파일에서 프로세스 시작 비용의 영향이 큽니다. ","Process startup is significant for small TAR cases. ");
+  }else{
+    note=say("메모리 복원은 데이터를 미리 읽고 한 작업자로 복원과 SHA-256 검사를 합니다. 파일 쓰기는 제외합니다. ","One worker decodes preloaded data and checks SHA-256 in memory. File writes are excluded. ");
+    if(!same&&!direct)note+=say("TAR 방식은 패딩을 포함한 TAR 전체를 풉니다. ","The TAR controls expand all TAR headers and padding. ");
+  }
+  put("notes",note+say("속도는 원본 파일 크기로 계산했습니다. 측정 뒤 파일별 크기와 해시를 다시 확인했습니다.","Rates use original file bytes. Sizes and hashes were checked again after timing."));
+  const key=settings.active, ref=settings.against;
+  grouping();
+  put("detailTitle",method(key)+" · "+say("자료별 차이","Individual cases"));
+  put("detailNote",say("비교 대상보다 크기가 작거나 속도가 빠르면 녹색으로 표시합니다.","Green indicates a smaller size or higher speed than the selected reference."));
+  const matched=same || (color(key)!=="other" && key.slice(0,-2)===ref.slice(0,-2));
+  const used=[0,0], wins=[0,0,0];
+  el("casebody").innerHTML=selected.map(c=>{
+    const a=measure(c,key),b=measure(c,ref);
+    const counts=settings.mode==="files"?db[settings.suite][same?"repeat_assisted":"assisted"][c][key]:null;
+    if(counts)counts.forEach((v,i)=>used[i]+=v);
+    const faster=a.series.filter((v,i)=>v>b.series[i]).length;
+    wins[0]+=Number(matched?a.b===b.b:a.b<b.b);
+    wins[1]+=Number(a.s>b.s);
+    wins[2]+=Number(matched?faster===a.series.length:a.b<b.b&&a.s>b.s);
+    return '<tr><td><button type="button" data-case="'+c+'" '+(c===group?"disabled":"")+'>'+label(c)+'</button></td>'+
+      '<td>'+number(a.b)+'</td><td>'+change(a.b,b.b,true)+'</td><td>'+number(a.s,2)+'</td><td>'+change(a.s,b.s,false)+'</td>'+
+      '<td>'+faster+' / '+rounds+'</td><td>'+(counts?counts[0]+" / "+counts[1]:"—")+'</td></tr>';
+  }).join("");
+  const s=measure(group,key),t=measure(group,ref);
+  const groupStats=say("두 단계를 동시에 실행한 그룹 ","Pipelined group decodes ")+number(used[0])+" / "+number(used[1])+say(" · 모든 회차를 합산했습니다."," · Counted across all rounds.");
+  put("usage",used[1]?groupStats:color(key)!=="other"?say("메모리 복원은 그룹을 한 번에 하나씩 처리합니다. 추가 작업자를 사용하지 않습니다.","The memory trial decodes one group at a time with no helper."):key.startsWith("raw")?say("단일 스트림은 파일 한 개를 직접 압축합니다.","Direct streams compress one file each."):countsLabel(key));
+  const labels=matched?[say("동일한 압축 크기","Identical sizes"),say("더 빠른 복원","Faster restore"),say("매 회차 더 빠름","Faster every round")]:
+     [say("더 작은 압축본","Smaller archives"),say("더 빠른 복원","Faster restore"),say("더 작고 더 빠름","Smaller and faster")];
+  el("paired").innerHTML=wins.map((v,i)=>'<div><span>'+labels[i]+'</span><strong>'+v+' <small>/ '+selected.length+'</small></strong><div class="compareTrack"><i style="width:'+100*v/selected.length+'%"></i></div></div>').join("");
+  put("pairNote",settings.worst?say("자료별 최저 속도를 비교합니다. 빠른 회차는 같은 회차 번호끼리 비교한 횟수입니다.","Compare each case by its slowest speed. Faster rounds compares the same iteration numbers."):say("자료별 중앙값을 비교합니다. 같은 수치는 우위 횟수에서 제외합니다. ‘빠른 회차’는 같은 회차 번호에서 복원이 더 빨랐던 횟수입니다.","Each case uses its median time. Ties do not count as wins. Faster rounds compares runs by iteration number."));
+  const comparison=method(key)+" / "+method(ref);
+  el("summary").innerHTML=comparison+" &nbsp; · &nbsp; "+say("크기 ","Size ")+change(s.b,t.b,true)+" &nbsp; · &nbsp; "+say("속도 ","Speed ")+change(s.s,t.s,false);
+  el("totals").innerHTML=label(group)+" · "+method(key)+" / "+method(ref)+" &nbsp; "+say("크기 ","Size ")+change(s.b,t.b,true)+" &nbsp; "+say("속도 ","Speed ")+change(s.s,t.s,false);
+}
+let workerSelection="all";
+function workers(){
+  const data=db.prefixes.workers;
+  put("workerTitle",say("작업자 수에 따른 복원 속도","Restore speed by worker count"));
+  put("workerNote",say("별도 실험입니다. 50 MiB 파일 네 개를 각각 0.31 최고 압축으로 저장한 뒤 같은 압축본을 7회씩 파일로 복원했습니다. 같은 0.32에서 그룹 내부 병렬 복원을 끈 경우도 측정했습니다. 위 설정과 별개입니다.","Separate experiment. Seven extractions per setting on the same four 50 MiB files in 0.31 Deep archives. Off uses the same 0.32 reader with overlap within groups disabled. The controls above do not apply."));
+  put("workerChoice",say("시험 파일","Test input"));
+  options("workerCase",["all",...db.prefixes.cases],k=>k==="all"?say("4개 합산","All four"):label(k),workerSelection);
+  const rates=(reader,n)=>{
+    const item=data[reader][n];
+    return workerSelection==="all"?item.mib_s:50/item.cases_s[workerSelection];
+  };
+  const top=Math.max(...["aca31","plain32","aca32"].flatMap(k=>[1,2,4].map(n=>rates(k,n))));
+  const cell=(x,color)=>'<td>'+number(x,2)+'<div class="bar"><i class="'+color+'" style="width:'+100*x/top+'%"></i></div></td>';
+  el("workerHead").innerHTML="<tr>"+[say("작업자","Workers"),"0.31",say("0.32 끔","0.32 off"),say("0.32 자동","0.32 auto"),say("0.31 대비","vs 0.31"),say("끔 대비","vs off")].map(t=>"<th scope='col'>"+t+"</th>").join("")+"</tr>";
+  el("workerBody").innerHTML=[1,2,4].map(n=>{
+     const a=rates("aca31",n),solo=rates("plain32",n),b=rates("aca32",n);
+     return '<tr><td>'+n+'</td>'+cell(a,"past")+cell(solo,"other")+cell(b,"current")+'<td>'+change(b,a,false)+'</td><td>'+change(b,solo,false)+'</td></tr>';
+  }).join("");
+  put("workerTotal",say("복원 속도 단위는 MiB/s이며 변화율은 0.32 자동 기준입니다. 파일별 중앙값을 사용했습니다. 합산 속도는 200 MiB를 네 파일의 중앙값 시간 합으로 나눈 값입니다. 그룹 수와 내용에 따라 남는 작업자를 활용할 수 있습니다.","Speeds in MiB/s. Both changes compare 0.32 auto with the named control. Each file uses its median time. The total is 200 MiB divided by the sum of the four medians. Group count and contents determine whether an extra worker can help."));
+}
+el("workerCase").onchange=e=>{workerSelection=e.target.value;workers()};
+function refresh(){labels();workers();render()}
+el("capacity").onclick=()=>{
+  settings.budget=!settings.budget;
+  settings.floor=0;
+  el("floor").value="0";
+  refresh();
+  el("floor").focus({preventScroll:true});
+};
+el("slow").onclick=()=>{settings.worst=!settings.worst;refresh()};
+el("lang").onclick=()=>{settings.ko=!settings.ko;refresh()};
+function view(name){
+  const fromSame=settings.view==="same";
+  settings.view=name;
+  if(!db[settings.suite][columns()][settings.group])settings.group="all";
+  if(name==="same"){
+    settings.active="aca32";settings.against="aca31";
+  }else{
+    if(!methods().includes(settings.active)||fromSame)settings.active="deep32";
+    settings.against=name==="direct"?"raw9e":"xz9e";
+  }
+  refresh();
+}
+el("suite").onchange=e=>{
+  settings.suite=e.target.value;
+  settings.group="all";
+  view(viewKeys().includes(settings.view)?settings.view:"tar");
+};
+el("views").onclick=e=>{
+  const btn=e.target.closest("[data-view]");
+  if(!btn)return;
+  const name=btn.dataset.view;
+  if(name===settings.view)return;
+  view(name);
+  el("views").querySelector('[data-view="'+name+'"]').focus({preventScroll:true});
+};
+for (const id of ["case","sort","against"])el(id).onchange=e=>{settings[id==="case"?"group":id]=e.target.value;render()};
+for (const id of ["files","memory"])el(id).onclick=()=>{settings.mode=id;render()};
+el("floor").oninput=e=>{
+  const value=Number(e.target.value);
+  settings.floor=Number.isFinite(value)?Math.max(0,value):0;
+  render();
+};
+el("body").onclick=e=>{
+  const btn=e.target.closest("[data-method]");
+  if(!btn)return;
+  settings.active=btn.dataset.method;
+  render();
+  el("body").querySelector('[data-method="'+settings.active+'"]').focus({preventScroll:true});
+};
+el("casebody").onclick=e=>{
+  const btn=e.target.closest("[data-case]");
+  if(!btn)return;
+  settings.group=btn.dataset.case;
+  el("case").value=settings.group;
+  render();
+  el("case").focus();
+};
+refresh();
+</script>
+</body>
+</html>

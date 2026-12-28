@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ACA 0.17 · SQLite</title>
+<style>
+:root{--ink:#152333;--dim:#536271;--accent:#146956;--blue:#224dbe;--line:#dce2e9;--down:#964616;--pale:#eaf1ff}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:var(--ink);font:15px/1.52 system-ui,'Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{width:min(1112px,94%);margin:auto;padding:26px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.55rem,3vw,2.28rem);letter-spacing:-.04em;line-height:1.22;margin:12px 0 9px}
+h2{font-size:1.13rem;line-height:1.4}
+h3{font-size:15px}
+p,small{color:var(--dim)}small,footer,.hint{font-size:13px}
+.line,.name,.tabs{display:flex;align-items:center;gap:8px}
+.line{justify-content:space-between;flex-wrap:wrap}
+.name{font-weight:760;font-size:1.16rem}
+.name small{letter-spacing:.1em;font-size:11px}
+.logo{display:block;width:28px;height:28px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #b9c4d2;border-radius:8px;padding:8px 12px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#19304f;color:white;border-color:#19304f}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3175ca;outline-offset:3px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:20px 0}
+.filters>*,.filters label{display:grid;gap:4px;min-width:0}
+.filters span{font-size:13px;font-weight:650;color:var(--dim)}
+.tabs button{flex:1;height:100%;font-weight:650}
+.hero{background:#162d4b;color:white;display:grid;grid-template-columns:1fr 1.05fr;border-radius:16px;padding:22px 26px;gap:34px;align-items:center}
+.hero small,.hero p{color:#c9d8e8}
+#cap{width:100%;height:25px;accent-color:#83d8ce;margin:12px 0 0;cursor:pointer}
+#value{font-size:1.25rem;font-weight:750;color:#98ecdb}
+#answer{padding:3px 0 3px 30px;border-left:1px solid #48617a}
+#answer strong{display:block;font-size:clamp(1.3rem,2.8vw,1.87rem);line-height:1.3;margin:3px 0;color:#98ecdb}
+#answer span{font-weight:650}
+.head{margin:21px 0 9px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card,.panel,details{background:white;border-radius:14px;border:1px solid var(--line);padding:17px 19px}
+.card .line{margin-bottom:9px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metrics strong{display:block;font-size:clamp(19px,2.2vw,25px);letter-spacing:-.03em}
+.good{color:var(--accent)}.bad{color:var(--down)}.same{color:var(--dim)}
+.card footer{border-top:1px solid var(--line);padding-top:9px;margin-top:11px;color:var(--dim)}
+.panel{margin:16px 0;padding:18px 20px}
+#rows{margin-top:10px}
+.entry{display:grid;grid-template-columns:minmax(130px,1fr) 1.6fr 1.6fr 86px;gap:24px;align-items:center;min-height:49px;padding:8px 10px;border-top:1px solid #e7ebef}
+.entry:first-child{border:0;min-height:28px;font-size:13px;color:var(--dim);font-weight:600}
+.entry.win{background:#e5f5ed;border-radius:8px}
+.entry.ref{box-shadow:inset 3px 0 0 var(--blue)}
+.entry>div:last-child{text-align:right;font-size:13px;line-height:1.34}
+.entry b{font-size:14px}
+.metric .line{font-size:14px;gap:5px}
+.metric .bar{height:5px;border-radius:4px;background:#eef1f6;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:inherit;background:#72859a}
+.win .bar i{background:var(--accent)}
+.ref:not(.win) .bar i{background:var(--blue)}
+.tag{background:var(--pale);border-radius:6px;padding:3px 8px;font-size:12px;color:var(--blue);font-weight:700}
+.scroll{overflow:auto}
+summary{cursor:pointer;font-weight:650}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13px;margin:10px 0}
+th:first-child{text-align:left}td,th{border-bottom:1px solid var(--line);padding:7px 6px;white-space:nowrap}
+footer p{margin-top:9px}
+@media(max-width:900px){
+.entry{gap:13px;grid-template-columns:1fr 1.2fr 1.2fr 70px}.card{padding:13px}.hero{gap:20px;padding:19px 21px}
+.cards{gap:9px}.filters{gap:10px}#answer{padding-left:19px}.tabs button{padding:5px}
+}
+@media(max-width:735px){
+.filters{grid-template-columns:1fr 1fr}.filters>div{grid-column:1/-1;grid-row:2}
+.cards{grid-template-columns:1fr}.metrics strong{font-size:20px}.card{display:grid;grid-template-columns:1fr 1.85fr;column-gap:9px;align-items:center}
+.card .line{align-content:center;justify-content:flex-start;margin:0}.card footer{grid-column:1/-1;margin-top:7px;padding-top:6px}
+.entry{grid-template-columns:1fr 1fr 55px;gap:5px 9px;padding:8px 7px}
+.entry>b{grid-column:1/-1}.entry:first-child>:first-child{display:none}.panel,details{padding:14px 10px}
+}
+@media(max-width:560px){
+body{font-size:14px}main{padding:16px 0 24px}
+.hero{grid-template-columns:1fr;gap:13px;padding:16px}
+#answer{padding:12px 0 0;border:0;border-top:1px solid #48617a}
+.filters{grid-template-columns:1fr}.filters>div{grid-row:3}
+.filters select{width:100%}.tabs button{padding:7px}.metric .line,.entry:first-child,.entry>div:last-child{font-size:12px}.metric small{font-size:11px}
+.card{padding:12px}.metrics strong{font-size:18px}.metrics{gap:4px}
+}
+@media print{.hero{background:white;color:var(--ink);border:1px solid var(--line)}.hero p,.hero small,#answer strong,#value{color:var(--ink)}.card,.entry{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<nav class="line">
+<div class="name"><svg class="logo" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#19304f"/><path fill="#fff" d="M5 20 13 6h3l7 14h-4l-4.6-9-5 9z"/><path d="m14.5 16 2.3 4h-4.6z" fill="#98ecdb"/></svg>ACA <small>0.17 / SQLite</small></div>
+<select id="lang" aria-label="언어 / Language"><option value="ko">한국어</option><option value="en">English</option></select>
+</nav>
+<h1 data-i="title"></h1><p id="caption"></p>
+<section class="filters">
+<label><span data-i="data"></span><select id="set"></select></label>
+<div><span data-i="mode"></span><div class="tabs"><button type="button" id="files" data-i="files"></button><button type="button" id="memory" data-i="memory"></button></div></div>
+<label><span data-i="base"></span><select id="ref"></select></label>
+</section>
+<section class="hero">
+<div>
+<div class="line"><h2><label for="cap" data-i="speed"></label></h2><output id="value" for="cap"></output></div>
+<input type="range" id="cap" min="0" max="1000" step="1" value="800">
+<div class="line"><small data-i="any"></small><small id="max"></small></div>
+</div>
+<div id="answer" aria-live="polite"></div>
+</section>
+<section class="head line"><h2 data-i="changes"></h2><span class="tag" data-i="rounds"></span></section>
+<div class="cards" id="cards"></div>
+<section class="panel">
+<div class="line"><h2 data-i="comparison"></h2><p class="hint" id="explain"></p></div>
+<div id="rows"></div>
+</section>
+<details>
+<summary data-i="times"></summary>
+<div class="scroll"><table id="trials"></table></div>
+<p class="hint" data-i="measure"></p>
+</details>
+<footer><p id="note"></p><p data-i="scope"></p><p data-i="device"></p></footer>
+</main>
+<script>
+"use strict";
+const report=__ACA_REPORT__;
+const $=id=>document.getElementById(id);
+const labels={
+ko:{
+title:"복원 속도를 정하면 얼마나 줄일 수 있을까?",data:"공개 입력",mode:"측정 범위",files:"파일 복원",memory:"메모리 복원",base:"전체 표의 비교 기준",
+set:{all:"전체 7개 데이터베이스",holdout:"추가 검증 3종",development:"개발용 4개 파일",sqlite:"Chinook + Northwind",sakila:"Sakila",lahman:"Lahman 2022",sales:"AdventureWorks",cities:"World Cities",f1db:"F1DB 2024"},
+input:"원본",caption:"10가지 방식 · 9회씩 검증",speed:"최소 복원 속도",any:"속도 제한 없음",limit:"조건을 만족하는 가장 작은 압축본",
+changes:"0.16에서 0.17로 바뀐 결과",rounds:"같은 설정끼리 비교",balanced:"기본",fast:"Fast",deep:"Deep",
+beats:"회 더 빠름",hold:"동일",archive:"압축 크기",restore:"복원 속도",comparison:"압축 크기순으로 보기",compare:"기준 대비",method:"방식",qualify:"속도 조건",pick:"선택",yes:"충족",no:"미달",
+times:"9회 복원 시간 (ms) 및 압축 크기 (B)",measure:"각 회차는 선택한 입력들의 시간을 더한 값입니다. 처리량은 원본 총 MiB를 입력별 복원 시간 중앙값의 합으로 나눕니다. 회차별 승수는 같은 회차에서 시간 합계가 더 짧은 횟수입니다.",
+fileNote:"파일 복원 시간에는 ACA의 검증과 쓰기 또는 외부 TAR 명령 실행이 포함됩니다. 모든 실행 뒤 원본과 파일명, 바이트 길이, SHA-256을 대조했습니다.",
+memNote:"메모리 복원은 미리 읽어 둔 데이터를 한 스레드로 풀고 SHA-256을 계산합니다. 외부 압축 방식은 TAR 전체를 해제합니다.",
+scope:"AC13은 정수 열 기능을 끈 0.17입니다. 추가 검증은 알고리즘을 고정한 뒤 처음 받은 AdventureWorks, World Cities, F1DB입니다. 슬라이더는 실측 결과에서만 고릅니다.",
+device:"Windows 11 · Ryzen 7 7800X3D · Python 3.15 · 1 MB = 1,000,000 B · 1 MiB = 1,048,576 B"
+},
+en:{
+title:"How small can an archive be at your restore speed?",data:"Public inputs",mode:"Measurement",files:"Files",memory:"Memory",base:"Table reference",
+set:{all:"All seven databases",holdout:"Three holdouts",development:"Four development files",sqlite:"Chinook + Northwind",sakila:"Sakila",lahman:"Lahman 2022",sales:"AdventureWorks",cities:"World Cities",f1db:"F1DB 2024"},
+input:"Original",caption:"10 methods · 9 verified trials each",speed:"Minimum restore speed",any:"Any speed",limit:"Smallest archive meeting the target",
+changes:"What changed from 0.16 to 0.17",rounds:"Matched settings",balanced:"Balanced",fast:"Fast",deep:"Deep",
+beats:" faster rounds",hold:"Equal",archive:"Archive size",restore:"Restore speed",comparison:"Methods by archive size",compare:"Relative to",method:"Method",qualify:"Target",pick:"Chosen",yes:"Met",no:"Below",
+times:"Nine restore times (ms) and archive sizes (B)",measure:"Each round sums the times of the selected cases. Throughput divides original MiB by the sum of per-case median seconds. Faster rounds count shorter total times for the same iteration.",
+fileNote:"Timings include staged ACA restoration and verification or the external TAR command. Every run was checked against the original file names, sizes and SHA-256 values.",
+memNote:"Memory timings measure preloaded single-thread decoding and SHA-256. External codecs decompress the entire TAR.",
+scope:"AC13 uses 0.17 with integer columns disabled. The three holdouts were obtained after freezing the algorithm. The slider only considers the measured archives.",
+device:"Windows 11 · Ryzen 7 7800X3D · Python 3.15 · 1 MB = 1,000,000 B · 1 MiB = 1,048,576 B"
+}};
+const names={aca16:"ACA 0.16",aca17:"ACA 0.17",fast16:"0.16 · Fast",fast17:"0.17 · Fast",deep16:"0.16 · Deep",deep17:"0.17 · Deep",legacy17:"0.17 · AC13",zstd6:"TAR + Zstd 6",zstd22:"TAR + Zstd 22",xz9e:"TAR + XZ 9e"};
+const methods=Object.keys(names);
+let locale="ko",source="all",mode="files",reference="xz9e";
+const fmt=(x,n=1)=>x.toLocaleString(locale==="ko"?"ko-KR":"en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const mb=n=>fmt(n/1e6,n<1e6?3:2)+" MB";
+const rate=n=>fmt(n)+" MiB/s";
+const options=(id,map,selected)=>$(id).replaceChildren(...Object.entries(map).map(([k,v])=>new Option(v,k,false,k===selected)));
+const records=()=>report[mode][source];
+function delta(x,y,larger){
+ if(x===y)return '<span class="same">'+labels[locale].hold+'</span>';
+ const v=100*(x/y-1);
+ return '<span class="'+((v>0)===larger?'good':'bad')+'">'+(v>0?"+":"−")+fmt(Math.abs(v),Math.abs(v)<.1?3:2)+'%</span>';
+}
+function budget(){
+ const a=records(),l=labels[locale],b=a[reference];
+ const top=Math.max(...methods.map(k=>a[k].speed));
+ const big=Math.max(...methods.map(k=>a[k].size));
+ const goal=top*(+$("cap").value/1000);
+ $("value").textContent=rate(goal);
+ $("cap").setAttribute("aria-valuetext",rate(goal));
+ $("max").textContent=rate(top);
+ const sorted=methods.slice().sort((i,j)=>a[i].size-a[j].size||a[j].speed-a[i].speed);
+ const chosen=sorted.find(k=>a[k].speed>=goal);
+ const select=a[chosen];
+ $("answer").innerHTML='<p>'+l.limit+'</p><strong data-choice="'+chosen+'">'+names[chosen]+'</strong><span>'+mb(select.size)+' · '+rate(select.speed)+'</span><br><small>'+fmt(select.size,0)+' B · '+fmt(100*select.size/select.raw,2)+'%</small>';
+ $("explain").textContent=locale==="ko"?names[reference]+" "+l.compare:l.compare+" "+names[reference];
+ const metric=(v,d,r)=>'<div class="metric"><div class="line"><span>'+v+'</span><small>'+d+'</small></div><div class="bar"><i style="width:'+r*100+'%"></i></div></div>';
+ let table='<div class="entry"><div>'+l.method+'</div><div>'+l.archive+' · MB</div><div>'+l.restore+' · MiB/s</div><div>'+l.qualify+'</div></div>';
+ for(const k of sorted){
+   const v=a[k];
+   const verdict=k===chosen?l.pick:v.speed>=goal?l.yes:l.no;
+   table+='<div class="entry'+(k===chosen?' win':'')+(k===reference?' ref':'')+'" data-k="'+k+'"><b>'+names[k]+'</b>'+metric(fmt(v.size/1e6,3),delta(v.size,b.size,false),v.size/big)+metric(fmt(v.speed),delta(v.speed,b.speed,true),v.speed/top)+'<div class="'+(v.speed>=goal?'good':'same')+'">'+verdict+'</div></div>';
+ }
+ $("rows").innerHTML=table;
+}
+function render(){
+ const a=records(),l=labels[locale];
+ document.documentElement.lang=locale;
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=l[el.dataset.i]);
+ options("set",l.set,source);
+ options("ref",names,reference);
+ for(const m of ["files","memory"])$(m).setAttribute("aria-pressed",m===mode);
+ $("caption").textContent=l.input+" "+fmt(a.aca17.raw,0)+" B · "+l.caption;
+ $("note").textContent=mode==="files"?l.fileNote:l.memNote;
+ let cards="";
+ for(const [prefix,heading] of [["aca",l.balanced],["fast",l.fast],["deep",l.deep]]){
+   const before=a[prefix+"16"],now=a[prefix+"17"];
+   const count=now.rounds.filter((r,i)=>r<before.rounds[i]).length;
+   const parts='<div class="metrics"><div><small>'+l.archive+'</small><strong>'+delta(now.size,before.size,false)+'</strong></div><div><small>'+l.restore+'</small><strong>'+delta(now.speed,before.speed,true)+'</strong></div></div>';
+   cards+='<section class="card" data-pair="'+prefix+'"><div class="line"><h3>'+heading+'</h3><small>'+count+'/9'+l.beats+'</small></div>'+parts+'<footer>0.17 · '+mb(now.size)+' · '+rate(now.speed)+'</footer></section>';
+ }
+ $("cards").innerHTML=cards;
+ let times='<thead><tr><th scope="col">'+l.method+'</th><th scope="col">B</th>'+a.aca17.rounds.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join("")+'</tr></thead><tbody>';
+ for(const k of methods){
+    times+='<tr><th scope="row">'+names[k]+'</th><td>'+fmt(a[k].size,0)+'</td>'+a[k].rounds.map(x=>'<td>'+fmt(x*1e3,2)+'</td>').join("")+'</tr>';
+ }
+ $("trials").innerHTML=times+'</tbody>';
+ budget();
+}
+$("cap").oninput=budget;
+$("lang").onchange=e=>{locale=e.target.value;render();};
+$("set").onchange=e=>{source=e.target.value;render();};
+$("ref").onchange=e=>{reference=e.target.value;budget();};
+for(const m of ["files","memory"])$(m).onclick=()=>{mode=m;render();};
+render();
+</script>
+</body>
+</html>

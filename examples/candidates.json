@@ -1,0 +1,20 @@
+{
+  "motion": {
+    "numeric": [
+      {"ops":[{"op":"predict","taps":[[12,1]]},{"op":"lanes","width":12}],"level":3},
+      {"ops":[{"op":"predict","taps":[[12,2],[24,-1]]},{"op":"lanes","width":2}],"level":6},
+      {"ops":[{"op":"predict","taps":[[12,1]]},{"op":"lanes","width":2}],"level":6},
+      {"ops":[{"op":"predict","taps":[[12,2],[24,-1]]}],"level":1}
+    ]
+  },
+  "shifted": {
+    "database":[{"ops":[{"op":"align","radius":64}],"level":1}],
+    "numeric":[{"ops":[{"op":"predict","taps":[[1,1]]}],"level":1}]
+  },
+  "snapshots": {
+    "numeric":[{"ops":[{"op":"predict","taps":[[1,1]]}],"level":1}]
+  },
+  "arrays": {
+    "numeric":[{"ops":[{"op":"lanes","width":16}],"level":3}]
+  }
+}

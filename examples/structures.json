@@ -1,0 +1,17 @@
+{
+  "ext.jsonl": [
+    {"level": 12, "ops": [
+      {"op": "json", "values": "varying", "columns": 64, "min_count": 4}
+    ]}
+  ],
+  "ext.sqlite3": [
+    {"level": 12, "ops": [
+      {"op": "sqlite", "page_size": 4096, "json": {"op": "json", "values": "scalars"}}
+    ]}
+  ],
+  "ext.bin": [
+    {"level": 12, "ops": [
+      {"op": "regions", "kib": 64, "widths": [2, 4, 8, 16], "delta": true}
+    ]}
+  ]
+}

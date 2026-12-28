@@ -1,0 +1,17 @@
+{
+  "sao": {
+    "binary":[
+      {"ops":[{"op":"lanes","width":28}],"level":6},
+      {"ops":[{"op":"predict","taps":[[28,1]]},{"op":"lanes","width":28}],"level":6},
+      {"ops":[{"op":"lanes","width":28}],"level":12},
+      {"ops":[{"op":"predict","taps":[[28,1]]},{"op":"lanes","width":28}],"level":12}
+    ]
+  },
+  "osdb": {
+    "binary":[
+      {"ops":[{"op":"lanes","width":2}],"level":6},
+      {"ops":[{"op":"predict","taps":[[2,1]]},{"op":"lanes","width":2}],"level":6}
+    ]
+  },
+  "dickens": {}
+}

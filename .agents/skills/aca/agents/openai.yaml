@@ -1,0 +1,4 @@
+interface:
+  display_name: "ACA"
+  short_description: "Test solid groups, reuse and lossless compression"
+  default_prompt: "Use $aca to infer structure from a bounded sample, test reversible rules and compare reuse across related files. Stop at the plan."

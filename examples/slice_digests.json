@@ -1,0 +1,29 @@
+{
+  "lateenglish": {
+    "name": "english.second.50MB",
+    "url": "https://pizzachili.dcc.uchile.cl/texts/nlang/english.100MB.gz",
+    "download_bytes": 39437704,
+    "start": 52428800,
+    "size": 52428800,
+    "sha256": "6eada9bd6086483ad010b817191c8261f1a2e9b56f3730945549bcfded4ca147",
+    "download_sha256": "c265c7b176961047a6dce5f35ec4d0b65c278f2b58d7e5c357597e091bc6ae74"
+  },
+  "latesources": {
+    "name": "sources.second.50MB",
+    "url": "https://pizzachili.dcc.uchile.cl/texts/code/sources.100MB.gz",
+    "download_bytes": 23951756,
+    "start": 52428800,
+    "size": 52428800,
+    "sha256": "011c1e6d2ca798961e4e19506724f2af1a273106ec70a9badbc0d7b78bfc3cf9",
+    "download_sha256": "13c19aad20502bd7c0f232e9061ca57ec19282cbf371551f9c87d5eb492450c9"
+  },
+  "latedblp": {
+    "name": "dblp.xml.second.50MB",
+    "url": "https://pizzachili.dcc.uchile.cl/texts/xml/dblp.xml.100MB.gz",
+    "download_bytes": 17765502,
+    "start": 52428800,
+    "size": 52428800,
+    "sha256": "ea655e7460d414576956c86fd27503a6f8da94bdf8d7a38048b4a6bfd3dc7758",
+    "download_sha256": "e3f46d4585b468c60a946703127e0b12653412379eae8671205aa96689778b48"
+  }
+}

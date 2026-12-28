@@ -1,0 +1,15 @@
+{
+  "snapshots": {
+    "numeric":[{"ops":[{"op":"predict","taps":[[1,1]]}],"level":1}]
+  },
+  "shifted": {
+    "database":[{"ops":[{"op":"align","radius":64}],"level":1}],
+    "numeric":[{"ops":[{"op":"predict","taps":[[1,1]]}],"level":1}]
+  },
+  "arrays": {},
+  "motion": {
+    "numeric":[{"ops":[{"op":"predict","taps":[[12,2],[24,-1]]},{"op":"lanes","width":12}],"level":12}]
+  },
+  "sqlite": {},
+  "independent": {}
+}
