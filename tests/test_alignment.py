@@ -1,5 +1,6 @@
 """Byte-exact group cuts, reuse and distant reads across unaligned blocks."""
 
+import itertools
 import random
 import unittest
 from unittest.mock import patch
@@ -91,7 +92,10 @@ class ShiftedVersions(Fixtures):
         route = next(iter(p["routes"].values()))
         self.assertTrue(route["utf8"])
         ordinary = self.home / "ordinary.aca"
-        with patch.object(utf8, "transform", return_value=None):
+        # Equalize inverse timings so Fast makes the same choice on near ties.
+        # Both runs still decode real frames and must emit identical archives.
+        with patch("aca.routing.time") as clock, patch.object(utf8, "transform", return_value=None):
+            clock.perf_counter_ns.side_effect = itertools.count(step=1000)
             with patch.object(utf8, "aligned", side_effect=lambda blocks: blocks):
                 prior = pack([self.src], ordinary, p, workers=1)
             actual = pack([self.src], self.archive, p, workers=1)
